@@ -43,7 +43,7 @@ export default function Footer({ onNavigateAction }) {
         {/* 3-Column Institutional Layout (Exact match of SAS Page 17) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-slate-200">
           {/* Column 1: School Identity & Social Media */}
-          <div className="md:col-span-4 flex flex-col items-start">
+          <div className="md:col-span-12 lg:col-span-4 flex flex-col items-start">
             <Link to="/" className="flex items-center gap-3 group">
               <img
                 src={logoImg}
@@ -107,7 +107,7 @@ export default function Footer({ onNavigateAction }) {
           </div>
 
           {/* Column 2: CONTACT */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-6 lg:col-span-4">
             <h4 className="font-bebas text-2xl text-[#0b2a63] tracking-wider uppercase mb-4">
               CONTACT
             </h4>
@@ -149,7 +149,7 @@ export default function Footer({ onNavigateAction }) {
           </div>
 
           {/* Column 3: QUICK LINKS (2 sub-columns covering EVERY page & portal) */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-6 lg:col-span-4">
             <h4 className="font-bebas text-2xl text-[#0b2a63] tracking-wider uppercase mb-4">
               QUICK LINKS
             </h4>
@@ -216,30 +216,28 @@ export default function Footer({ onNavigateAction }) {
         </div>
 
         {/* Bottom Legal Row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-4">
-          <div>
-            <span>
-              CBSE Affiliation No: <strong>2132212 / 2130572</strong> • School Code: <strong>60883</strong>
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link to="/downloads" className="hover:text-[#0b2a63] hover:underline">
-              Public Disclosure
-            </Link>
-            <span>•</span>
-            <a
-              href="/fee-structure.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#0b2a63] hover:underline"
-            >
-              Fee Structure (PDF)
-            </a>
-            <span>•</span>
-            <Link to="/contact" className="hover:text-[#0b2a63] hover:underline">
-              Child Safeguarding & Contact
-            </Link>
-            <span>•</span>
+        <div className="pt-8 flex flex-col lg:flex-row items-center lg:items-start justify-between text-[11px] text-slate-500 gap-4 text-center lg:text-left">
+          <span>
+            CBSE Affiliation No: <strong>2132212 / 2130572</strong> • School Code: <strong>60883</strong>
+          </span>
+          <div className="flex flex-col items-center lg:items-end gap-2">
+            {/* Gaps instead of "•" separators: when the row wraps, bullets dangle at line ends. */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-x-5 gap-y-2">
+              <Link to="/downloads" className="hover:text-[#0b2a63] hover:underline">
+                Public Disclosure
+              </Link>
+              <a
+                href="/fee-structure.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#0b2a63] hover:underline"
+              >
+                Fee Structure (PDF)
+              </a>
+              <Link to="/contact" className="hover:text-[#0b2a63] hover:underline">
+                Child Safeguarding & Contact
+              </Link>
+            </div>
             <span>Copyright © 2026 Radha Krishna Public School. All rights reserved.</span>
           </div>
         </div>

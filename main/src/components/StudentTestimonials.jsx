@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize, Pause, Play, Volume2, VolumeX } from 'lucide-react';
-import { STUDENT_TESTIMONIALS, SCHOOL_INFO } from '../data/rkpsData';
+import { STUDENT_TESTIMONIALS } from '../data/rkpsData';
 import { prefersReducedMotion } from '../lib/gsap';
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -41,7 +41,7 @@ function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, o
     <div
       role={active ? undefined : 'button'}
       tabIndex={active ? undefined : 0}
-      aria-label={active ? undefined : `Play ${item.name}'s story`}
+      aria-label={active ? undefined : `Play student story ${item.id}`}
       onClick={active ? onTogglePlay : onSelect}
       onKeyDown={(e) => {
         if (!active && (e.key === 'Enter' || e.key === ' ')) {
@@ -86,8 +86,10 @@ function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, o
         </div>
       )}
 
+      {/* Video controls pinned to the bottom of the card. */}
+      <div className="absolute bottom-0 inset-x-0 z-20 flex flex-col pointer-events-none">
       {active && (
-        <div className="absolute bottom-[76px] inset-x-3 flex items-center justify-between text-white z-20">
+        <div className="px-3 flex items-center justify-between text-white pointer-events-auto">
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -129,10 +131,7 @@ function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, o
         </div>
       )}
 
-      <div className="absolute bottom-4 inset-x-4 z-20 pointer-events-none text-left">
-        <h4 className="font-bebas text-xl sm:text-2xl tracking-wider uppercase text-white leading-none">{item.name}</h4>
-        <p className="mt-1 text-xs font-semibold text-[#faba28]">{item.grade}</p>
-        <p className="text-[11px] text-white/50 truncate">{SCHOOL_INFO.name}</p>
+      <div className="pb-2" />
       </div>
     </div>
   );
@@ -239,12 +238,12 @@ export default function StudentTestimonials({ className = '' }) {
         onClickCapture={onClickCapture}
       >
         {len > 1 && (
-          <div className="hidden md:block w-44 lg:w-52 opacity-60 hover:opacity-90 transition-opacity duration-300">
+          <div className="hidden md:block w-44 lg:w-52 short:w-28 opacity-60 hover:opacity-90 transition-opacity duration-300">
             <VideoCard {...shared} item={items[prevIndex]} active={false} onSelect={goPrev} />
           </div>
         )}
 
-        <div className="w-full max-w-[288px] sm:max-w-[320px] z-10">
+        <div className="w-full max-w-[288px] sm:max-w-[320px] short:max-w-[190px] z-10">
           <VideoCard
             {...shared}
             item={active}
@@ -259,21 +258,18 @@ export default function StudentTestimonials({ className = '' }) {
         </div>
 
         {len > 2 && (
-          <div className="hidden md:block w-44 lg:w-52 opacity-60 hover:opacity-90 transition-opacity duration-300">
+          <div className="hidden md:block w-44 lg:w-52 short:w-28 opacity-60 hover:opacity-90 transition-opacity duration-300">
             <VideoCard {...shared} item={items[nextIndex]} active={false} onSelect={goNext} />
           </div>
         )}
       </div>
 
-      {/* Quote (only when the student has given one) + attribution */}
-      <div key={activeIndex} className="animate-sas-slide-up max-w-xl mx-auto mt-8 px-4 text-center">
-        {active.quote && (
+      {/* Quote (only when the student has given one) */}
+      {active.quote && (
+        <div key={activeIndex} className="animate-sas-slide-up max-w-xl mx-auto mt-8 px-4 text-center">
           <p className="text-base md:text-lg italic text-white/80 leading-relaxed">"{active.quote}"</p>
-        )}
-        <p className={`text-xs uppercase tracking-wider text-white/50 font-semibold ${active.quote ? 'mt-3' : ''}`}>
-          {active.name} • {active.grade}
-        </p>
-      </div>
+        </div>
+      )}
 
       {len > 1 && (
         <div className="mt-6 flex items-center justify-center gap-3">
@@ -291,7 +287,7 @@ export default function StudentTestimonials({ className = '' }) {
                 key={t.id}
                 type="button"
                 onClick={() => setActiveIndex(i)}
-                aria-label={`Show ${t.name}'s story`}
+                aria-label={`Show student story ${t.id}`}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                   i === activeIndex ? 'w-7 bg-[#faba28]' : 'w-2 bg-white/35 hover:bg-white/60'
                 }`}

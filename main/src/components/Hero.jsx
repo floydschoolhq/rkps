@@ -83,7 +83,7 @@ export default function Hero({ onNavigateAction, onScrollToStages }) {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-screen h-svh min-h-[520px] sm:min-h-[640px] max-h-[1080px] overflow-hidden bg-[#071f4c]"
+      className="relative w-full h-screen h-svh min-h-[520px] sm:min-h-[640px] short:min-h-[360px] max-h-[1080px] overflow-hidden bg-[#071f4c]"
       id="hero"
     >
       {/* Background Media Layers with SAS Smooth Crossfade & Subtle Ken Burns Zoom */}
@@ -123,13 +123,13 @@ export default function Hero({ onNavigateAction, onScrollToStages }) {
       </div>
 
       {/* Foreground Hero Content with Keyed SAS Slide-Up Transition */}
-      <div ref={contentRef} className="relative z-20 w-full h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-16 sm:pb-20 md:pb-24 text-center items-center">
+      <div ref={contentRef} className="relative z-20 w-full h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-16 sm:pb-20 md:pb-24 short:pb-14 short:pt-20 text-center items-center">
         <div key={currentSlide} className="animate-sas-slide-up flex flex-col items-center">
           <span className="text-xs sm:text-sm font-extrabold tracking-[0.22em] uppercase text-[#faba28] mb-2 drop-shadow">
             {active.kicker}
           </span>
 
-          <h1 ref={titleRef} className="font-bebas text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white tracking-wider leading-[0.9] drop-shadow-lg max-w-5xl uppercase">
+          <h1 ref={titleRef} className="font-bebas text-5xl sm:text-7xl md:text-8xl lg:text-9xl short:text-5xl text-white tracking-wider leading-[0.9] drop-shadow-lg max-w-5xl uppercase">
             {active.title}
           </h1>
 
@@ -139,7 +139,7 @@ export default function Hero({ onNavigateAction, onScrollToStages }) {
         </div>
 
         {/* Dual Pill Action Buttons (Exact SAS Hero Pills) */}
-        <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <div className="mt-6 sm:mt-8 short:mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <button
             onClick={() => onNavigateAction({ to: '/admissions' })}
             className="px-8 sm:px-10 py-3 sm:py-3.5 rounded-full bg-black/45 hover:bg-[#a22634] text-white font-bebas text-lg sm:text-xl tracking-wider uppercase backdrop-blur-md border border-white/55 hover:border-[#a22634] transition-all duration-400 ease-sas hover:scale-105 active:scale-95 shadow-lg cursor-pointer"

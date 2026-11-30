@@ -133,7 +133,14 @@ export default function WhyChooseRkps() {
 
           {/* Left Column: Overlapping Photo Card Positioned Relative & Animated from Bottom */}
           <div key={`img-${active.id}`} className="lg:col-span-5 xl:col-span-6 relative z-30 flex justify-center lg:justify-start animate-sas-overlap-rise">
-            <div className="relative w-full max-w-xl lg:max-w-none aspect-[4/5] sm:aspect-[1/1] lg:aspect-auto lg:h-[540px] xl:h-[600px] -mt-8 sm:-mt-10 lg:-my-14 lg:-ml-16 xl:-ml-20 rounded-3xl lg:rounded-r-[120px] overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-4 border-white/20 group">
+            <div
+              className={`relative w-full max-w-xl lg:max-w-none -mt-8 sm:-mt-10 lg:-ml-16 xl:-ml-20 overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-4 border-white/20 group ${
+                active.video
+                  ? // Landscape (16:9) video: a plain rectangle at every size so the whole frame shows.
+                    'aspect-video lg:-my-6 rounded-2xl bg-black'
+                  : 'aspect-[4/5] sm:aspect-[1/1] lg:aspect-auto lg:h-[540px] xl:h-[600px] lg:-my-14 rounded-3xl lg:rounded-r-[120px]'
+              }`}
+            >
               {active.video ? (
                 <video
                   // Large file: only fetched once this section is on screen; the photo shows until then.
@@ -148,8 +155,7 @@ export default function WhyChooseRkps() {
                   playsInline
                   preload="none"
                   aria-label={active.title}
-                  style={{ objectPosition: active.imagePosition || '50% 50%' }}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               ) : (
                 <img

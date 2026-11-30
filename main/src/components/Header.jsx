@@ -180,7 +180,7 @@ export default function Header({ onNavigateAction, onToggleWhatsNew }) {
             />
             <div className="flex flex-col min-w-0">
               <span
-                className={`font-bebas text-lg leading-[0.95] max-sm:max-w-[9.5em] sm:text-xl sm:truncate sm:leading-none lg:text-2xl lg:leading-none tracking-wider transition-colors duration-300 ${
+                className={`font-bebas text-lg leading-[0.95] max-lg:max-w-[9.5em] sm:text-xl lg:text-2xl lg:truncate lg:leading-none tracking-wider transition-colors duration-300 ${
                   solidHeader ? 'text-[#0b2a63]' : 'text-white'
                 }`}
               >
@@ -249,7 +249,7 @@ export default function Header({ onNavigateAction, onToggleWhatsNew }) {
               aria-label="Open What's New announcements and quick links"
             >
               <Bell className="w-3.5 h-3.5 text-[#faba28]" />
-              <span className="hidden md:inline text-xs font-extrabold tracking-wider uppercase">
+              <span className="hidden lg:inline text-xs font-extrabold tracking-wider uppercase">
                 WHAT'S NEW?
               </span>
             </button>

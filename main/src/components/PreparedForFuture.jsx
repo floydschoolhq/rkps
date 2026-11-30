@@ -4,7 +4,7 @@ import { useInView } from '../hooks/useInView';
 import TabStrip from './ui/TabStrip';
 import Portrait from './ui/Portrait';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
-import { ChevronLeft, ChevronRight, Star, X, Award } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, Award } from 'lucide-react';
 
 /**
  * Custom gold line-art Graduation Cap resting on Stacked Books icon
@@ -165,7 +165,7 @@ export default function PreparedForFuture() {
             {/* Left Floating Crimson Circular Arrow (positioned at inner-left card edge) */}
             <button
               onClick={prevSlide}
-              className="absolute left-3 sm:left-6 lg:left-[11.2%] top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white flex items-center justify-center shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+              className="absolute left-3 sm:left-6 lg:left-[11.2%] top-1/2 max-lg:top-[34%] -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white flex items-center justify-center shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
               aria-label="Previous topper profile"
             >
               <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -174,7 +174,7 @@ export default function PreparedForFuture() {
             {/* Right Floating Crimson Circular Arrow (positioned at inner-right card edge) */}
             <button
               onClick={nextSlide}
-              className="absolute right-3 sm:right-6 lg:right-[11.2%] top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white flex items-center justify-center shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+              className="absolute right-3 sm:right-6 lg:right-[11.2%] top-1/2 max-lg:top-[34%] -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white flex items-center justify-center shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
               aria-label="Next topper profile"
             >
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -310,30 +310,25 @@ export default function PreparedForFuture() {
               ))}
             </div>
 
-            {/* Parent Testimonials Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {PARENT_TESTIMONIALS.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-[#f6f6f6] border border-slate-200 p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-[#0b2a63]/30 transition-all duration-300"
+            {/* Parent Video Reviews */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+              {PARENT_TESTIMONIALS.map((item) => (
+                <figure
+                  key={item.src}
+                  className="bg-[#071f4c] border-b-4 border-[#a22634] shadow-md overflow-hidden"
                 >
-                  <div>
-                    <div className="flex items-center gap-1 text-[#faba28] mb-3">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-current" />
-                      ))}
-                    </div>
-                    <p className="text-slate-700 text-sm sm:text-base leading-relaxed italic">
-                      "{item.text}"
-                    </p>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-slate-200">
-                    <h4 className="font-bebas text-2xl text-[#0b2a63] tracking-wide uppercase">
-                      {item.parent}
-                    </h4>
-                    <span className="text-xs text-slate-500 font-medium">{item.role}</span>
-                  </div>
-                </div>
+                  <video
+                    src={`${item.src}#t=0.1`}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="w-full aspect-[9/16] object-cover bg-black"
+                    aria-label={item.title}
+                  />
+                  <figcaption className="px-5 py-3 font-bebas text-xl text-white tracking-wide uppercase">
+                    {item.title}
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>

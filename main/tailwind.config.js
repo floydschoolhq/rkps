@@ -6,6 +6,10 @@ export default {
   ],
   theme: {
     extend: {
+      screens: {
+        // Phones held sideways: wide enough for sm/md, but very little height.
+        short: { raw: '(orientation: landscape) and (max-height: 500px)' },
+      },
       colors: {
         sas: {
           navy: '#0b2a63',

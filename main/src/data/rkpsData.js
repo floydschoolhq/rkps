@@ -333,22 +333,11 @@ export const ALUMNI_TOPPERS = [
   }
 ];
 
+// Parent video reviews in /public/videos (portrait 9:16).
+// TODO: add each parent's name and their child's class once confirmed.
 export const PARENT_TESTIMONIALS = [
-  {
-    parent: "Kanika Pandey",
-    role: "Parent of Grade IV Student",
-    text: "Praises the cooperative staff and management, and the extra effort teachers put into her daughter's holistic growth and moral values."
-  },
-  {
-    parent: "Rajesh & Sunita Verma",
-    role: "Parents of Grade X Scholar",
-    text: "The dedicated faculty guidance and regular revision tests gave our child the confidence to excel in board examinations."
-  },
-  {
-    parent: "Amitabh Srivastava",
-    role: "Parent of Grade VII Student",
-    text: "RKPS provides a wonderful balance of rigorous academics, yoga, and sports. The teachers truly care about every child."
-  }
+  { title: "Parent Review 01", src: "/videos/parent-review-1.mp4" },
+  { title: "Parent Review 02", src: "/videos/parent-review-2.mp4" }
 ];
 
 export const COLLEGE_MARQUEE = [
@@ -363,37 +352,40 @@ export const COLLEGE_MARQUEE = [
   "100% CBSE BOARD RESULTS"
 ];
 
+// "What's your story?" photo grid: campus photos in /public/photo.
 export const CAMPUS_STORIES = [
-  {
-    title: "Annual Sports Championship & Yoga Showcase",
-    tag: "Athletics",
-    img: slide4Img
-  },
-  {
-    title: "Science & Robotics Innovation Exhibition",
-    tag: "STEM & Labs",
-    img: slide2Img
-  },
-  {
-    title: "Cultural Heritage & Annual Day Celebrations",
-    tag: "Performing Arts",
-    img: slide3Img
-  },
-  {
-    title: "Pre-Primary Sensory & Nature Exploration",
-    tag: "Early Years",
-    img: slide5Img
-  },
-  {
-    title: "Digital Smart Classroom Interactive Session",
-    tag: "Academics",
-    img: admissionsStudentsImg
-  },
-  {
-    title: "Campus Botanical Garden Ecological Field Study",
-    tag: "Environment",
-    img: exteriorImg
-  }
+  { title: "Young Artists Showcase", tag: "Art & Craft", img: "/photo/story-01.jpeg" },
+  { title: "Prize Distribution Ceremony", tag: "Events", img: "/photo/story-02.jpeg" },
+  { title: "Certificate Award Winners", tag: "Achievements", img: "/photo/story-03.jpeg" },
+  { title: "Merit Certificate Honours", tag: "Achievements", img: "/photo/story-04.jpeg" },
+  { title: "Student Achievers", tag: "Achievements", img: "/photo/story-05.jpeg" },
+  { title: "Junior Wing Award Winners", tag: "Achievements", img: "/photo/story-06.jpeg" },
+  { title: "Festive Celebrations on Campus", tag: "Celebrations", img: "/photo/story-07.jpeg" },
+  { title: "Cultural Stage Performance", tag: "Performing Arts", img: "/photo/story-08.jpeg" },
+  { title: "Mythology Dress-Up Day", tag: "Festivals", img: "/photo/story-09.jpeg" },
+  { title: "Guest Felicitation", tag: "Events", img: "/photo/story-10.jpeg" },
+  { title: "Little Ones' Celebration", tag: "Pre-Primary", img: "/photo/story-11.jpeg" },
+  { title: "Campus Garden Walk", tag: "Environment", img: "/photo/story-12.jpeg" },
+  { title: "Maths Project Exhibition", tag: "STEM & Labs", img: "/photo/story-13.jpeg" },
+  { title: "Exhibition Visitors", tag: "STEM & Labs", img: "/photo/story-14.jpeg" },
+  { title: "Science Fun Exhibition", tag: "STEM & Labs", img: "/photo/story-15.jpeg" },
+  { title: "Student Council Meet", tag: "Leadership", img: "/photo/story-16.jpeg" },
+  { title: "Yellow Day Celebration", tag: "Pre-Primary", img: "/photo/story-17.jpeg" },
+  { title: "Hands-On Learning", tag: "Early Years", img: "/photo/story-18.jpeg" },
+  { title: "Joy on the Playground", tag: "Outdoors", img: "/photo/story-19.jpeg" },
+  { title: "Computer Lab Session", tag: "Academics", img: "/photo/story-20.jpeg" },
+  { title: "Library Reading Hour", tag: "Academics", img: "/photo/story-21.jpeg" },
+  { title: "Ethnic Day Gathering", tag: "Celebrations", img: "/photo/story-22.jpeg" },
+  { title: "Classroom Activity", tag: "Academics", img: "/photo/story-23.jpeg" },
+  { title: "Kindergarten Assembly", tag: "Pre-Primary", img: "/photo/story-24.jpeg" },
+  { title: "Fancy Dress Parade", tag: "Celebrations", img: "/photo/story-25.jpeg" },
+  { title: "Cultural Costume Show", tag: "Performing Arts", img: "/photo/story-26.jpeg" },
+  { title: "Sports Champions", tag: "Sports", img: "/photo/story-27.jpeg" },
+  { title: "Festive Decorations", tag: "Festivals", img: "/photo/story-28.jpeg" },
+  { title: "Nature Field Visit", tag: "Environment", img: "/photo/story-29.jpeg" },
+  { title: "Investiture Ceremony", tag: "Leadership", img: "/photo/story-30.jpeg" },
+  { title: "Student Council Investiture", tag: "Leadership", img: "/photo/story-31.jpeg" },
+  { title: "Science Exhibition Models", tag: "STEM & Labs", img: "/photo/story-32.jpeg" }
 ];
 
 // Student testimonial reels in /public/videos (portrait 9:16), used by the
@@ -411,12 +403,12 @@ export const STUDENT_VOICES = [
   poster: `/videos/lv_0_${stamp}.jpg`
 }));
 
-// Named student testimonials for the "What's your story?" video carousel, using the first
-// three reels above. `quote` is shown only when filled in: add a student's own words once confirmed.
+// Student testimonials for the "What's your story?" video carousel, using the first
+// three reels above. `quote` is shown only when filled in.
 export const STUDENT_TESTIMONIALS = [
-  { name: "Shlok Singh", grade: "Class VIII A", quote: "" },
-  { name: "Gorvi Chaudhary & Talbiyah Siddiqui", grade: "Class VIII A", quote: "" },
-  { name: "Akshit Kumar", grade: "Class VIII A", quote: "" }
+  { quote: "" },
+  { quote: "" },
+  { quote: "" }
 ].map((t, i) => ({
   ...t,
   id: i + 1,
