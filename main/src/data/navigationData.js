@@ -4,7 +4,7 @@
  */
 
 export const MENU_TOP_BAR = [
-  { label: 'CBSE Disclosure & Downloads', to: '/downloads', icon: 'ShieldCheck' },
+  { label: 'CBSE Mandatory Disclosure', to: '/mandatory-disclosure', icon: 'ShieldCheck' },
   { label: "What's New", action: 'whats-new', icon: 'Bell' },
   { label: 'Apply Online 2026–27', action: 'admission', icon: 'Sparkles' }
 ];
@@ -32,11 +32,11 @@ export const MAIN_MENU_CATEGORIES = [
     subLinks: [
       { label: 'School Legacy & Ethos (Est. 2004)', to: '/school-legacy' },
       { label: 'Vision & Mission', to: '/vision-mission' },
-      { label: "Principal's Desk", to: '/principals-desk' },
       { label: "Director's Desk", to: '/directors-desk' },
+      { label: "Principal's Desk", to: '/principals-desk' },
       { label: 'The RKPS Way', to: '/#pillars' },
       { label: 'Why Families Choose RKPS', to: '/#why-choose' },
-      { label: 'Mandatory Public Disclosure', to: '/downloads' }
+      { label: 'Mandatory Public Disclosure', to: '/mandatory-disclosure' }
     ]
   },
   {
@@ -110,6 +110,7 @@ export const MAIN_MENU_CATEGORIES = [
       { label: 'All Academic Downloads', to: '/downloads' },
       { label: 'CBSE Curriculum Syllabus', to: '/downloads#curriculum' },
       { label: 'Examination Datesheets', to: '/downloads#datesheet' },
+      { label: 'Transfer Certificates (2017–2025)', to: '/transfer-certificates' },
       { label: 'Fee Structure Document (PDF)', href: '/fee-structure.pdf', external: true }
     ]
   }
@@ -142,7 +143,7 @@ export const POPULAR_SEARCHES = [
   { label: 'How do I log in to the Parent / Student ERP Portal?', action: 'erp-parent' },
   { label: 'What science, AI & robotics labs does RKPS offer?', to: '/facilities#labs' },
   { label: 'Where can I download CBSE Curriculum & Exam Datesheets?', to: '/downloads#curriculum' },
-  { label: "Read the Principal's and Director's Messages", to: '/principals-desk' },
+  { label: "Read the Director's and Principal's Messages", to: '/directors-desk' },
   { label: 'How do I book a campus visit or contact the school?', action: 'visit' }
 ];
 
@@ -177,6 +178,8 @@ export const SEARCH_INDEX = [
   { title: 'Interactive Virtual Campus Tour', category: 'Action', keywords: 'virtual tour 360 campus spots photos', action: 'virtual-tour' },
   { title: 'Academic Downloads & Mandatory Disclosure', category: 'Downloads', keywords: 'downloads pdf syllabus curriculum datesheet mandatory disclosure cbse', to: '/downloads' },
   { title: 'CBSE Curriculum & Syllabus', category: 'Downloads', keywords: 'cbse curriculum syllabus class x secondary middle primary', to: '/downloads#curriculum' },
+  { title: 'CBSE Mandatory Public Disclosure', category: 'About', keywords: 'mandatory public disclosure cbse affiliation appendix ix documents result staff infrastructure', to: '/mandatory-disclosure' },
+  { title: 'Transfer Certificates 2017–2025', category: 'Downloads', keywords: 'tc transfer certificate leaving school record', to: '/transfer-certificates' },
   { title: 'Examination Datesheets & Schedules', category: 'Downloads', keywords: 'exam datesheet schedule calendar timetable', to: '/downloads#datesheet' },
   { title: 'Campus Photo & Media Gallery', category: 'Gallery', keywords: 'gallery photos pictures events sports annual day', to: '/gallery' },
   { title: 'Parent ERP Portal Login', category: 'Portal', keywords: 'erp login parent portal attendance report card fee payment', action: 'erp-parent' },

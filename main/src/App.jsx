@@ -15,6 +15,8 @@ const DirectorsDeskPage = lazy(() => import('./pages/DirectorsDeskPage'));
 const FacilitiesPage = lazy(() => import('./pages/FacilitiesPage'));
 const AdmissionsPage = lazy(() => import('./pages/AdmissionsPage'));
 const DownloadsPage = lazy(() => import('./pages/DownloadsPage'));
+const TransferCertificatesPage = lazy(() => import('./pages/TransferCertificatesPage'));
+const MandatoryDisclosurePage = lazy(() => import('./pages/MandatoryDisclosurePage'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 
@@ -196,6 +198,22 @@ function AppShell() {
             element={
               <SubpageWrapper>
                 <DownloadsPage onOpenAdmission={() => setAdmissionOpen(true)} />
+              </SubpageWrapper>
+            }
+          />
+          <Route
+            path="/transfer-certificates"
+            element={
+              <SubpageWrapper>
+                <TransferCertificatesPage />
+              </SubpageWrapper>
+            }
+          />
+          <Route
+            path="/mandatory-disclosure"
+            element={
+              <SubpageWrapper>
+                <MandatoryDisclosurePage />
               </SubpageWrapper>
             }
           />

@@ -175,8 +175,8 @@ export default function Footer({ onNavigateAction }) {
               >
                 Schedule a Visit
               </button>
-              <Link to="/principals-desk" className="hover:text-[#a22634] transition-colors">
-                Principal's Desk
+              <Link to="/directors-desk" className="hover:text-[#a22634] transition-colors">
+                Director's Desk
               </Link>
               <button
                 onClick={() => onNavigateAction({ action: 'virtual-tour' })}
@@ -184,8 +184,8 @@ export default function Footer({ onNavigateAction }) {
               >
                 Virtual Campus Tour
               </button>
-              <Link to="/directors-desk" className="hover:text-[#a22634] transition-colors">
-                Director's Desk
+              <Link to="/principals-desk" className="hover:text-[#a22634] transition-colors">
+                Principal's Desk
               </Link>
               <button
                 onClick={() => onNavigateAction({ action: 'erp-parent' })}
@@ -208,7 +208,7 @@ export default function Footer({ onNavigateAction }) {
               <Link to="/downloads#curriculum" className="hover:text-[#a22634] transition-colors">
                 CBSE Curriculum
               </Link>
-              <Link to="/downloads" className="hover:text-[#a22634] transition-colors">
+              <Link to="/mandatory-disclosure" className="hover:text-[#a22634] transition-colors">
                 Mandatory Disclosure
               </Link>
             </div>
@@ -223,7 +223,7 @@ export default function Footer({ onNavigateAction }) {
           <div className="flex flex-col items-center lg:items-end gap-2">
             {/* Gaps instead of "•" separators: when the row wraps, bullets dangle at line ends. */}
             <div className="flex flex-wrap items-center justify-center lg:justify-end gap-x-5 gap-y-2">
-              <Link to="/downloads" className="hover:text-[#0b2a63] hover:underline">
+              <Link to="/mandatory-disclosure" className="hover:text-[#0b2a63] hover:underline">
                 Public Disclosure
               </Link>
               <a

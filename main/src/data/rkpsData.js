@@ -103,6 +103,22 @@ export const CORE_PILLARS = [
 
 export const WHY_CHOOSE_TABS = [
   {
+    id: "HISTORY",
+    tabLabel: "History",
+    tag: "DIRECTOR",
+    kicker: "OUR HISTORY",
+    title: "A LEGACY SINCE 2004",
+    desc: "Radha Krishna Public School began in 2004 and is proudly affiliated with the Central Board of Secondary Education, New Delhi. It has steadily grown with the families and aspirations of Ghaziabad.",
+    image: directorImg,
+    imagePosition: "50% 28%",
+    stats: [
+      { num: "2004", label: "Founded with Quality Vision", icon: "Calendar" },
+      { num: "100%", label: "CBSE Board Pass Record", icon: "CheckCircle2" },
+      { num: "CBSE", label: "Affiliation #2132212 / 2130572", icon: "ShieldCheck" },
+      { num: "20+", label: "Years of Scholastic Growth", icon: "Award" }
+    ]
+  },
+  {
     id: "EDUCATORS",
     tabLabel: "Educators",
     tag: "PRINCIPAL",
@@ -147,22 +163,6 @@ export const WHY_CHOOSE_TABS = [
       { num: "20,000+", label: "Library Books & Resources", icon: "BookOpen" },
       { num: "5", label: "Advanced Science & STEM Labs", icon: "Microscope" },
       { num: "4", label: "Sports & Athletics Arenas", icon: "Trophy" }
-    ]
-  },
-  {
-    id: "HISTORY",
-    tabLabel: "History",
-    tag: "DIRECTOR",
-    kicker: "OUR HISTORY",
-    title: "A LEGACY SINCE 2004",
-    desc: "Radha Krishna Public School began in 2004 and is proudly affiliated with the Central Board of Secondary Education, New Delhi. It has steadily grown with the families and aspirations of Ghaziabad.",
-    image: directorImg,
-    imagePosition: "50% 28%",
-    stats: [
-      { num: "2004", label: "Founded with Quality Vision", icon: "Calendar" },
-      { num: "100%", label: "CBSE Board Pass Record", icon: "CheckCircle2" },
-      { num: "CBSE", label: "Affiliation #2132212 / 2130572", icon: "ShieldCheck" },
-      { num: "20+", label: "Years of Scholastic Growth", icon: "Award" }
     ]
   },
   {

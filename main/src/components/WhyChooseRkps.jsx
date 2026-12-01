@@ -132,13 +132,13 @@ export default function WhyChooseRkps() {
           </div>
 
           {/* Left Column: Overlapping Photo Card Positioned Relative & Animated from Bottom */}
-          <div key={`img-${active.id}`} className="lg:col-span-5 xl:col-span-6 relative z-30 flex justify-center lg:justify-start animate-sas-overlap-rise">
+          <div key={`img-${active.id}`} className={`${active.video ? 'lg:col-span-7' : 'lg:col-span-5 xl:col-span-6'} relative z-30 flex justify-center lg:justify-start animate-sas-overlap-rise`}>
             <div
-              className={`relative w-full max-w-xl lg:max-w-none -mt-8 sm:-mt-10 lg:-ml-16 xl:-ml-20 overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-4 border-white/20 group ${
+              className={`relative w-full lg:max-w-none -mt-8 sm:-mt-10 lg:-ml-16 xl:-ml-20 overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-4 border-white/20 group ${
                 active.video
                   ? // Landscape (16:9) video: a plain rectangle at every size so the whole frame shows.
-                    'aspect-video lg:-my-6 rounded-2xl bg-black'
-                  : 'aspect-[4/5] sm:aspect-[1/1] lg:aspect-auto lg:h-[540px] xl:h-[600px] lg:-my-14 rounded-3xl lg:rounded-r-[120px]'
+                    'aspect-video lg:-my-6 lg:w-[calc(100%+4rem)] xl:w-[calc(100%+5rem)] rounded-2xl bg-black'
+                  : 'max-w-xl aspect-[4/5] sm:aspect-[1/1] lg:aspect-auto lg:h-[540px] xl:h-[600px] lg:-my-14 rounded-3xl lg:rounded-r-[120px]'
               }`}
             >
               {active.video ? (
@@ -201,7 +201,7 @@ export default function WhyChooseRkps() {
           </div>
 
           {/* Right Column: Content + 4 Circular Line-Icon Stat Cards + In-Card Navigation */}
-          <div key={`txt-${active.id}`} className="lg:col-span-7 xl:col-span-6 relative z-10 flex flex-col justify-center lg:pl-4 animate-sas-slide-up">
+          <div key={`txt-${active.id}`} className={`${active.video ? 'lg:col-span-5' : 'lg:col-span-7 xl:col-span-6'} relative z-10 flex flex-col justify-center lg:pl-4 animate-sas-slide-up`}>
             <span className="text-xs sm:text-sm font-extrabold tracking-[0.2em] text-[#faba28] uppercase">
               {active.kicker}
             </span>

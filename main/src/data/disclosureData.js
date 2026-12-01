@@ -1,0 +1,70 @@
+// CBSE Mandatory Public Disclosure (Appendix IX of the CBSE Affiliation Bye-Laws 2018).
+// The section and row layout follows the format CBSE prescribes.
+//
+// Values marked PENDING still need the school's official figures.
+//   - Text rows: replace `value`.
+//   - Document rows: put the PDF in /public/disclosure/ and set `file`, e.g. "/disclosure/affiliation-letter.pdf".
+//     A document row without `file` shows "To be uploaded".
+import { SCHOOL_INFO } from './rkpsData';
+
+export const PENDING = 'To be updated';
+
+export const DISCLOSURE_UPDATED = '2026-11-30';
+
+export const GENERAL_INFO = [
+  { label: 'Name of the School', value: SCHOOL_INFO.name },
+  { label: 'Affiliation No. (if applicable)', value: '2132212 / 2130572' },
+  { label: 'School Code (if applicable)', value: '60883' },
+  { label: 'Complete Address with Pin Code', value: SCHOOL_INFO.campusAddresses[0].address },
+  { label: 'Principal Name', value: SCHOOL_INFO.principal },
+  { label: 'Principal Qualification', value: PENDING },
+  { label: 'School Email ID', value: SCHOOL_INFO.email, href: `mailto:${SCHOOL_INFO.email}` },
+  { label: 'Contact Details (Landline / Mobile)', value: SCHOOL_INFO.phones.join(', ') }
+];
+
+export const DOCUMENTS = [
+  { label: 'Copies of Affiliation / Upgradation Letter and Recent Extension of Affiliation, if any' },
+  { label: 'Copies of Societies / Trust / Company Registration / Renewal Certificate, as applicable' },
+  { label: 'Copy of No Objection Certificate (NOC) issued, if applicable, by the State Government / UT' },
+  { label: 'Copies of Recognition Certificate under RTE Act, 2009, and its renewal if applicable' },
+  { label: 'Copy of Valid Building Safety Certificate as per the National Building Code' },
+  { label: 'Copy of Valid Fire Safety Certificate issued by the Competent Authority' },
+  { label: 'Copy of the DEO Certificate submitted by the school for affiliation / upgradation / extension of affiliation, or self-certification by school' },
+  { label: 'Copies of Valid Water, Health and Sanitation Certificates' }
+];
+
+export const ACADEMIC_DOCUMENTS = [
+  { label: 'Fee Structure of the School', file: '/fee-structure.pdf' },
+  { label: 'Annual Academic Calendar' },
+  { label: 'List of School Management Committee (SMC)' },
+  { label: 'List of Parents Teachers Association (PTA) Members' },
+  { label: 'Last Three-Year Result of the Board Examination as per Applicability' }
+];
+
+// Class X board results. Add one row per year, newest first.
+export const RESULTS_CLASS_X = [
+  { year: '2025', registered: PENDING, passed: PENDING, percentage: '100%', remarks: '' },
+  { year: '2024', registered: PENDING, passed: PENDING, percentage: '100%', remarks: '' },
+  { year: '2023', registered: PENDING, passed: PENDING, percentage: '100%', remarks: '' }
+];
+
+export const STAFF = [
+  { label: 'Principal', value: SCHOOL_INFO.principal },
+  { label: 'Total No. of Teachers', value: PENDING },
+  { label: '— PGT', value: PENDING },
+  { label: '— TGT', value: PENDING },
+  { label: '— PRT', value: PENDING },
+  { label: 'Teachers Section Ratio', value: PENDING },
+  { label: 'Details of Special Educator', value: PENDING },
+  { label: 'Details of Counsellor and Wellness Teacher', value: PENDING }
+];
+
+export const INFRASTRUCTURE = [
+  { label: 'Total Campus Area of the School (in sq. mtr.)', value: PENDING },
+  { label: 'No. and Size of the Classrooms (in sq. mtr.)', value: PENDING },
+  { label: 'No. and Size of Laboratories including Computer Labs (in sq. mtr.)', value: PENDING },
+  { label: 'Internet Facility (Y/N)', value: 'Y' },
+  { label: 'No. of Girls Toilets', value: PENDING },
+  { label: 'No. of Boys Toilets', value: PENDING },
+  { label: "Link of YouTube Video of the Inspection of School covering the Infrastructure", value: PENDING }
+];
