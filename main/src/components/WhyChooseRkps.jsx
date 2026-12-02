@@ -79,8 +79,8 @@ export default function WhyChooseRkps() {
             style={{ transitionDelay: '150ms' }}
             className="sas-reveal-up mt-4 text-sm sm:text-base text-white/80 leading-relaxed font-normal"
           >
-            Choosing Radha Krishna Public School means embracing excellence, innovation, and endless opportunities.
-            Personalized learning, attentive mentoring, and a vibrant community help students thrive and prepare for a future full of possibilities.
+            At Radha Krishna Public School, children get good teaching, personal attention, and plenty of activities.
+            Here is what makes RKPS a school parents trust.
           </p>
 
           {/* Horizontal Tab Bar */}
@@ -184,6 +184,16 @@ export default function WhyChooseRkps() {
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
 
+              {/* Name plate for the Director / Principal tabs */}
+              {active.person && (
+                <div className="absolute bottom-4 left-4 right-20 z-10 pointer-events-none">
+                  <div className="inline-block bg-[#071f4c]/85 backdrop-blur-md border-l-4 border-[#faba28] px-4 py-2 rounded-r-md shadow-lg">
+                    <div className="font-bebas text-xl sm:text-2xl text-white tracking-wider leading-none">{active.person.name}</div>
+                    <div className="mt-1 text-[11px] font-bold uppercase tracking-widest text-[#faba28]">{active.person.role}</div>
+                  </div>
+                </div>
+              )}
+
               {tabVideo && (
                 <button
                   type="button"
@@ -242,22 +252,19 @@ export default function WhyChooseRkps() {
             </div>
 
             {/* In-Card Bottom Navigation Strip (SAS Signature Style) */}
-            <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
-              <div className="text-xs font-bold tracking-widest uppercase text-white/60">
-                0{activeTabIdx + 1} / 0{WHY_CHOOSE_TABS.length} — {active.tabLabel}
-              </div>
+            <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-end">
               <div className="flex gap-2">
                 <button
                   onClick={prevTab}
                   className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#a22634] text-white flex items-center justify-center border border-white/25 hover:border-[#a22634] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
-                  aria-label="Previous Dossier"
+                  aria-label="Previous"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
                 <button
                   onClick={nextTab}
                   className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#a22634] text-white flex items-center justify-center border border-white/25 hover:border-[#a22634] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
-                  aria-label="Next Dossier"
+                  aria-label="Next"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>

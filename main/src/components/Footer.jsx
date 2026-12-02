@@ -62,7 +62,7 @@ export default function Footer({ onNavigateAction }) {
 
             <p className="mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
               Affiliated to the Central Board of Secondary Education (CBSE), New Delhi.
-              Committed to holistic education, moral values, scientific inquiry, and athletic excellence.
+              Good education, good values, and plenty of sports and activities for every child.
             </p>
 
             {/* Social Icons */}

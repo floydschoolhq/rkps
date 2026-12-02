@@ -14,7 +14,7 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
         kicker="Office of the Principal"
         title="From the"
         accent="Principal's Desk"
-        subtitle="“The mind is not a vessel to be filled, but a fire to be kindled.” Nurturing young scholars to think independently, act empathetically, and lead courageously."
+        subtitle="A message from our Principal on how we teach, guide, and care for every child at RKPS."
         image={principalImg}
       />
 
@@ -37,7 +37,7 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
 
               <div className="text-center space-y-1">
                 <span className="text-[11px] font-bold text-[#a22634] uppercase tracking-widest block mb-1">
-                  Academic Head &amp; Senior Pedagogue
+                  Academic Head
                 </span>
                 <h2 className="text-2xl font-black text-[#0b2a63] heading-serif">
                   Dr. Rupa Tyagi
@@ -46,22 +46,22 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
                   Principal, Radha Krishna Public School
                 </p>
                 <p className="text-xs text-slate-500 font-medium pt-1">
-                  Ph.D. • 22+ Years in CBSE Senior Secondary Pedagogy
+                  Ph.D. • 22+ Years of Teaching Experience
                 </p>
               </div>
 
               <div className="mt-6 pt-6 border-t border-slate-100 space-y-3 text-xs text-slate-700 font-medium">
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#a22634] shrink-0" />
-                  <span>National CBSE Curriculum &amp; Assessment Mentor</span>
+                  <span>Leads CBSE teaching and assessment at RKPS</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#a22634] shrink-0" />
-                  <span>Champion of Experiential &amp; Inquiry-Based Learning</span>
+                  <span>Encourages hands-on, activity-based learning</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#a22634] shrink-0" />
-                  <span>Individualized Child Mentorship &amp; Counseling Specialist</span>
+                  <span>Guides students and parents one-to-one</span>
                 </div>
               </div>
 
@@ -71,7 +71,7 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
                   className="font-bebas w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#0b2a63] hover:bg-[#a22634] text-white text-base sm:text-lg uppercase tracking-wider transition-all shadow-md text-center"
                 >
                   <Mail className="w-4 h-4 text-[#faba28]" />
-                  <span>Schedule Academic Interaction</span>
+                  <span>Meet the Principal</span>
                 </Link>
               </div>
             </div>
@@ -80,7 +80,7 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
             <div className="bg-[#f8f9fa] rounded-2xl p-6 border border-[#a22634]/80 shadow-xs relative">
               <Quote className="w-8 h-8 text-[#a22634]/30 absolute top-4 right-4" />
               <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed italic relative z-10">
-                “Every student who walks through our gates brings a universe of potential. Our sacred mission is to guide that potential into purpose, confidence, and compassion.”
+                “Every child who comes to RKPS has something special. Our job is to help them find it and grow into confident, caring people.”
               </p>
             </div>
           </div>
@@ -99,18 +99,18 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
                   <img src="/logo.jpg" alt="RKPS" className="w-10 h-10 rounded-full object-contain border border-slate-300" />
                   <div>
                     <h3 className="text-xs font-black tracking-wider text-[#0b2a63] uppercase">Radha Krishna Public School</h3>
-                    <p className="text-[10px] text-slate-500 font-medium">Affiliated to CBSE, New Delhi • Affiliation #0b2a632</p>
+                    <p className="text-[10px] text-slate-500 font-medium">Affiliated to CBSE, New Delhi • Affiliation No. 2132212 / 2130572</p>
                   </div>
                 </div>
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest bg-white px-2.5 py-1 rounded border border-slate-200">
-                  OFFICIAL COMMUNIQUE
+                  PRINCIPAL'S MESSAGE
                 </span>
               </div>
             </div>
 
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0b2a63] heading-serif">
-                Dear Parents, Esteemed Teachers, and Aspiring Scholars,
+                Dear Parents and Students,
               </h2>
             </div>
 
@@ -118,16 +118,16 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
 
             <div className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed font-normal">
               <p>
-                It gives me profound joy to welcome you to the dynamic learning fraternity of Radha Krishna Public School. In an era characterised by swift technological evolution and shifting global paradigms, the essence of genuine education remains constant: discovering the distinct genius within every child and empowering them to live a life of meaningful impact.
+                I am happy to welcome you to Radha Krishna Public School. The world is changing fast, but the purpose of a good education stays the same: to help every child discover their strengths and use them well.
               </p>
               <p>
-                At RKPS, education is not an assembly line of memorised facts. It is an experiential odyssey. We have meticulously designed our CBSE curriculum to foster critical reasoning, bilingual eloquence, scientific inquiry, and collaborative creativity. In our classrooms, questions are celebrated, curiosity is rewarded, and mistakes are embraced as indispensable stepping stones toward mastery.
+                At RKPS, we want children to understand, not just memorise. Our CBSE teaching builds clear thinking, good English and Hindi, an interest in science, and teamwork. Students are encouraged to ask questions, and mistakes are treated as part of learning.
               </p>
               <p>
-                Equally fundamental is our dedication to emotional intelligence and moral strength. We want our students to not only excel in their CBSE board examinations and Olympiads, but also to possess the empathy to uplift others, the courage to stand for truth, and the resilience to weather life’s storms with equanimity.
+                We also care about how our students feel and behave. We want them to do well in their board exams and Olympiads, and also to be kind, honest, and able to handle difficulties calmly.
               </p>
               <p>
-                To our respected parents: thank you for placing your sacred trust in us. We consider the relationship between the school and home as an unbreakable partnership. To our dearest students: dream audaciously, work diligently, and never underestimate the power of your curiosity.
+                To our parents: thank you for trusting us with your children. School and home work best together, and our doors are always open. To our students: dream big, work hard, and keep asking questions.
               </p>
             </div>
 

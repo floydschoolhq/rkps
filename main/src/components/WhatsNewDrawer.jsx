@@ -21,9 +21,9 @@ export default function WhatsNewDrawer({ isOpen, onClose, onNavigateAction }) {
   }, [isOpen, onClose]);
 
   const quickActions = [
-    { label: 'Admissions 2026–27', desc: 'Roadmap, age criteria & seats', to: '/admissions', icon: GraduationCap },
-    { label: 'Schedule a Campus Visit', desc: 'Book a guided walkthrough', action: 'visit', icon: Calendar },
-    { label: 'Interactive Virtual Tour', desc: 'Explore our 12-acre campus', action: 'virtual-tour', icon: Compass },
+    { label: 'Admissions 2026–27', desc: 'Process, age criteria & seats', to: '/admissions', icon: GraduationCap },
+    { label: 'Schedule a Campus Visit', desc: 'Book a guided campus tour', action: 'visit', icon: Calendar },
+    { label: 'Interactive Virtual Tour', desc: 'Take a look around our campus', action: 'virtual-tour', icon: Compass },
     { label: 'Fee Structure & Downloads', desc: 'CBSE syllabus, datesheets & PDFs', to: '/downloads', icon: FileText }
   ];
 
@@ -32,28 +32,28 @@ export default function WhatsNewDrawer({ isOpen, onClose, onNavigateAction }) {
       date: 'Nov 2026',
       tag: 'Admissions',
       title: 'Admissions Open for Session 2026–27 (Nursery to Class X)',
-      desc: 'Limited seats available across Pre-Primary, Primary, Middle, and Secondary wings.',
+      desc: 'Limited seats in Pre-Primary, Primary, Middle, and Secondary classes.',
       to: '/admissions'
     },
     {
       date: 'Oct 2026',
-      tag: 'CBSE Distinction',
+      tag: 'Board Results',
       title: '100% CBSE Class X Board Results with Subject Toppers',
-      desc: 'Our Class X scholars achieved a 100% pass record, with a highest score of 99.0% in the CBSE 2025 board examinations.',
+      desc: 'Our Class X students achieved a 100% pass result, with a highest score of 99.0% in the CBSE 2025 board examinations.',
       to: '/#future'
     },
     {
       date: 'Oct 2026',
       tag: 'Robotics & STEM',
       title: 'Atal Tinkering Lab Team Wins Regional AI Innovation Cup',
-      desc: 'Junior robotics guild engineered an autonomous microclimate irrigation rover.',
+      desc: 'Our junior robotics team built a self-driving plant-watering robot.',
       to: '/facilities#labs'
     },
     {
       date: 'Sept 2026',
       tag: 'Athletics',
       title: 'District Inter-School Sports & Taekwondo Champions Trophy',
-      desc: 'RKPS athletic squads swept top honors across cricket, basketball, and martial arts.',
+      desc: 'RKPS teams won top places in cricket, basketball, and martial arts.',
       to: '/gallery'
     }
   ];
@@ -141,7 +141,7 @@ export default function WhatsNewDrawer({ isOpen, onClose, onNavigateAction }) {
           {/* Latest Campus Updates */}
           <div className="p-6 space-y-4">
             <div className="text-[11px] font-extrabold text-[#072761] uppercase tracking-widest">
-              Latest School Bulletins
+              Latest News
             </div>
             {updates.map((item, i) => (
               <button

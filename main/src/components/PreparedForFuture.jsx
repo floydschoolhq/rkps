@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ALUMNI_TOPPERS, PARENT_TESTIMONIALS } from '../data/rkpsData';
 import { useInView } from '../hooks/useInView';
 import TabStrip from './ui/TabStrip';
-import Portrait from './ui/Portrait';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { ChevronLeft, ChevronRight, X, Award } from 'lucide-react';
 
@@ -106,7 +105,7 @@ export default function PreparedForFuture() {
   return (
     <section
       ref={sectionRef}
-      className={`pt-20 sm:pt-24 pb-16 sm:pb-20 bg-white relative overflow-hidden ${
+      className={`pt-14 sm:pt-16 pb-12 sm:pb-14 bg-white relative overflow-hidden ${
         inView ? 'sas-in-view' : ''
       }`}
       id="future"
@@ -119,19 +118,18 @@ export default function PreparedForFuture() {
             <span className="text-[#a22634]">THE FUTURE</span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-            The CBSE Class X board examination is an important milestone in the learning journey cherished by the RKPS community.
-            Our students leave Class X as confident young people, prepared not just for their board results but for the next stage of school and life beyond.
-            After all, education should inspire, not just instruct.
+            The CBSE Class X board exam is a big step for every RKPS student.
+            Our students finish Class X with good results and the confidence to take on higher classes and life ahead.
           </p>
         </div>
 
         {/* 2. Exact SAS Rectangular Light-Gray Tab Bar (flush above the full-bleed carousel) */}
-        <div style={{ transitionDelay: '120ms' }} className="sas-reveal-up mt-10 flex justify-center">
+        <div style={{ transitionDelay: '120ms' }} className="sas-reveal-up mt-7 flex justify-center">
           <TabStrip
             activeIndex={activeTab === 'alumni' ? 0 : 1}
             fadeClass="from-[#e5e5e5]"
             wrapperClassName="max-w-full min-w-0"
-            className="inline-flex flex-wrap items-center justify-center bg-[#e5e5e5] px-2 sm:px-5 py-3.5 max-lg:max-w-full max-lg:justify-start"
+            className="inline-flex flex-wrap items-center justify-center bg-[#e5e5e5] px-2 sm:px-5 py-3 sm:py-3.5 max-lg:max-w-full"
           >
             <button
               onClick={() => setActiveTab('alumni')}
@@ -141,7 +139,8 @@ export default function PreparedForFuture() {
                   : 'text-[#131313] hover:text-[#a22634]'
               }`}
             >
-              CBSE 2025 SUBJECT TOPPERS
+              <span className="sm:hidden">2025 TOPPERS</span>
+              <span className="hidden sm:inline">CBSE 2025 SUBJECT TOPPERS</span>
             </button>
             <button
               onClick={() => setActiveTab('parents')}
@@ -151,7 +150,8 @@ export default function PreparedForFuture() {
                   : 'text-[#131313] hover:text-[#a22634]'
               }`}
             >
-              PARENT VOICES & BOARD NUMBERS
+              <span className="sm:hidden">PARENT VOICES</span>
+              <span className="hidden sm:inline">PARENT VOICES & BOARD NUMBERS</span>
             </button>
           </TabStrip>
         </div>
@@ -159,13 +159,13 @@ export default function PreparedForFuture() {
 
       {/* 3. Full-Bleed Edge-to-Edge Content Area */}
       <div style={{ transitionDelay: '200ms' }} className="sas-reveal-up w-full">
-        {/* TAB 1: SAS Full-Bleed 5-Slot Portrait Carousel (3 Full Center + 2 Edge Peeks) */}
+        {/* TAB 1: 5-slot topper card carousel (3 full centre + 2 edge peeks) */}
         {activeTab === 'alumni' && (
           <div key="tab-alumni" className="relative w-full overflow-hidden animate-fadeIn">
             {/* Left Floating Crimson Circular Arrow (positioned at inner-left card edge) */}
             <button
               onClick={prevSlide}
-              className="absolute left-3 sm:left-6 lg:left-[11.2%] top-1/2 max-lg:top-[34%] -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white flex items-center justify-center shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+              className="absolute left-2 sm:left-6 lg:left-[11.2%] top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white flex items-center justify-center shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
               aria-label="Previous topper profile"
             >
               <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -174,7 +174,7 @@ export default function PreparedForFuture() {
             {/* Right Floating Crimson Circular Arrow (positioned at inner-right card edge) */}
             <button
               onClick={nextSlide}
-              className="absolute right-3 sm:right-6 lg:right-[11.2%] top-1/2 max-lg:top-[34%] -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white flex items-center justify-center shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+              className="absolute right-2 sm:right-6 lg:right-[11.2%] top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white flex items-center justify-center shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
               aria-label="Next topper profile"
             >
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -199,34 +199,27 @@ export default function PreparedForFuture() {
                   <article
                     key={`${offset}-${scholar.id}`}
                     onClick={() => openProfile(idx)}
-                    className={`${visibilityClass} relative shrink-0 w-[86vw] sm:w-[68vw] md:w-[31.5vw] lg:w-[24.8vw] max-w-[380px] aspect-[344/510] max-h-[560px] bg-[#131313] overflow-hidden group cursor-pointer select-none`}
+                    className={`${visibilityClass} relative shrink-0 w-[72vw] sm:w-[60vw] md:w-[31.5vw] lg:w-[24.8vw] max-w-[380px] aspect-[4/5] md:aspect-[344/330] max-h-[350px] bg-[#0b2a63] overflow-hidden group cursor-pointer select-none`}
                   >
-                    {/* Full-Bleed Portrait Image */}
-                    <Portrait
-                      src={scholar.image}
-                      name={scholar.name}
-                      imgClassName="w-full h-full object-cover object-top transition-transform duration-500 ease-sas group-hover:scale-105"
-                      className="pb-24"
-                    />
-
-                    {/* Default Bottom Gradient Scrim */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent transition-opacity duration-400 group-hover:opacity-0 pointer-events-none" />
-
-                    {/* DEFAULT STATE: Bottom Gold Class Year + White Bebas Name + Short Red Dash */}
-                    <div className="absolute inset-x-0 bottom-0 pb-7 px-5 text-center flex flex-col items-center transition-all duration-400 ease-sas group-hover:opacity-0 group-hover:-translate-y-4 pointer-events-none">
-                      <span className="text-xs sm:text-sm font-bold text-[#faba28] tracking-wide">
-                        {scholar.classYear}
-                      </span>
-                      <h3 className="font-bebas text-3xl sm:text-[38px] text-white tracking-wider uppercase leading-none mt-1 drop-shadow">
+                    {/* DEFAULT STATE: text-only topper card (score, subject, name) */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#0e3478] via-[#0b2a63] to-[#061a40] px-6 py-5 text-center flex flex-col items-center justify-center transition-all duration-400 ease-sas group-hover:opacity-0 group-hover:-translate-y-4 pointer-events-none">
+                      <ScholarCapBooksIcon className="w-10 h-10 text-[#faba28]" />
+                      <div className="mt-3 font-bebas text-5xl sm:text-6xl text-[#faba28] tracking-wider leading-none">
+                        {scholar.score}
+                      </div>
+                      <div className="mt-2 text-xs sm:text-sm font-semibold text-white/80">{scholar.highlight}</div>
+                      <span className="w-10 h-[2.5px] bg-[#a22634] my-4 block" />
+                      <h3 className="font-bebas text-3xl sm:text-[34px] text-white tracking-wider uppercase leading-none">
                         {scholar.name}
                       </h3>
-                      <span className="w-7 h-[2.5px] bg-[#a22634] mt-3 block" />
+                      <span className="mt-2 text-xs font-bold text-[#faba28] tracking-wide">{scholar.classYear}</span>
+                      <span className="md:hidden mt-4 text-[10px] font-bold uppercase tracking-widest text-white/60">Tap to view profile</span>
                     </div>
 
                     {/* HOVER / ACTIVE STATE (Exact Match of SAS Center Card "Alisha Bhandari") */}
                     <div className="absolute inset-0 bg-black/80 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-400 ease-sas flex flex-col justify-between">
                       {/* Centered Content Block */}
-                      <div className="flex-1 flex flex-col items-center justify-center text-center px-6 sm:px-8 pt-6 pb-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-400 ease-sas">
+                      <div className="flex-1 flex flex-col items-center justify-center text-center px-6 sm:px-8 pt-4 pb-3 translate-y-4 group-hover:translate-y-0 transition-transform duration-400 ease-sas">
                         <span className="text-xs sm:text-sm font-bold text-[#faba28] tracking-wide">
                           {scholar.classYear}
                         </span>
@@ -235,7 +228,7 @@ export default function PreparedForFuture() {
                         </h3>
 
                         {/* Crimson Horizontal Rule */}
-                        <span className="w-16 h-[2px] bg-[#a22634] my-4 block" />
+                        <span className="w-16 h-[2px] bg-[#a22634] my-3 block" />
 
                         {/* Student Quote (only when the student has given one), else the factual summary */}
                         <p className="text-xs sm:text-[13.5px] text-white/90 leading-relaxed font-normal max-w-[260px]">
@@ -243,7 +236,7 @@ export default function PreparedForFuture() {
                         </p>
 
                         {/* Subtle Divider */}
-                        <span className="w-4/5 h-px bg-white/25 my-5 block" />
+                        <span className="w-4/5 h-px bg-white/25 my-3 block" />
 
                         {/* Gold Scholar Cap on Books Emblem + Tenure/Achievement */}
                         <div className="flex items-center justify-center gap-3 text-left">
@@ -292,15 +285,15 @@ export default function PreparedForFuture() {
 
         {/* TAB 2: Parent Voices & Board Numbers */}
         {activeTab === 'parents' && (
-          <div key="tab-parents" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 animate-fadeIn">
+          <div key="tab-parents" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 animate-fadeIn">
             {/* Board Result Numbers Strip */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
               {BOARD_NUMBERS.map((stat, i) => (
                 <div
                   key={i}
-                  className="bg-[#071f4c] text-white p-6 text-center border-b-4 border-[#a22634] shadow-md"
+                  className="bg-[#071f4c] text-white p-4 sm:p-6 text-center border-b-4 border-[#a22634] shadow-md"
                 >
-                  <div className="font-bebas text-4xl sm:text-5xl text-[#faba28] tracking-wider leading-none">
+                  <div className="font-bebas text-3xl sm:text-5xl text-[#faba28] tracking-wider leading-none">
                     {stat.num}
                   </div>
                   <div className="mt-2 text-xs sm:text-sm text-white/85 font-medium">
@@ -311,7 +304,7 @@ export default function PreparedForFuture() {
             </div>
 
             {/* Parent Video Reviews */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 max-w-xl mx-auto">
               {PARENT_TESTIMONIALS.map((item) => (
                 <figure
                   key={item.src}
@@ -325,7 +318,7 @@ export default function PreparedForFuture() {
                     className="w-full aspect-[9/16] object-cover bg-black"
                     aria-label={item.title}
                   />
-                  <figcaption className="px-5 py-3 font-bebas text-xl text-white tracking-wide uppercase">
+                  <figcaption className="px-3 sm:px-5 py-2 sm:py-3 font-bebas text-base sm:text-xl text-white tracking-wide uppercase">
                     {item.title}
                   </figcaption>
                 </figure>
@@ -343,7 +336,7 @@ export default function PreparedForFuture() {
             if (e.target === e.currentTarget) setSelectedProfileIdx(null);
           }}
         >
-          <div className="modal-panel relative bg-white max-w-3xl w-full shadow-2xl grid grid-cols-1 md:grid-cols-12 animate-scaleUp border-b-4 border-[#a22634]">
+          <div className="modal-panel relative bg-white max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl grid grid-cols-1 md:grid-cols-12 animate-scaleUp border-b-4 border-[#a22634]">
             <button
               onClick={() => setSelectedProfileIdx(null)}
               className="absolute top-3 right-3 z-20 w-11 h-11 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white flex items-center justify-center transition-colors cursor-pointer shadow-md"
@@ -352,20 +345,8 @@ export default function PreparedForFuture() {
               <X className="w-5 h-5" />
             </button>
 
-            {/* Left Portrait */}
-            <div className="md:col-span-5 aspect-[4/3] sm:aspect-[4/5] md:aspect-auto bg-[#071f4c] relative">
-              <Portrait
-                src={activeProfile.image}
-                name={activeProfile.name}
-                imgClassName="w-full h-full object-cover object-top"
-              />
-              <div className="absolute bottom-4 left-4 bg-[#faba28] text-[#071f4c] font-bebas text-sm px-3 py-1 tracking-wider uppercase shadow">
-                {activeProfile.score}
-              </div>
-            </div>
-
-            {/* Right Story Dossier */}
-            <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+            {/* Topper details */}
+            <div className="md:col-span-12 p-5 sm:p-8 pr-16 sm:pr-16 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-extrabold tracking-widest uppercase text-[#a22634]">
                   {activeProfile.classYear} • {activeProfile.stream}
@@ -375,7 +356,7 @@ export default function PreparedForFuture() {
                 </h3>
                 <div className="inline-flex items-center gap-2 mt-3 px-3 py-1 bg-[#071f4c]/5 text-[#0b2a63] text-xs font-bold">
                   <Award className="w-4 h-4 text-[#a22634]" />
-                  <span>{activeProfile.highlight}</span>
+                  <span>{activeProfile.score} • {activeProfile.highlight}</span>
                 </div>
 
                 {activeProfile.quote && (
@@ -398,14 +379,14 @@ export default function PreparedForFuture() {
                   <button
                     onClick={() => setSelectedProfileIdx((p) => (p - 1 + total) % total)}
                     className="w-11 h-11 rounded-full border border-slate-300 hover:bg-[#0b2a63] hover:text-white hover:border-[#0b2a63] flex items-center justify-center transition-colors cursor-pointer"
-                    aria-label="Previous scholar"
+                    aria-label="Previous topper"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => setSelectedProfileIdx((p) => (p + 1) % total)}
                     className="w-11 h-11 rounded-full border border-slate-300 hover:bg-[#0b2a63] hover:text-white hover:border-[#0b2a63] flex items-center justify-center transition-colors cursor-pointer"
-                    aria-label="Next scholar"
+                    aria-label="Next topper"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>

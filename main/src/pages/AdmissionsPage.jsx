@@ -11,22 +11,22 @@ export default function AdmissionsPage({ onOpenAdmission }) {
     {
       num: '01',
       title: 'Online Registration',
-      desc: 'Fill out the online admission registration form or visit our campus admissions helpdesk to procure the 2026–27 prospectus.'
+      desc: 'Fill in the online registration form, or collect the 2026–27 prospectus from the school admissions desk.'
     },
     {
       num: '02',
-      title: 'Interaction & Aptitude',
-      desc: 'Informal student-parent interaction for early years; foundational aptitude assessment for Grades I to X.'
+      title: 'Interaction & Assessment',
+      desc: 'A friendly interaction for Nursery to UKG, and a simple assessment for Classes I to X.'
     },
     {
       num: '03',
       title: 'Document Verification',
-      desc: 'Submission and verification of birth certificate, previous school report cards, transfer certificate, and scholar photographs.'
+      desc: 'Submit the birth certificate, previous report cards, transfer certificate, and student photographs for checking.'
     },
     {
       num: '04',
       title: 'Admission Confirmation',
-      desc: 'Offer letter issuance and fee deposition to secure the student’s seat for academic session 2026–27.'
+      desc: 'Receive the admission letter and pay the fee to confirm your child’s seat for session 2026–27.'
     }
   ];
 
@@ -38,8 +38,8 @@ export default function AdmissionsPage({ onOpenAdmission }) {
   ];
 
   const documents = [
-    'Original Birth Certificate issued by Municipal Corporation (for Nursery to Grade I)',
-    'Transfer Certificate (TC) countersigned by appropriate education authority (Grade II onwards)',
+    'Original Birth Certificate issued by Municipal Corporation (for Nursery to Class I)',
+    'Transfer Certificate (TC) countersigned by appropriate education authority (Class II onwards)',
     'Previous year’s final report card / mark sheet from recognized school',
     '4 passport-size photographs of the student and 2 each of both parents / guardians',
     'Aadhar Card copies of the child and parents',
@@ -49,11 +49,11 @@ export default function AdmissionsPage({ onOpenAdmission }) {
   const faqs = [
     {
       q: 'What is the admission procedure for mid-session transfers?',
-      a: 'Mid-session admissions are subject to vacancy in the respective grade. Parents must provide the previous school TC countersigned by the education department and last term academic report card.'
+      a: 'Mid-session admission depends on seats being available in that class. Parents must provide the previous school TC countersigned by the education department and last term academic report card.'
     },
     {
       q: 'Are transportation facilities available across Ghaziabad and Noida?',
-      a: 'Yes, RKPS maintains a dedicated fleet of GPS-monitored, air-conditioned school buses with CCTV surveillance and female attendants covering all major residential corridors in Indirapuram, Vaishali, Vasundhara, Crossing Republik, Noida, and East Delhi.'
+      a: 'Yes. RKPS school buses have GPS tracking, CCTV, and a female attendant, and cover the main areas around the school. Please contact the school office for routes.'
     },
     {
       q: 'Which classes does RKPS offer?',
@@ -61,7 +61,7 @@ export default function AdmissionsPage({ onOpenAdmission }) {
     },
     {
       q: 'Does RKPS offer scholarship programs for meritorious students?',
-      a: 'Yes, merit-based tuition fee waivers are awarded to students demonstrating exceptional academic distinction in Class X Board Examinations, national sports championships, and NTSE/Olympiad qualifiers.'
+      a: 'Yes. Students with excellent results, or who do well in national sports or Olympiads, can receive a tuition fee concession.'
     }
   ];
 
@@ -73,8 +73,8 @@ export default function AdmissionsPage({ onOpenAdmission }) {
         crumbs={[{ label: 'Admissions' }, { label: 'Process & Guidelines' }]}
         kicker="Academic Session 2026–27 • Admissions Open"
         title="Admissions"
-        accent="Roadmap & Criteria"
-        subtitle="Join the Radha Krishna Public School family. We invite forward-thinking parents and aspiring learners to discover a 25-year tradition of scholastic distinction and holistic character building."
+        accent="Process & Criteria"
+        subtitle="Admissions are open for Nursery to Class X. Here is everything you need to know: the process, age criteria, and documents."
         image={admHeroImg}
       >
         <div className="flex flex-wrap items-center gap-3">
@@ -90,11 +90,11 @@ export default function AdmissionsPage({ onOpenAdmission }) {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">Enrolment Process</span>
           <h2 className="text-3xl sm:text-4xl font-black text-[#0b2a63] heading-serif mt-1">
-            4-Step Admission Journey
+            4-Step Admission Process
           </h2>
           <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
           <p className="text-sm text-slate-600 mt-2 font-normal">
-            A seamless, transparent admission protocol designed to understand your child's distinct strengths and aspirations.
+            A simple, clear admission process in four steps.
           </p>
         </div>
 
@@ -158,7 +158,7 @@ export default function AdmissionsPage({ onOpenAdmission }) {
             </div>
             <div>
               <h3 className="text-xl sm:text-2xl font-bold heading-serif text-white">
-                Mandatory Documentation Checklist
+                Documents Required
               </h3>
               <p className="text-xs text-slate-300">Please prepare self-attested photocopies along with original documents for verification</p>
             </div>

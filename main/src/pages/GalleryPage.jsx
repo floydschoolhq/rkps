@@ -112,7 +112,7 @@ export default function GalleryPage({ onOpenAdmission, onOpenVirtualTour }) {
         kicker="Campus Memories & Moments"
         title="Photo &"
         accent="Media Gallery"
-        subtitle="Explore glimpses of daily campus life, scientific inquiry, sports achievements, and vibrant celebrations at Radha Krishna Public School."
+        subtitle="Photos of everyday school life, science activities, sports, and celebrations at Radha Krishna Public School."
         image={studentsSmilingImg}
       >
         {onOpenVirtualTour && (

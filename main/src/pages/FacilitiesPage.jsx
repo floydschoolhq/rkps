@@ -17,86 +17,86 @@ import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 const facilityBentoItems = [
   {
     id: 'campus',
-    title: 'Main Campus & Foundation Wing',
-    subtitle: 'Spacious 12-acre verdant academic grounds, smart administrative facilities, and nurturing foundational learning spaces.',
-    tag: 'Flagship Campus',
+    title: 'Main Campus',
+    subtitle: 'A green, secure campus with smart classrooms and safe spaces for young learners.',
+    tag: 'Main Campus',
     category: 'academic',
     tagColor: 'bg-[#faba28] text-[#0b2a63] font-black',
     image: exteriorImg,
     span: 'lg:col-span-2 lg:row-span-2 min-h-[380px] sm:min-h-[440px] lg:min-h-[500px]',
     icon: Building2,
-    badgeFeatures: ['12-Acre Campus', 'Estd. 1999', 'CCTV Secured'],
-    details: 'Spanning 12 verdant acres in Ghaziabad, our flagship campus houses architect-designed academic wings, sprawling sports grounds, multimedia smart classrooms, and specialized research blocks for holistic development from Nursery to Class X.'
+    badgeFeatures: ['Green Campus', 'Estd. 2004', 'CCTV Secured'],
+    details: 'Our main campus in Ghaziabad has classroom blocks, sports grounds, smart classrooms, and labs for students from Nursery to Class X.'
   },
   {
     id: 'library',
     anchorId: 'library',
-    title: 'Central Library & Digital Hub',
-    subtitle: '20,000+ literary volumes, high-speed digital research terminals, and quiet study carrels.',
-    tag: 'Knowledge Repository',
+    title: 'Library',
+    subtitle: '20,000+ books, computers with internet, and a quiet reading area.',
+    tag: 'Library',
     category: 'library',
     tagColor: 'bg-[#0b2a63] text-white font-bold',
     image: libraryImg,
     span: 'lg:col-span-1 min-h-[230px] sm:min-h-[240px]',
     icon: BookOpen,
-    badgeFeatures: ['20,000+ Volumes', 'Digital Carrels'],
-    details: 'Equipped with over 20,000 reference volumes, international scholastic journals, digital carrels, and high-speed internet terminals fostering independent inquiry.'
+    badgeFeatures: ['20,000+ Books', 'Reading Area'],
+    details: 'Over 20,000 books, magazines, and reference materials, with computers and internet access for project work and reading.'
   },
   {
     id: 'senior-wing',
     anchorId: 'classrooms',
-    title: 'Secondary Academic Wing',
-    subtitle: 'Multimedia smart classrooms, dedicated CBSE distinction mentorship, and advanced experimental science wings.',
-    tag: 'Academic Distinction',
+    title: 'Secondary Wing (Classes IX–X)',
+    subtitle: 'Smart classrooms, board exam guidance, and science labs for Classes IX and X.',
+    tag: 'Academics',
     category: 'academic',
     tagColor: 'bg-[#a22634] text-white font-bold',
     image: classroomImg,
     span: 'lg:col-span-1 min-h-[230px] sm:min-h-[240px]',
     icon: ShieldCheck,
     isFeatured: true, // Signature amber border from reference design
-    badgeFeatures: ['Smart Classrooms', 'CBSE Distinction', 'Expert Mentors'],
+    badgeFeatures: ['Smart Classrooms', 'Board Exam Prep', 'Experienced Teachers'],
     details: 'Smart classrooms for Classes IX and X with focused CBSE board preparation, regular revision tests, and subject mentoring by experienced faculty.'
   },
   {
     id: 'stem-lab',
     anchorId: 'labs',
-    title: 'Robotics & STEM Innovation Lab',
-    subtitle: 'Hands-on robotics kits, coding stations, 3D prototyping, and IoT experimentation benches.',
-    tag: 'Future-Ready STEM',
+    title: 'Robotics & STEM Lab',
+    subtitle: 'Robotics kits, coding computers, and hands-on electronics projects.',
+    tag: 'STEM',
     category: 'stem',
     tagColor: 'bg-[#0b2a63] text-white font-bold',
     image: smartClassImg,
     span: 'lg:col-span-1 min-h-[240px] sm:min-h-[260px]',
     icon: Cpu,
-    badgeFeatures: ['Atal Tinkering', 'Robotics Kits', '3D Prototyping'],
-    details: 'State-of-the-art innovation lab featuring Arduino microcontrollers, ESP32 modules, 3D printing stations, and algorithmic programming setups.'
+    badgeFeatures: ['Atal Tinkering Lab', 'Robotics Kits', 'Coding'],
+    details: 'A hands-on lab where students build and program projects using Arduino and other electronics kits.'
   },
   {
     id: 'sports',
     anchorId: 'ground',
-    title: 'Olympic Sports Arena & Turf',
-    subtitle: 'Cricket turf, synthetic badminton, basketball courts, and NIS-certified athletics coaching.',
-    tag: 'Sports Excellence',
+    title: 'Sports Grounds',
+    subtitle: 'Cricket, badminton, basketball, and athletics, with trained sports coaches.',
+    tag: 'Sports',
     category: 'sports',
     tagColor: 'bg-[#a22634] text-white font-bold',
     image: sportsImg,
     span: 'lg:col-span-1 min-h-[240px] sm:min-h-[260px]',
     icon: Trophy,
-    badgeFeatures: ['Cricket Turf', 'Basketball Academy', 'NIS Mentors'],
-    details: 'Sprawling athletic facilities including professional cricket coaching nets, synthetic basketball arena, badminton courts, and track & field training under NIS-certified instructors.'
+    badgeFeatures: ['Cricket', 'Basketball', 'Trained Coaches'],
+    details: 'Cricket practice nets, a basketball court, badminton courts, and track and field training under trained physical education teachers.'
   },
   {
     id: 'arts',
-    title: 'Performing Arts Auditorium',
-    subtitle: 'Acoustically engineered amphitheater for morning assemblies, theatrical drama, and annual symposia.',
-    tag: 'Cultural Center',
+    title: 'Auditorium',
+    subtitle: 'A hall for assemblies, plays, and annual functions.',
+    tag: 'Performing Arts',
     category: 'arts',
     tagColor: 'bg-[#faba28] text-[#071f4c] font-bold',
     image: slide5Img,
     span: 'lg:col-span-1 min-h-[240px] sm:min-h-[260px]',
     icon: Music,
-    badgeFeatures: ['1,200 Capacity', 'Acoustic Sound', 'Grand Stage'],
-    details: '1,200-seat multi-tier amphitheater engineered for theatrical performances, Indian classical dance, vocal music recitals, and national symposia.'
+    badgeFeatures: ['Large Stage', 'Sound System', 'Annual Functions'],
+    details: 'A large hall with a stage and sound system, used for plays, classical dance, music performances, and school events.'
   }
 ];
 
@@ -115,14 +115,14 @@ export default function FacilitiesPage({ onOpenAdmission, onOpenVirtualTour }) {
       {/* 1. Header Section (Clean Institutional Architecture - No Pill) */}
       <PageHero
         crumbs={[{ label: 'Campus' }, { label: 'Facilities' }]}
-        kicker="Campus Infrastructure • 12-Acre Green Grounds"
+        kicker="Campus & Infrastructure"
         title="Campus &"
         accent="Facilities"
-        subtitle="Explore our 12-acre campus featuring modern academic wings, advanced STEM laboratories, a championship athletics arena, and a grand central library."
+        subtitle="Take a look at our classrooms, labs, library, sports grounds, and auditorium."
         image={exteriorImg}
       >
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          {['12-Acre Green Campus', 'Smart Classrooms', 'Olympic Sports Arena'].map((b) => (
+          {['Green Campus', 'Smart Classrooms', 'Sports Grounds'].map((b) => (
             <span key={b} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold uppercase tracking-wider text-white">
               <span className="w-1.5 h-1.5 rotate-45 bg-[#faba28]" />
               {b}
@@ -272,15 +272,15 @@ export default function FacilitiesPage({ onOpenAdmission, onOpenVirtualTour }) {
           <div className="rounded-3xl bg-gradient-to-r from-[#071f4c] via-[#0b2a63] to-[#071f4c] text-white p-8 sm:p-12 lg:p-14 text-center relative overflow-hidden shadow-2xl border-t-2 border-t-[#faba28]/70 border-x border-b border-[#0b2a63]/40">
             
             <span className="inline-block text-xs uppercase font-black tracking-widest text-[#faba28] mb-2">
-              VISIT RADHA KRISHNA PUBLIC SCHOOL • ESTD. 1999
+              VISIT RADHA KRISHNA PUBLIC SCHOOL • ESTD. 2004
             </span>
 
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black heading-serif mb-4 text-white">
-              Experience Our 12-Acre Campus in Person
+              Visit Our Campus
             </h2>
 
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mb-8 font-normal leading-relaxed">
-              Schedule a guided walkthrough with our admissions mentors to explore our smart classrooms, science labs, and athletic complexes.
+              Book a guided tour with our admissions team to see our classrooms, labs, and sports grounds.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">

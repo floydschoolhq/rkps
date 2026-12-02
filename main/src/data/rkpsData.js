@@ -50,16 +50,16 @@ export const HERO_SLIDES = [
     src: slide1Video,
     title: "EDUCATION FOR ALL",
     kicker: "RADHA KRISHNA PUBLIC SCHOOL",
-    subtitle: "CBSE-affiliated excellence, personalized care, and holistic growth for over 2,500 scholars across Ghaziabad.",
+    subtitle: "A CBSE-affiliated school in Ghaziabad for Nursery to Class X, where every child gets personal attention.",
     cta1: "ADMISSIONS",
     cta2: "ACADEMICS"
   },
   {
     type: "image",
     src: slide2Img,
-    title: "EXTRAORDINARY CARE",
-    kicker: "NURTURING VALUES",
-    subtitle: "A supportive sanctuary where every child is understood, mentored, and empowered to reach their highest potential.",
+    title: "CARE FOR EVERY CHILD",
+    kicker: "VALUES FIRST",
+    subtitle: "Caring teachers who know each child, guide them closely, and help them do their best.",
     cta1: "ADMISSIONS",
     cta2: "ACADEMICS"
   },
@@ -67,17 +67,17 @@ export const HERO_SLIDES = [
     type: "image",
     src: slide3Img,
     title: "LOVE, JOY, FAITH",
-    kicker: "HOLISTIC DEVELOPMENT",
-    subtitle: "Balancing academic rigor with performing arts, sports academies, and lifelong character building.",
+    kicker: "ALL-ROUND DEVELOPMENT",
+    subtitle: "Strong academics alongside sports, music, dance, art, and good values.",
     cta1: "ADMISSIONS",
     cta2: "ACADEMICS"
   },
   {
     type: "image",
     src: slide4Img,
-    title: "20 YEARS OF EXCELLENCE",
-    kicker: "LEGACY SINCE 2004",
-    subtitle: "Two decades of scholastic leadership, board merit distinctions, and competitive entrance triumphs.",
+    title: "20+ YEARS IN GHAZIABAD",
+    kicker: "SINCE 2004",
+    subtitle: "Over twenty years of strong CBSE board results and students who go on to do well.",
     cta1: "ADMISSIONS",
     cta2: "ACADEMICS"
   }
@@ -86,18 +86,18 @@ export const HERO_SLIDES = [
 export const CORE_PILLARS = [
   {
     title: "QUALITY LEARNING",
-    badge: "EXCELLENCE",
-    desc: "CBSE academics in a stress-free setting that encourages creativity, conceptual clarity, and critical thinking with personalized teacher mentorship."
+    badge: "ACADEMICS",
+    desc: "CBSE teaching that builds clear concepts and thinking skills, in a calm, stress-free classroom."
   },
   {
     title: "EVERY CHILD VALUED",
-    badge: "EXTRAORDINARY CARE",
-    desc: "A friendly school where each student is understood, valued, and given individual attention to foster self-confidence and moral integrity."
+    badge: "CARE FOR EVERY CHILD",
+    desc: "A friendly school where teachers know every student and give individual attention, building confidence and good values."
   },
   {
     title: "BEYOND THE CLASSROOM",
-    badge: "POSSIBILITIES",
-    desc: "Equal attention to athletics, yoga, music, dance, art and craft, abacus, and Vedic mathematics alongside traditional academic disciplines."
+    badge: "ACTIVITIES",
+    desc: "Sports, yoga, music, dance, art and craft, abacus, and Vedic maths are part of school life, alongside regular studies."
   }
 ];
 
@@ -106,31 +106,33 @@ export const WHY_CHOOSE_TABS = [
     id: "HISTORY",
     tabLabel: "History",
     tag: "DIRECTOR",
+    person: { name: SCHOOL_INFO.director, role: "Founder & Managing Director" },
     kicker: "OUR HISTORY",
-    title: "A LEGACY SINCE 2004",
-    desc: "Radha Krishna Public School began in 2004 and is proudly affiliated with the Central Board of Secondary Education, New Delhi. It has steadily grown with the families and aspirations of Ghaziabad.",
+    title: "SERVING GHAZIABAD SINCE 2004",
+    desc: "Radha Krishna Public School was founded in 2004 and is affiliated to the Central Board of Secondary Education (CBSE), New Delhi. It has grown steadily with the families of Ghaziabad.",
     image: directorImg,
     imagePosition: "50% 28%",
     stats: [
-      { num: "2004", label: "Founded with Quality Vision", icon: "Calendar" },
+      { num: "2004", label: "Year Founded", icon: "Calendar" },
       { num: "100%", label: "CBSE Board Pass Record", icon: "CheckCircle2" },
       { num: "CBSE", label: "Affiliation #2132212 / 2130572", icon: "ShieldCheck" },
-      { num: "20+", label: "Years of Scholastic Growth", icon: "Award" }
+      { num: "20+", label: "Years in Education", icon: "Award" }
     ]
   },
   {
     id: "EDUCATORS",
     tabLabel: "Educators",
     tag: "PRINCIPAL",
+    person: { name: SCHOOL_INFO.principal, role: "Principal" },
     kicker: "OUR EDUCATORS",
-    title: "TEACHERS WHO RAISE THE STANDARD",
-    desc: "Led by Principal Dr. Rupa Tyagi, RKPS teachers focus on the academic growth and holistic well-being of every child through dedicated classroom mentoring and continuous innovation.",
+    title: "EXPERIENCED, CARING TEACHERS",
+    desc: "Led by Principal Dr. Rupa Tyagi, our teachers look after each child's studies and well-being, with close classroom guidance and regular training.",
     image: principalImg, // poster shown until the video loads
     video: "/videos/lv_0_20261013064420.mp4",
     imagePosition: "50% 28%",
     stats: [
-      { num: "100+", label: "Teachers & Mentors", icon: "GraduationCap" },
-      { num: "8.5", label: "Avg Years Experience", icon: "Clock" },
+      { num: "100+", label: "Teachers", icon: "GraduationCap" },
+      { num: "8.5", label: "Average Years of Experience", icon: "Clock" },
       { num: "85%", label: "Post-Graduate Qualified", icon: "Award" },
       { num: "50+", label: "Annual Training Sessions", icon: "Users" }
     ]
@@ -140,11 +142,11 @@ export const WHY_CHOOSE_TABS = [
     tabLabel: "Community",
     tag: "COMMUNITY",
     kicker: "OUR COMMUNITY",
-    title: "OVER TWO DECADES OF FAMILIES",
-    desc: "Since 2004, RKPS has served families across Lal Kuan, Pratap Vihar, and Greater Ghaziabad. Parents and teachers work hand-in-hand through transparent communication and school events.",
+    title: "A SCHOOL FAMILIES TRUST",
+    desc: "Since 2004, RKPS has served families in Lal Kuan, Pratap Vihar, and across Ghaziabad. Parents and teachers stay in close touch through regular meetings and school events.",
     image: admissionsStudentsImg,
     stats: [
-      { num: "15,000+", label: "Distinguished Alumni", icon: "GraduationCap" },
+      { num: "15,000+", label: "Alumni", icon: "GraduationCap" },
       { num: "2,000+", label: "Active Families", icon: "Users" },
       { num: "200+", label: "Parent Volunteers", icon: "Heart" },
       { num: "40+", label: "Annual Celebrations", icon: "Sparkles" }
@@ -156,13 +158,13 @@ export const WHY_CHOOSE_TABS = [
     tag: "FACILITIES",
     kicker: "OUR CAMPUS",
     title: "SPACES BUILT FOR LEARNING",
-    desc: "A rich learning environment equipped with modern digital smart classes, science laboratories, computer labs, an expansive library, sports grounds, yoga studio, and activity arenas.",
+    desc: "Smart classrooms, science and computer labs, a well-stocked library, sports grounds, a yoga room, and activity rooms.",
     image: exteriorImg,
     stats: [
-      { num: "11", label: "Specialized Facility Areas", icon: "Building2" },
-      { num: "20,000+", label: "Library Books & Resources", icon: "BookOpen" },
-      { num: "5", label: "Advanced Science & STEM Labs", icon: "Microscope" },
-      { num: "4", label: "Sports & Athletics Arenas", icon: "Trophy" }
+      { num: "11", label: "Facility Areas", icon: "Building2" },
+      { num: "20,000+", label: "Library Books", icon: "BookOpen" },
+      { num: "5", label: "Science & STEM Labs", icon: "Microscope" },
+      { num: "4", label: "Sports Areas", icon: "Trophy" }
     ]
   },
   {
@@ -171,12 +173,12 @@ export const WHY_CHOOSE_TABS = [
     tag: "STUDENTS",
     kicker: "OUR STUDENTS",
     title: "A FULL STUDENT LIFE",
-    desc: "Students from Nursery to Class X engage in challenging classroom curricula while actively taking part in sports, martial arts, abacus, Vedic mathematics, and performing arts.",
+    desc: "Students from Nursery to Class X study the full CBSE curriculum and take part in sports, martial arts, abacus, Vedic maths, music, and dance.",
     image: slide3Img,
     stats: [
       { num: "13", label: "Classes (Nursery to Class X)", icon: "BookOpen" },
-      { num: "2,500+", label: "Enrolled Scholars", icon: "Users" },
-      { num: "4", label: "Houses & Activity Guilds", icon: "Shield" },
+      { num: "2,500+", label: "Students", icon: "Users" },
+      { num: "4", label: "Houses", icon: "Shield" },
       { num: "30+", label: "Co-Curricular Activities", icon: "Trophy" }
     ]
   }
@@ -188,40 +190,40 @@ export const LEARNING_STAGES = [
     label: "Pre Primary",
     stageName: "Pre Primary Years",
     ageRange: "Nursery, LKG & UKG • Ages 3–5",
-    desc: "A calm, structured first step into school. Children build early language fluency, phonics, number sense, and social skills in a safe, play-way, and well-supervised setting.",
+    desc: "A gentle first step into school. Children learn early language, phonics, numbers, and social skills through play, in a safe, well-supervised setting.",
     btnText: "LEARN MORE ABOUT PRE PRIMARY",
     image: slide5Img,
-    highlights: ["Sensory Discovery & Motor Skills", "Montessori Play-way Routines", "Phonics, Rhymes & Story Circles"]
+    highlights: ["Sensory Play & Motor Skills", "Play-Way Learning", "Phonics, Rhymes & Story Circles"]
   },
   {
     id: "primary",
     label: "Primary",
     stageName: "Primary School",
     ageRange: "Classes I to V • Ages 6–10",
-    desc: "Strong foundations in reading, writing, and mathematics, taught with clear routines, interactive smartboards, and regular feedback to parents.",
+    desc: "Strong basics in reading, writing, and maths, taught with clear routines, smart boards, and regular updates to parents.",
     btnText: "LEARN MORE ABOUT PRIMARY SCHOOL",
     image: slide2Img,
-    highlights: ["Mental Math & Bilingual Literacy", "Environmental Science Investigations", "Abacus & Computer Basics"]
+    highlights: ["Mental Maths, English & Hindi", "Environmental Studies", "Abacus & Computer Basics"]
   },
   {
     id: "middle",
     label: "Middle",
     stageName: "Middle School",
     ageRange: "Classes VI to VIII • Ages 11–13",
-    desc: "Subjects deepen and expectations rise. Students learn to study independently with hands-on composite science labs while teachers track conceptual progress closely.",
+    desc: "Subjects go deeper and students learn to study on their own, with hands-on science lab work while teachers track each child's progress.",
     btnText: "LEARN MORE ABOUT MIDDLE SCHOOL",
     image: slide3Img,
-    highlights: ["Physics, Chemistry & Biology Labs", "Advanced Problem Solving", "Inter-House Debates & Athletics"]
+    highlights: ["Science Lab Practicals", "Problem Solving", "Inter-House Debates & Athletics"]
   },
   {
     id: "secondary",
     label: "Secondary",
     stageName: "Secondary School",
     ageRange: "Classes IX & X • Ages 14–16",
-    desc: "Focused CBSE preparation with careful subject guidance, structured mock assessments, and steady academic support through the milestone Class X board year.",
+    desc: "Focused preparation for the CBSE Class X board exams, with subject guidance, regular practice tests, and steady support from teachers.",
     btnText: "LEARN MORE ABOUT SECONDARY SCHOOL",
     image: slide4Img,
-    highlights: ["Board Examination Mastery", "Regular Revision & Diagnostic Tests", "Personalized Mentor Guidance"]
+    highlights: ["Board Exam Preparation", "Regular Revision Tests", "One-to-One Teacher Guidance"]
   }
 ];
 
@@ -230,7 +232,7 @@ export const BEYOND_CLASSROOM_TABS = [
     id: "co-curriculars",
     label: "Co-Curriculars",
     title: "CO-CURRICULARS",
-    desc: "Our co-curricular program encourages character development through unique and rewarding experiences. Students learn to collaborate, take risks, and persevere. Our scholars gain a deeper understanding and appreciation of themselves and others through athletics, martial arts, music, dance, and Vedic mathematics.",
+    desc: "Activities outside the classroom build confidence and teamwork. Students take part in sports, martial arts, music, dance, and Vedic maths, and learn to work together and keep trying.",
     cta: "MORE ABOUT CO-CURRICULARS",
     primaryImage: slide4Img,
     secondaryImage: admissionsStudentsImg
@@ -239,7 +241,7 @@ export const BEYOND_CLASSROOM_TABS = [
     id: "experiential",
     label: "Experiential Learning",
     title: "EXPERIENTIAL LEARNING",
-    desc: "Hands-on discovery brings textbook principles into vivid life. Through our Atal Tinkering Lab, microclimate botanical study, interactive planetarium visits, and regional field trips, students develop critical inquiry and scientific temperament.",
+    desc: "Students learn by doing. Through the Atal Tinkering Lab, garden and nature study, planetarium visits, and field trips, they see how classroom lessons work in real life.",
     cta: "MORE ABOUT EXPERIENTIAL LEARNING",
     primaryImage: exteriorImg,
     secondaryImage: slide2Img
@@ -248,7 +250,7 @@ export const BEYOND_CLASSROOM_TABS = [
     id: "service",
     label: "Service Learning",
     title: "SERVICE LEARNING",
-    desc: "Ethical leadership and community compassion are foundational at RKPS. Scholars lead cleanliness drives, environmental sapling plantations, and literacy outreach, understanding their vital civic duty to society and nation.",
+    desc: "Students learn to care for others and their surroundings. They take part in cleanliness drives, tree plantation, and literacy activities, and learn their duty to society.",
     cta: "MORE ABOUT SERVICE LEARNING",
     primaryImage: slide3Img,
     secondaryImage: slide5Img
@@ -425,3 +427,18 @@ export const BEYOND_FACTS = [
   { kicker: "Mental Maths", title: "Abacus & Vedic Maths", desc: "Speed-calculation methods that sharpen concentration and number sense." },
   { kicker: "Experiential", title: "Field Trips & Planetarium", desc: "Regional excursions, planetarium visits and botanical study that take learning outdoors." }
 ];
+
+// Floyd School of Technology section on the home page.
+// Set `link` to the Floyd School website URL to show a "Learn More" button.
+export const FLOYD_SCHOOL = {
+  kicker: "TECHNOLOGY LEARNING AT RKPS",
+  intro:
+    "Floyd School of Technology brings hands-on technology learning to RKPS students. Children learn to code, build robots, and understand how AI works, starting from the early classes and growing with them through Class X.",
+  link: "",
+  programmes: [
+    { icon: "code", title: "Coding", desc: "Step-by-step lessons from block coding to Python, so students learn to think logically and build their own programs." },
+    { icon: "ai", title: "Artificial Intelligence", desc: "Simple, practical lessons on what AI is, how it works, and how to use it safely and wisely." },
+    { icon: "robotics", title: "Robotics", desc: "Students design, build, and program robots, putting science and maths into practice." },
+    { icon: "digital", title: "Digital Skills", desc: "Everyday computer skills, internet safety, and creating presentations, documents, and simple apps." },
+  ],
+};

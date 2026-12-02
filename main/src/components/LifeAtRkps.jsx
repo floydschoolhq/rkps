@@ -14,7 +14,7 @@ export default function LifeAtRkps() {
       <div className="bg-white border-y border-slate-200 py-6 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 mb-2 text-center">
           <span className="text-[11px] font-extrabold tracking-widest uppercase text-[#a22634]">
-            PROUD ALUMNI ACCEPTANCES & BOARD DISTINCTIONS
+            WHERE OUR STUDENTS GO NEXT
           </span>
         </div>
         <div className="flex whitespace-nowrap overflow-hidden">

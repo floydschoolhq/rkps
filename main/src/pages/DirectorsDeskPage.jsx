@@ -14,7 +14,7 @@ export default function DirectorsDeskPage({ onOpenAdmission }) {
         kicker="Office of the Managing Director"
         title="From the"
         accent="Director's Desk"
-        subtitle="“Education is the most powerful weapon which you can use to change the world.” Guiding RKPS across 25 years with unwavering dedication to academic brilliance and character building."
+        subtitle="A message from the founder of Radha Krishna Public School, which has served the families of Ghaziabad since 2004."
         image={directorImg}
       />
 
@@ -37,7 +37,7 @@ export default function DirectorsDeskPage({ onOpenAdmission }) {
 
               <div className="text-center space-y-1">
                 <span className="text-[11px] font-bold text-[#a22634] uppercase tracking-widest block mb-1">
-                  Founder &amp; Managing Trustee
+                  Founder
                 </span>
                 <h2 className="text-2xl font-black text-[#0b2a63] heading-serif">
                   Dr. Satish Yadav
@@ -46,22 +46,22 @@ export default function DirectorsDeskPage({ onOpenAdmission }) {
                   Managing Director, Radha Krishna Public School
                 </p>
                 <p className="text-xs text-slate-500 font-medium pt-1">
-                  28+ Years in Educational Governance &amp; Philanthropic Scholarship
+                  Founded RKPS in 2004
                 </p>
               </div>
 
               <div className="mt-6 pt-6 border-t border-slate-100 space-y-3 text-xs text-slate-700 font-medium">
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#a22634] shrink-0" />
-                  <span>Pioneer of Inclusive &amp; Affordable Quality Education</span>
+                  <span>Committed to quality education at a fair fee</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#a22634] shrink-0" />
-                  <span>Architect of Modern 12-Acre Smart Infrastructure</span>
+                  <span>Built the school's campus and facilities</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#a22634] shrink-0" />
-                  <span>Champion for Merit &amp; Needs-Based Academic Scholarships</span>
+                  <span>Supports scholarships for deserving students</span>
                 </div>
               </div>
 
@@ -71,7 +71,7 @@ export default function DirectorsDeskPage({ onOpenAdmission }) {
                   className="font-bebas w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#0b2a63] hover:bg-[#a22634] text-white text-base sm:text-lg uppercase tracking-wider transition-all shadow-md text-center"
                 >
                   <Mail className="w-4 h-4 text-[#faba28]" />
-                  <span>Connect with Director's Office</span>
+                  <span>Contact the Director's Office</span>
                 </Link>
               </div>
             </div>
@@ -80,7 +80,7 @@ export default function DirectorsDeskPage({ onOpenAdmission }) {
             <div className="bg-[#f8f9fa] rounded-2xl p-6 border border-[#a22634]/80 shadow-xs relative">
               <Quote className="w-8 h-8 text-[#a22634]/30 absolute top-4 right-4" />
               <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed italic relative z-10">
-                “When we established this school 25 years ago, our sacred vow was that no child should ever lack the opportunity to shine. That pledge remains our greatest inspiration today.”
+                “When we started this school in 2004, we promised that every child would get the chance to shine. That promise still guides us today.”
               </p>
             </div>
           </div>
@@ -99,18 +99,18 @@ export default function DirectorsDeskPage({ onOpenAdmission }) {
                   <img src="/logo.jpg" alt="RKPS" className="w-10 h-10 rounded-full object-contain border border-slate-300" />
                   <div>
                     <h3 className="text-xs font-black tracking-wider text-[#0b2a63] uppercase">Radha Krishna Public School</h3>
-                    <p className="text-[10px] text-slate-500 font-medium">Affiliated to CBSE, New Delhi • Affiliation #0b2a632</p>
+                    <p className="text-[10px] text-slate-500 font-medium">Affiliated to CBSE, New Delhi • Affiliation No. 2132212 / 2130572</p>
                   </div>
                 </div>
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest bg-white px-2.5 py-1 rounded border border-slate-200">
-                  OFFICIAL COMMUNIQUE
+                  DIRECTOR'S MESSAGE
                 </span>
               </div>
             </div>
 
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0b2a63] heading-serif">
-                Dear Parents, Well-Wishers, and the RKPS Family,
+                Dear Parents and Well-Wishers,
               </h2>
             </div>
 
@@ -118,16 +118,16 @@ export default function DirectorsDeskPage({ onOpenAdmission }) {
 
             <div className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed font-normal">
               <p>
-                It is with immense humility, gratitude, and pride that I welcome you to Radha Krishna Public School. Over the past 25 years, what began as a humble commitment to value-centric schooling in Ghaziabad has blossomed into one of the region’s most distinguished centers of academic, sporting, and cultural excellence.
+                Welcome to Radha Krishna Public School. We started in 2004 with a simple aim: to give the children of Ghaziabad a good education built on strong values. Over the years, the school has grown with the trust of thousands of families.
               </p>
               <p>
-                Our philosophy has always rested upon a singular conviction: an educational institution is not merely steel and concrete—it is a sacred cradle of human potential. Every classroom, laboratory, cricket net, and auditorium at RKPS was conceived with the explicit objective of providing our students with world-class facilities on par with the finest schools nationally.
+                A school is more than its buildings. It is the place where children grow into confident young people. Our classrooms, labs, library, and sports grounds were all built with one goal: to give our students the facilities they need to learn well.
               </p>
               <p>
-                Yet, alongside state-of-the-art AI laboratories and Olympic-standard sports grounds, our paramount focus remains on character, modesty, and social conscience. In a world where technical expertise is abundant, the virtues of empathy, truthfulness, civic duty, and respect for our elders are what truly distinguish great leaders.
+                Along with good marks, we care about good character. We want our students to be honest, kind, respectful to elders, and aware of their duty to society.
               </p>
               <p>
-                As we step forward into our Silver Jubilee era, we rededicate ourselves to pushing the frontiers of innovation while holding fast to our foundational heritage. I invite all prospective families to visit our lush green campus and witness the joy and intellectual vitality of our students firsthand.
+                We will keep improving our teaching and facilities while holding on to the values we started with. I invite every family to visit our campus and meet our teachers and students.
               </p>
             </div>
 

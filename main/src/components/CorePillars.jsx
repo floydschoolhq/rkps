@@ -1,13 +1,51 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { CORE_PILLARS } from '../data/rkpsData';
 import { useInView } from '../hooks/useInView';
+import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsap';
 import logoImg from '@assets/logo.jpg';
 
 const PILLAR_ROUTES = ['/downloads#curriculum', '/vision-mission', '/gallery'];
 
 export default function CorePillars() {
   const [sectionRef, inView] = useInView();
+  const crestRef = useRef(null);
+  const ruleLeftRef = useRef(null);
+  const ruleRightRef = useRef(null);
+
+  // Crest rolls in from the left edge of the screen and settles in the centre; the rules then draw outwards.
+  useEffect(() => {
+    const crest = crestRef.current;
+    if (!crest || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      // Subtract any x GSAP already applied so the distance is measured from the crest's resting spot.
+      const offscreenX = () =>
+        -(crest.getBoundingClientRect().left - gsap.getProperty(crest, 'x') + crest.offsetWidth + 40);
+      const tl = gsap
+        .timeline({ paused: true })
+        .fromTo(
+          crest,
+          { x: offscreenX, rotation: -540, autoAlpha: 0 },
+          { x: 0, rotation: 0, autoAlpha: 1, duration: 1.6, ease: 'power3.out', immediateRender: true }
+        )
+        .fromTo(
+          [ruleLeftRef.current, ruleRightRef.current],
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.6, ease: 'power2.out' },
+          '-=0.45'
+        );
+
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 75%',
+        onEnter: () => tl.invalidate().restart(),
+        onLeaveBack: () => tl.reverse()
+      });
+    });
+
+    return () => ctx.revert();
+  }, [sectionRef]);
 
   return (
     <section
@@ -24,12 +62,15 @@ export default function CorePillars() {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         {/* Top Center Crest Shield with Horizontal Rule (Exact match of SAS Page 2) */}
-        <div className="sas-reveal-down flex items-center justify-center gap-5 mb-5">
-          <span className="h-px w-16 sm:w-28 bg-slate-200" />
-          <div className="w-14 h-14 rounded-full border-2 border-[#a22634] p-1 bg-white shadow-md flex items-center justify-center">
+        <div className="flex items-center justify-center gap-5 mb-5">
+          <span ref={ruleLeftRef} className="h-px w-16 sm:w-28 bg-slate-200 origin-right" />
+          <div
+            ref={crestRef}
+            className="w-14 h-14 rounded-full border-2 border-[#a22634] p-1 bg-white shadow-md flex items-center justify-center will-change-transform"
+          >
             <img src={logoImg} alt="RKPS Crest" className="w-full h-full rounded-full object-cover" />
           </div>
-          <span className="h-px w-16 sm:w-28 bg-slate-200" />
+          <span ref={ruleRightRef} className="h-px w-16 sm:w-28 bg-slate-200 origin-left" />
         </div>
 
         {/* Section Headline in Crimson + Navy Bebas Neue (Matching SAS Page 2) */}

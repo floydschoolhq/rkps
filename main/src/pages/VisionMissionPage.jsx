@@ -11,32 +11,32 @@ export default function VisionMissionPage({ onOpenAdmission }) {
     {
       icon: Compass,
       title: 'Inquiry & Critical Thinking',
-      desc: 'Encouraging students to question, experiment, and analyze rather than memorize, fostering authentic intellectual curiosity.'
+      desc: 'Encouraging students to ask questions, try things out, and understand rather than memorise.'
     },
     {
       icon: ShieldCheck,
-      title: 'Integrity & Moral Courage',
-      desc: 'Instilling timeless ethical principles, truthfulness, and humility that guide students through personal and civic challenges.'
+      title: 'Honesty & Good Values',
+      desc: 'Teaching honesty, humility, and doing the right thing, at school and in life.'
     },
     {
       icon: Globe,
       title: 'Global Outlook, Indian Roots',
-      desc: 'Nurturing cultural pride and Bharatiya heritage while cultivating future-ready 21st-century international perspectives.'
+      desc: 'Pride in Indian culture and values, with the skills children need for today’s world.'
     },
     {
       icon: Heart,
       title: 'Empathy & Inclusivity',
-      desc: 'Creating a compassionate learning ecosystem where diversity is cherished, and every learner feels valued and empowered.'
+      desc: 'A caring school where every child is respected and feels they belong.'
     },
     {
       icon: Award,
-      title: 'Pursuit of Excellence',
-      desc: 'Inspiring personal mastery in academic rigor, performing arts, sportsmanship, and leadership competitions.'
+      title: 'Doing Our Best',
+      desc: 'Encouraging every child to do their best in studies, arts, sports, and competitions.'
     },
     {
       icon: Users,
-      title: 'Collaborative Leadership',
-      desc: 'Developing teamwork, vocal confidence, and empathetic problem-solving for meaningful societal contribution.'
+      title: 'Teamwork & Leadership',
+      desc: 'Building teamwork, confidence in speaking, and the habit of helping others.'
     }
   ];
 
@@ -46,10 +46,10 @@ export default function VisionMissionPage({ onOpenAdmission }) {
       {/* 1. Page header (shared homepage-style hero) */}
       <PageHero
         crumbs={[{ label: 'About RKPS' }, { label: 'Vision & Mission' }]}
-        kicker="Guiding Ideals & Core Purpose"
+        kicker="Our Values"
         title="Vision &"
         accent="Mission"
-        subtitle="“विद्या ददाति विनयं” — Knowledge bestows humility. Building foundations of intellectual brilliance, compassionate character, and enduring leadership for over 25 years."
+        subtitle="“विद्या ददाति विनयं” — Knowledge brings humility. Building strong minds and good character since 2004."
         image={visionHeroImg}
       />
 
@@ -70,21 +70,21 @@ export default function VisionMissionPage({ onOpenAdmission }) {
             </h2>
 
             <p className="text-slate-600 leading-relaxed text-sm sm:text-base font-normal">
-              To be a pioneering center of holistic scholastic excellence that awakens the innate genius in every learner; nurturing morally anchored, intellectually fearless, and socially conscious global citizens who enrich humanity with wisdom and empathy.
+              To be a school where every child discovers their strengths and grows into a confident, honest, and caring citizen.
             </p>
 
             <ul className="mt-6 space-y-2.5 text-xs sm:text-sm text-slate-700 font-semibold border-t border-slate-100 pt-6">
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>Nurture 100% conceptual mastery through CBSE excellence</span>
+                <span>Clear understanding of concepts through CBSE teaching</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>Foster lifelong self-learning and creative inquiry</span>
+                <span>A lifelong habit of learning and curiosity</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>Cultivate cultural consciousness with 21st-century competencies</span>
+                <span>Pride in our culture, with modern skills</span>
               </li>
             </ul>
           </div>
@@ -102,21 +102,21 @@ export default function VisionMissionPage({ onOpenAdmission }) {
             </h2>
 
             <p className="text-slate-600 leading-relaxed text-sm sm:text-base font-normal">
-              To deliver transformative, student-centric education by providing state-of-the-art experiential laboratories, inspirational educators, championship sports facilities, and an inclusive culture where academic rigor walks hand-in-hand with human dignity.
+              To give every child good, caring education through dedicated teachers, well-equipped labs, good sports facilities, and a school culture where every child is respected.
             </p>
 
             <ul className="mt-6 space-y-2.5 text-xs sm:text-sm text-slate-700 font-semibold border-t border-slate-100 pt-6">
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>Zero-barrier student care with individual mentorship</span>
+                <span>Personal attention for every student</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>Cutting-edge STEM, Robotics, and Digital Literacy labs</span>
+                <span>Modern STEM, robotics, and computer labs</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>Holistic character cultivation and national pride</span>
+                <span>Good character and love for the nation</span>
               </li>
             </ul>
           </div>
@@ -128,13 +128,13 @@ export default function VisionMissionPage({ onOpenAdmission }) {
       <section className="py-16 sm:py-20 bg-white border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">Guiding Stewards</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">Our Leadership</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0b2a63] heading-serif mt-1">
-              Voices of Educational Leadership
+              Meet Our Director and Principal
             </h2>
             <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
             <p className="text-slate-600 text-sm sm:text-base mt-3 font-normal">
-              Meet the visionary minds steering Radha Krishna Public School toward scholastic, ethical, and cultural distinction.
+              The people who lead Radha Krishna Public School.
             </p>
           </div>
 
@@ -162,13 +162,13 @@ export default function VisionMissionPage({ onOpenAdmission }) {
                   </p>
                 </div>
                 <div className="relative text-xs sm:text-sm text-slate-600 italic border-l-2 border-[#faba28] pl-3">
-                  “Education is the sacred alchemy that turns curiosity into purpose and character into destiny. At RKPS, we build lives, not just careers.”
+                  “Good education turns curiosity into purpose. At RKPS, we prepare children for life, not just for exams.”
                 </div>
                 <Link
                   to="/directors-desk"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0b2a63] hover:text-[#a22634] transition-colors pt-1"
                 >
-                  <span>Read Director's Full Address</span>
+                  <span>Read the Director's Message</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -196,13 +196,13 @@ export default function VisionMissionPage({ onOpenAdmission }) {
                   </p>
                 </div>
                 <div className="relative text-xs sm:text-sm text-slate-600 italic border-l-2 border-[#1d4fa8] pl-3">
-                  “True education ignites a passion for learning that outlives examinations. We empower every child to believe in their unique greatness.”
+                  “Real learning lasts long after exams. We help every child believe in themselves.”
                 </div>
                 <Link
                   to="/principals-desk"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0b2a63] hover:text-[#a22634] transition-colors pt-1"
                 >
-                  <span>Read Principal's Full Address</span>
+                  <span>Read the Principal's Message</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -215,7 +215,7 @@ export default function VisionMissionPage({ onOpenAdmission }) {
       {/* 4. Core Institutional Values */}
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">Pillars of Excellence</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">What We Believe</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0b2a63] heading-serif mt-1">
             Our 6 Core Values
           </h2>
@@ -252,10 +252,10 @@ export default function VisionMissionPage({ onOpenAdmission }) {
             Admissions Open 2026–27
           </span>
           <h2 className="text-2xl sm:text-4xl font-black heading-serif mb-4">
-            Experience Our Vision in Action
+            See It for Yourself
           </h2>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mb-8 font-normal">
-            Admissions open for academic session 2026–27. Join a community where your child's aspirations are nurtured into greatness.
+            Admissions are open for session 2026–27. Visit us and see how your child can learn and grow at RKPS.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button

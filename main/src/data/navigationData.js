@@ -19,7 +19,7 @@ export const MAIN_MENU_CATEGORIES = [
       { label: 'The RKPS Way (Core Pillars)', to: '/#pillars' },
       { label: 'Reasons to Soar with Us', to: '/#why-choose' },
       { label: 'Learning at Every Stage', to: '/#stages' },
-      { label: 'Cultivating Exceptional Thinkers', to: '/#beyond' },
+      { label: 'Learning Beyond the Classroom', to: '/#beyond' },
       { label: 'Prepared for the Future', to: '/#future' },
       { label: 'Life at RKPS', to: '/#life' },
       { label: 'Quick Admission Enquiry', to: '/#enquiry' }
@@ -30,7 +30,7 @@ export const MAIN_MENU_CATEGORIES = [
     label: 'About Us',
     to: '/school-legacy',
     subLinks: [
-      { label: 'School Legacy & Ethos (Est. 2004)', to: '/school-legacy' },
+      { label: 'Our History (Est. 2004)', to: '/school-legacy' },
       { label: 'Vision & Mission', to: '/vision-mission' },
       { label: "Director's Desk", to: '/directors-desk' },
       { label: "Principal's Desk", to: '/principals-desk' },
@@ -70,11 +70,11 @@ export const MAIN_MENU_CATEGORIES = [
     label: 'Facilities',
     to: '/facilities',
     subLinks: [
-      { label: '12-Acre Campus Overview', to: '/facilities' },
+      { label: 'Campus Overview', to: '/facilities' },
       { label: 'Smart Digitized Classrooms', to: '/facilities#classrooms' },
       { label: 'Science, AI & Robotics Labs', to: '/facilities#labs' },
       { label: 'Grand Central Knowledge Library', to: '/facilities#library' },
-      { label: 'Olympic Sports Arena & Grounds', to: '/facilities#ground' },
+      { label: 'Sports Grounds', to: '/facilities#ground' },
       { label: 'Interactive Virtual Campus Tour', action: 'virtual-tour' }
     ]
   },
@@ -149,9 +149,9 @@ export const POPULAR_SEARCHES = [
 
 export const SEARCH_QUICK_LINKS = [
   { label: 'Admissions Roadmap', to: '/admissions' },
-  { label: 'School Legacy & Ethos', to: '/school-legacy' },
+  { label: 'Our History', to: '/school-legacy' },
   { label: 'Vision & Mission', to: '/vision-mission' },
-  { label: '12-Acre Facilities', to: '/facilities' },
+  { label: 'Campus Facilities', to: '/facilities' },
   { label: 'Photo Gallery', to: '/gallery' },
   { label: 'Academic Downloads', to: '/downloads' },
   { label: 'Contact & Directions', to: '/contact' }
@@ -166,15 +166,15 @@ export const SEARCH_INDEX = [
   { title: 'Apply Online (Instant Admission Form)', category: 'Action', keywords: 'apply online form register admission 2026 2027', action: 'admission' },
   { title: 'Schedule a Campus Tour / Visit Us', category: 'Action', keywords: 'visit tour walkthrough campus appointment book', action: 'visit' },
   { title: 'Fee Structure 2026–27 (PDF)', category: 'Download', keywords: 'fee fees structure tuition pdf charges', href: '/fee-structure.pdf', external: true },
-  { title: 'School Legacy & Heritage (Est. 2004)', category: 'About Us', keywords: 'legacy history founded 2004 silver jubilee milestones ethos', to: '/school-legacy' },
+  { title: 'Our History (Est. 2004)', category: 'About Us', keywords: 'legacy history founded 2004 silver jubilee milestones ethos', to: '/school-legacy' },
   { title: 'Vision & Mission', category: 'About Us', keywords: 'vision mission values nep 2020 philosophy', to: '/vision-mission' },
   { title: "Principal's Desk — Leadership Message", category: 'Leadership', keywords: 'principal message desk rupa tyagi monika sharma', to: '/principals-desk' },
   { title: "Director's Desk — Founder Vision", category: 'Leadership', keywords: 'director founder message satish yadav governance', to: '/directors-desk' },
-  { title: '12-Acre Campus & Facilities', category: 'Facilities', keywords: 'campus infrastructure facilities auditorium library labs ground', to: '/facilities' },
+  { title: 'Campus & Facilities', category: 'Facilities', keywords: 'campus infrastructure facilities auditorium library labs ground', to: '/facilities' },
   { title: 'Smart Digitized Classrooms', category: 'Facilities', keywords: 'smart classrooms ifpd digital interactive board', to: '/facilities#classrooms' },
   { title: 'Science, AI & Robotics Tinkering Labs', category: 'Facilities', keywords: 'science physics chemistry biology ai robotics atal tinkering lab stem', to: '/facilities#labs' },
   { title: 'Grand Central Knowledge Library', category: 'Facilities', keywords: 'library books kindle reading periodicals volumes', to: '/facilities#library' },
-  { title: 'Olympic Sports Arena & Grounds', category: 'Facilities', keywords: 'sports cricket basketball football taekwondo yoga ground athletics', to: '/facilities#ground' },
+  { title: 'Sports Grounds', category: 'Facilities', keywords: 'sports cricket basketball football taekwondo yoga ground athletics', to: '/facilities#ground' },
   { title: 'Interactive Virtual Campus Tour', category: 'Action', keywords: 'virtual tour 360 campus spots photos', action: 'virtual-tour' },
   { title: 'Academic Downloads & Mandatory Disclosure', category: 'Downloads', keywords: 'downloads pdf syllabus curriculum datesheet mandatory disclosure cbse', to: '/downloads' },
   { title: 'CBSE Curriculum & Syllabus', category: 'Downloads', keywords: 'cbse curriculum syllabus class x secondary middle primary', to: '/downloads#curriculum' },
@@ -187,6 +187,6 @@ export const SEARCH_INDEX = [
   { title: 'Faculty & SEVA Portal Login', category: 'Portal', keywords: 'faculty staff teacher seva portal login', action: 'erp-staff' },
   { title: 'Contact Us & Campus Map', category: 'Contact', keywords: 'contact phone email address lal kuan pratap vihar ghaziabad map location', to: '/contact' },
   { title: 'Learning Stages (Pre-Primary to Secondary)', category: 'Academics', keywords: 'pre primary nursery lkg ukg middle secondary stages wings', to: '/#stages' },
-  { title: 'Cultivating Exceptional Thinkers (Co-Curriculars)', category: 'Student Life', keywords: 'co-curriculars clubs experiential service learning activities music dance', to: '/#beyond' },
+  { title: 'Learning Beyond the Classroom (Co-Curriculars)', category: 'Student Life', keywords: 'co-curriculars clubs experiential service learning activities music dance', to: '/#beyond' },
   { title: 'CBSE Board Toppers & Alumni Voices', category: 'Results', keywords: 'toppers alumni results board class x parents testimonial', to: '/#future' }
 ];

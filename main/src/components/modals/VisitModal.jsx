@@ -66,7 +66,7 @@ export default function VisitModal({ isOpen, onClose }) {
             SCHEDULE A CAMPUS TOUR
           </h3>
           <p className="mt-1 text-xs text-slate-500">
-            Experience our classrooms, smart labs, and athletic arenas in person.
+            See our classrooms, labs, and sports grounds in person.
           </p>
         </div>
 

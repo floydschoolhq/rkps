@@ -7,47 +7,47 @@ import PageHero from '../components/ui/PageHero';
 export default function SchoolLegacyPage({ onOpenAdmission }) {
   const milestones = [
     {
-      year: '1999',
-      title: 'Foundational Inception',
-      desc: 'Radha Krishna Public School was established in Ghaziabad with an inaugural cohort of 120 students and an unshakeable vision of character-driven education.'
+      year: '2004',
+      title: 'The School Opens',
+      desc: 'Radha Krishna Public School opened in Ghaziabad with its first batch of students and a clear aim: good education built on good values.'
     },
     {
       year: '2005',
-      title: 'CBSE Affiliation Milestone',
-      desc: 'Awarded formal CBSE Secondary affiliation (Affiliation #2132212) for classes up to Class X, with dedicated science and computer labs.'
+      title: 'CBSE Affiliation',
+      desc: 'The school received CBSE affiliation (No. 2132212) for classes up to Class X, along with its science and computer labs.'
     },
     {
       year: '2012',
-      title: 'Championship Sports Infrastructure',
-      desc: 'Inauguration of the synthetic courts, championship cricket pitch, and NIS-certified physical education training centers.'
+      title: 'New Sports Facilities',
+      desc: 'New sports courts and a cricket practice area were added, with trained physical education teachers.'
     },
     {
       year: '2018',
-      title: 'Digital & STEM Revolution',
-      desc: '100% campus smartboard digitisation, high-speed fiber network, and Atal-inspired robotics tinkering laboratories.'
+      title: 'Smart Classrooms & STEM',
+      desc: 'Smart boards in every classroom, campus-wide internet, and a robotics and tinkering lab.'
     },
     {
       year: '2024 & Beyond',
-      title: 'Silver Jubilee & Future-Ready Excellence',
-      desc: 'Celebrating 25 glorious years of transforming young lives, expanding AI research suites, and earning top CBSE regional rankings.'
+      title: 'Growing Further',
+      desc: 'Over twenty years of strong board results, with new facilities and AI and IT subjects added for students.'
     }
   ];
 
   const pillars = [
     {
       num: '01',
-      title: 'Institutional Autonomy & Trust',
-      desc: 'Governed by distinguished educationists and philanthropists committed to non-commercial, value-oriented student development.'
+      title: 'Run by Educators',
+      desc: 'The school is managed by experienced educationists who put students and values first.'
     },
     {
       num: '02',
-      title: 'Faculty Pedagogy & Care',
-      desc: 'Over 100 passionate mentors with an average teaching tenure of 8+ years, delivering compassionate, individualised academic guidance.'
+      title: 'Caring Teachers',
+      desc: 'Over 100 teachers with an average of 8+ years of experience, who give each child personal attention.'
     },
     {
       num: '03',
-      title: 'Alumni Across the Globe',
-      desc: 'Over 10,000 alumni excelling in IITs, IIMs, AIIMS, National Defence Academy, Civil Services, and premier multinational corporations.'
+      title: 'Our Alumni',
+      desc: 'Thousands of former students who have gone on to good colleges and careers in India and abroad.'
     }
   ];
 
@@ -57,10 +57,10 @@ export default function SchoolLegacyPage({ onOpenAdmission }) {
       {/* 1. Page header (shared homepage-style hero) */}
       <PageHero
         crumbs={[{ label: 'About RKPS' }, { label: 'School Legacy' }]}
-        kicker="25 Glorious Years • Silver Jubilee Era (1999–2026)"
+        kicker="Serving Ghaziabad Since 2004"
         title="Our School"
-        accent="Legacy & Heritage"
-        subtitle="A quarter-century of scholastic brilliance, timeless values, and shaping responsible leaders who make India and the world proud."
+        accent="History"
+        subtitle="Over twenty years of good teaching, strong values, and students who make their families and school proud."
       />
 
       {/* 2. Large Hero School Exterior Showcase */}
@@ -79,10 +79,10 @@ export default function SchoolLegacyPage({ onOpenAdmission }) {
               Pratap Vihar, Sector 12, Ghaziabad
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold heading-serif text-white drop-shadow">
-              A Verdant Sanctuary of Knowledge
+              A Green, Safe Campus
             </h2>
             <p className="text-xs sm:text-sm text-slate-200 mt-2 font-normal leading-relaxed">
-              Architecturally designed to inspire intellectual freedom, safety, and physical vitality with lush green expanses, cutting-edge laboratories, and expansive sports complexes.
+              A safe, green campus with well-equipped labs, open spaces, and sports grounds.
             </p>
           </div>
         </div>
@@ -92,16 +92,16 @@ export default function SchoolLegacyPage({ onOpenAdmission }) {
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
           <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
-            <span className="text-3xl sm:text-4xl font-black text-[#071f4c] heading-serif">25+</span>
-            <p className="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Years of Legacy</p>
+            <span className="text-3xl sm:text-4xl font-black text-[#071f4c] heading-serif">20+</span>
+            <p className="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Years Since 2004</p>
           </div>
           <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
-            <span className="text-3xl sm:text-4xl font-black text-[#a22634] heading-serif">5,000+</span>
-            <p className="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Enrolled Scholars</p>
+            <span className="text-3xl sm:text-4xl font-black text-[#a22634] heading-serif">2,500+</span>
+            <p className="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Students</p>
           </div>
           <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
             <span className="text-3xl sm:text-4xl font-black text-[#0b2a63] heading-serif">100+</span>
-            <p className="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Master Mentors</p>
+            <p className="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Teachers</p>
           </div>
           <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
             <span className="text-3xl sm:text-4xl font-black text-[#a22634] heading-serif">10,000+</span>
@@ -116,7 +116,7 @@ export default function SchoolLegacyPage({ onOpenAdmission }) {
           <div className="text-center mb-12 sm:mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">Chronicle of Growth</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0b2a63] heading-serif mt-1">
-              Key Milestones in Our Journey
+              Our Milestones
             </h2>
             <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
           </div>
@@ -153,9 +153,9 @@ export default function SchoolLegacyPage({ onOpenAdmission }) {
       {/* 5. Institutional Pillars */}
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">Foundational Ethos</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">What We Stand For</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0b2a63] heading-serif mt-1">
-            Why Our Legacy Matters
+            Why Families Choose RKPS
           </h2>
           <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
         </div>
@@ -184,10 +184,10 @@ export default function SchoolLegacyPage({ onOpenAdmission }) {
             Admissions Open 2026–27
           </span>
           <h2 className="text-2xl sm:text-4xl font-black heading-serif mb-4">
-            Become a Part of Our Living Legacy
+            Join the RKPS Family
           </h2>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mb-8 font-normal">
-            Give your child the lifelong foundation of academic distinction and moral integrity at Radha Krishna Public School.
+            Give your child a strong start in studies and values at Radha Krishna Public School.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button

@@ -53,9 +53,9 @@ export default function BeyondClassroom({ onNavigateAction }) {
               which left the words staggered/misaligned. Lines share one left edge so the stack reads straight. */}
           <div style={{ transitionDelay: '180ms' }} className="sas-reveal-right w-full lg:w-auto shrink-0">
             <h2 className="font-bebas text-5xl sm:text-6xl lg:text-7xl text-white tracking-wider uppercase leading-[0.92] text-left">
-              <span className="sm:block">CULTIVATING</span>{' '}
-              <span className="sm:block">EXCEPTIONAL</span>{' '}
-              <span className="sm:block text-[#faba28]">THINKERS</span>
+              <span className="sm:block">LEARNING</span>{' '}
+              <span className="sm:block">BEYOND THE</span>{' '}
+              <span className="sm:block text-[#faba28]">CLASSROOM</span>
             </h2>
           </div>
         </div>

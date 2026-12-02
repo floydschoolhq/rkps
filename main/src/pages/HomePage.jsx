@@ -6,6 +6,7 @@ import WhyChooseRkps from '../components/WhyChooseRkps';
 import LearningStages from '../components/LearningStages';
 import BeyondClassroom from '../components/BeyondClassroom';
 import PreparedForFuture from '../components/PreparedForFuture';
+import FloydSchool from '../components/FloydSchool';
 import LifeAtRkps from '../components/LifeAtRkps';
 import ComeAndSeeCta from '../components/ComeAndSeeCta';
 
@@ -26,6 +27,7 @@ export default function HomePage({ onNavigateAction, onOpenAdmission, onOpenVisi
       <WhyChooseRkps />
       <LearningStages onOpenAdmission={onOpenAdmission} />
       <BeyondClassroom onNavigateAction={onNavigateAction} />
+      <FloydSchool />
       <PreparedForFuture />
       <LifeAtRkps />
       <ComeAndSeeCta

@@ -6,7 +6,6 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsap';
 import TabStrip from './ui/TabStrip';
 import { CheckCircle2, ArrowRight, FileText } from 'lucide-react';
 
-const pad = (n) => String(n).padStart(2, '0');
 
 export default function LearningStages({ onOpenAdmission }) {
   // The reveal is bound to the content wrapper, not the <section>: the section's large top padding
@@ -14,7 +13,7 @@ export default function LearningStages({ onOpenAdmission }) {
   // headline animate while it was still hidden.
   const [contentRef, inView] = useInView({ start: 'top 80%' });
 
-  // idx = shown stage, prev = stage underneath during the image wipe, dir = +1 forward / -1 back.
+  // idx = shown stage, prev = stage underneath during the cross-fade, dir = +1 forward / -1 back.
   const [stage, setStage] = useState({ idx: 0, prev: null, dir: 1 });
   const active = LEARNING_STAGES[stage.idx];
   const previous = stage.prev !== null ? LEARNING_STAGES[stage.prev] : null;
@@ -67,7 +66,18 @@ export default function LearningStages({ onOpenAdmission }) {
     return () => ro.disconnect();
   }, [stage.idx]);
 
-  // Stage switch: staggered copy entrance + directional clip-path wipe over the previous photo.
+  // Preload every stage photo so a switch never waits on the network or image decoding.
+  useLayoutEffect(() => {
+    LEARNING_STAGES.forEach(({ image }) => {
+      const img = new Image();
+      img.src = image;
+      img.decode?.().catch(() => {});
+    });
+  }, []);
+
+  // Stage switch: the new photo cross-fades in over the old one while settling from a slight zoom,
+  // and the copy slides in line by line. Only opacity and transform are animated (GPU-composited),
+  // so the switch stays smooth; a clip-path wipe repainted the whole photo every frame and stuttered.
   useLayoutEffect(() => {
     if (firstRun.current) {
       firstRun.current = false;
@@ -77,40 +87,32 @@ export default function LearningStages({ onOpenAdmission }) {
 
     const ctx = gsap.context(() => {
       const d = stage.dir;
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
 
-      // Photo: new layer wipes in from the travel direction while the image settles from a zoom.
       tl.fromTo(
         '[data-stage-layer="current"]',
-        { clipPath: d > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' },
-        { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut' },
+        { autoAlpha: 0 },
+        { autoAlpha: 1, duration: 0.7, ease: 'power1.inOut' },
         0
       )
         .fromTo(
           '[data-stage-layer="current"] img',
-          { scale: 1.25, xPercent: 8 * d },
-          { scale: 1, xPercent: 0, duration: 1.3, ease: 'expo.out' },
+          { scale: 1.08, xPercent: 3 * d },
+          { scale: 1, xPercent: 0, duration: 1.1, ease: 'power3.out' },
           0
         )
-        .to('[data-stage-layer="previous"] img', { xPercent: -10 * d, scale: 1.05, duration: 1, ease: 'expo.inOut' }, 0)
-        .fromTo(
-          '[data-stage-badge]',
-          { autoAlpha: 0, y: 16, scale: 0.9 },
-          { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.8)' },
-          0.55
-        );
+        .to('[data-stage-layer="previous"] img', { scale: 1.04, xPercent: -3 * d, duration: 0.8 }, 0);
 
-      // Copy: each line rises out of a slight offset, highlights tick in one by one.
       tl.fromTo(
         textRef.current.querySelectorAll('[data-stage-line]'),
-        { autoAlpha: 0, x: 36 * d, y: 10 },
-        { autoAlpha: 1, x: 0, y: 0, duration: 0.7, stagger: 0.07 },
-        0.1
+        { autoAlpha: 0, x: 24 * d },
+        { autoAlpha: 1, x: 0, duration: 0.55, stagger: 0.05 },
+        0.05
       ).fromTo(
         textRef.current.querySelectorAll('[data-stage-check]'),
-        { scale: 0, rotation: -90 },
-        { scale: 1, rotation: 0, duration: 0.5, stagger: 0.08, ease: 'back.out(2.2)' },
-        0.45
+        { scale: 0 },
+        { scale: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(2)' },
+        0.3
       );
     }, sectionRef);
 
@@ -175,7 +177,6 @@ export default function LearningStages({ onOpenAdmission }) {
                     idx === stage.idx ? 'text-[#a22634]' : 'text-slate-400 hover:text-[#0b2a63]'
                   }`}
                 >
-                  <span className="mr-1.5 text-sm align-top opacity-60">{pad(idx + 1)}</span>
                   {stg.label}
                 </button>
               ))}
@@ -235,30 +236,21 @@ export default function LearningStages({ onOpenAdmission }) {
             </div>
           </div>
 
-          {/* Photo card: previous stage stays underneath while the new one wipes over it */}
+          {/* Photo card: previous stage stays underneath while the new one fades in over it */}
           <div ref={mediaRef} className="sas-reveal-swoop lg:col-span-6">
             <div className="relative aspect-[16/10] sm:aspect-[4/3] rounded-3xl lg:rounded-tl-[110px] lg:rounded-br-[110px] overflow-hidden shadow-xl border-4 border-white bg-slate-200 isolate">
               <div ref={parallaxRef} className="absolute -inset-y-[8%] inset-x-0">
                 {previous && (
                   <div key={`prev-${previous.id}`} data-stage-layer="previous" className="absolute inset-0 overflow-hidden">
-                    <img src={previous.image} alt="" aria-hidden="true" className="w-full h-full object-cover" />
+                    <img src={previous.image} alt="" aria-hidden="true" className="w-full h-full object-cover will-change-transform" />
                   </div>
                 )}
-                <div key={`cur-${active.id}`} data-stage-layer="current" className="absolute inset-0 overflow-hidden">
-                  <img src={active.image} alt={active.stageName} className="w-full h-full object-cover" />
+                <div key={`cur-${active.id}`} data-stage-layer="current" className="absolute inset-0 overflow-hidden will-change-[opacity]">
+                  <img src={active.image} alt={active.stageName} className="w-full h-full object-cover will-change-transform" />
                 </div>
               </div>
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
-
-              <div
-                key={`badge-${active.id}`}
-                data-stage-badge
-                className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 flex items-baseline gap-2 text-white pointer-events-none"
-              >
-                <span className="font-bebas text-4xl sm:text-5xl leading-none">{pad(stage.idx + 1)}</span>
-                <span className="font-bebas text-lg tracking-wider opacity-70">/ {pad(LEARNING_STAGES.length)}</span>
-              </div>
             </div>
           </div>
         </div>

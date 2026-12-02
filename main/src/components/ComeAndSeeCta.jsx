@@ -56,8 +56,8 @@ export default function ComeAndSeeCta({ onOpenAdmission, onOpenVisit }) {
           style={{ transitionDelay: '120ms' }}
           className="sas-reveal-up mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal"
         >
-          Meet our team, walk the campus and ask us about admissions. Where quality learning, extraordinary care,
-          and lifelong possibilities unite to define each student's journey toward excellence.
+          Meet our teachers, walk around the campus, and ask us anything about admissions.
+          We would be happy to show you around.
         </p>
 
         {/* Dual Action Pills */}
@@ -90,16 +90,16 @@ export default function ComeAndSeeCta({ onOpenAdmission, onOpenVisit }) {
               QUICK ADMISSION ENQUIRY (2026–27)
             </h3>
             <p className="text-xs text-slate-500">
-              Submit your inquiry and our admissions counseling cell will contact you within 24 hours.
+              Send us your details and our admissions office will call you back within 24 hours.
             </p>
           </div>
 
           {submitted ? (
             <div className="p-6 text-center bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 animate-scaleUp">
               <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-2" />
-              <h4 className="font-bebas text-2xl">Enquiry Initiated!</h4>
+              <h4 className="font-bebas text-2xl">Enquiry Received!</h4>
               <p className="text-xs mt-1">
-                Thank you for connecting with Radha Krishna Public School. We look forward to welcoming you.
+                Thank you for contacting Radha Krishna Public School. We will call you soon.
               </p>
               <button
                 type="button"
