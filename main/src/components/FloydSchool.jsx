@@ -68,6 +68,31 @@ export default function FloydSchool() {
           })}
         </ul>
       </div>
+
+      {/* Photos from campus */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-14">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+          {FLOYD_SCHOOL.photos.map((ph, i) => (
+            <figure
+              key={ph.img}
+              className={`sas-reveal-up group relative overflow-hidden rounded-2xl border border-white/10 ${
+                i === 0 ? 'col-span-2 aspect-[16/9]' : 'aspect-[4/3] md:aspect-auto'
+              }`}
+            >
+              <img
+                src={ph.img}
+                alt={ph.caption}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071f4c]/85 via-transparent to-transparent" />
+              <figcaption className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 font-bebas text-base sm:text-xl tracking-wider">
+                {ph.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

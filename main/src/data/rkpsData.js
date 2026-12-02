@@ -435,6 +435,11 @@ export const FLOYD_SCHOOL = {
   intro:
     "Floyd School of Technology brings hands-on technology learning to RKPS students. Children learn to code, build robots, and understand how AI works, starting from the early classes and growing with them through Class X.",
   link: "",
+  photos: [
+    { img: "/photo/story-20.jpeg", caption: "Computer Lab" },
+    { img: "/photo/story-32.jpeg", caption: "Science & Tech Models" },
+    { img: "/photo/story-15.jpeg", caption: "Student Projects" },
+  ],
   programmes: [
     { icon: "code", title: "Coding", desc: "Step-by-step lessons from block coding to Python, so students learn to think logically and build their own programs." },
     { icon: "ai", title: "Artificial Intelligence", desc: "Simple, practical lessons on what AI is, how it works, and how to use it safely and wisely." },
