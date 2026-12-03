@@ -373,3 +373,13 @@
     flex-shrink: 0;
   }
 }
+
+/* Floyd School gradient text. Also applied to each SplitText word, since useInView splits every h2
+   into masked word spans and a parent-only background-clip:text would leave those words invisible. */
+.floyd-gradient-text,
+.floyd-gradient-text .split-word {
+  background-image: linear-gradient(90deg, #B854A2 0%, #a855f7 40%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

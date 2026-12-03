@@ -94,7 +94,7 @@ export const MAIN_MENU_CATEGORIES = [
     label: 'Community & Portals',
     to: '/contact',
     subLinks: [
-      { label: 'CBSE Class X Toppers', to: '/#future' },
+      { label: 'CBSE Board Results', to: '/#future' },
       { label: 'Parent Voices & Testimonials', to: '/#future' },
       { label: 'Parent ERP Portal Login', action: 'erp-parent' },
       { label: 'Student Login Portal', action: 'erp-student' },

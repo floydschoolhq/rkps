@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
-import { BEYOND_CLASSROOM_TABS, BEYOND_FACTS } from '../data/rkpsData';
+import { BEYOND_CLASSROOM_TABS } from '../data/rkpsData';
 import { useInView } from '../hooks/useInView';
 import { ChevronRight } from 'lucide-react';
 import TabStrip from './ui/TabStrip';
-import SnapSlider from './ui/SnapSlider';
 
 const TAB_ROUTES = ['/gallery', '/facilities#labs', '/vision-mission'];
 
 export default function BeyondClassroom({ onNavigateAction }) {
-  const [sectionRef, inView] = useInView();
+  // Start the reveal as soon as the section edges onto the screen; with the default 'top 68%'
+  // the whole section sat blank (dark blue) while it scrolled into view.
+  const [sectionRef, inView] = useInView({ start: 'top bottom', stagger: 0.04 });
   const [activeTabIdx, setActiveTabIdx] = useState(0);
   const active = BEYOND_CLASSROOM_TABS[activeTabIdx];
   const targetRoute = TAB_ROUTES[activeTabIdx] || '/gallery';
@@ -16,7 +17,7 @@ export default function BeyondClassroom({ onNavigateAction }) {
   return (
     <section
       ref={sectionRef}
-      className={`py-20 lg:py-28 bg-[#052051] text-white relative overflow-hidden watermark-shield-dark ${
+      className={`pt-10 pb-16 lg:pt-14 lg:pb-20 bg-[#052051] text-white relative overflow-hidden watermark-shield-dark ${
         inView ? 'sas-in-view' : ''
       }`}
       id="beyond"
@@ -61,7 +62,7 @@ export default function BeyondClassroom({ onNavigateAction }) {
         </div>
 
         {/* 2-Way Cut-Off Staggered Composition with SAS Smooth Tab Transitions */}
-        <div style={{ transitionDelay: '220ms' }} className="sas-reveal-up mt-12 lg:mt-16 relative">
+        <div style={{ transitionDelay: '220ms' }} className="sas-reveal-up mt-8 lg:mt-10 relative">
           <div className="relative flex flex-col lg:flex-row items-start">
             {/* 1. Primary Left Photo Card (Back Layer: Wider Action Photo + Integrated Bottom-Left Scrim & Narrative) */}
             <div
@@ -118,25 +119,6 @@ export default function BeyondClassroom({ onNavigateAction }) {
             </div>
           </div>
         </div>
-
-        {/* Facts slider (SAS panel-5 .facts-slider): 3 up on desktop, swipe on mobile */}
-        <SnapSlider
-          label="Beyond the classroom highlights"
-          tone="dark"
-          className="sas-reveal-up mt-16 lg:mt-24"
-          itemClassName="basis-[82%] sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]"
-        >
-          {BEYOND_FACTS.map((fact) => (
-            <article
-              key={fact.title}
-              className="h-full rounded-xl border border-white/10 bg-white/[0.05] p-6 sm:p-7 border-t-4 border-t-[#faba28] hover:bg-white/[0.09] transition-colors duration-300"
-            >
-              <span className="text-[11px] font-extrabold tracking-[0.2em] uppercase text-[#faba28]">{fact.kicker}</span>
-              <h3 className="mt-2 font-bebas text-3xl tracking-wide uppercase leading-tight text-white">{fact.title}</h3>
-              <p className="mt-3 text-sm text-white/75 leading-relaxed">{fact.desc}</p>
-            </article>
-          ))}
-        </SnapSlider>
       </div>
     </section>
   );

@@ -12,6 +12,44 @@ export default function CorePillars() {
   const crestRef = useRef(null);
   const ruleLeftRef = useRef(null);
   const ruleRightRef = useRef(null);
+  const watermarkRef = useRef(null);
+  const watermarkDriftRef = useRef(null);
+
+  // Background crest watermark: slides straight in from the left (no spin) and eases to a stop,
+  // then drifts gently up while the section scrolls past.
+  useEffect(() => {
+    const mark = watermarkRef.current;
+    const drift = watermarkDriftRef.current;
+    if (!mark || !drift || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ paused: true }).fromTo(
+        mark,
+        { xPercent: -120, autoAlpha: 0 },
+        { xPercent: 0, autoAlpha: 1, duration: 1.6, ease: 'power3.out', immediateRender: true }
+      );
+
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 75%',
+        onEnter: () => tl.restart(),
+        onLeaveBack: () => tl.reverse()
+      });
+
+      // Scroll-linked drift on the wrapper, so it never fights the entrance tween.
+      gsap.fromTo(
+        drift,
+        { y: 60 },
+        {
+          y: -60,
+          ease: 'none',
+          scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: 1 }
+        }
+      );
+    });
+
+    return () => ctx.revert();
+  }, [sectionRef]);
 
   // Crest rolls in from the left edge of the screen and settles in the centre; the rules then draw outwards.
   useEffect(() => {
@@ -55,9 +93,17 @@ export default function CorePillars() {
       }`}
       id="pillars"
     >
-      {/* Subtle Crest Watermark in Left Background */}
+      {/* Subtle Crest Watermark in Left Background: slides in from the left to its resting spot on scroll-in */}
       <div className="absolute -left-20 top-1/2 -translate-y-1/2 w-96 h-96 opacity-5 pointer-events-none">
-        <img src={logoImg} alt="" aria-hidden="true" className="w-full h-full object-contain grayscale" />
+        <div ref={watermarkDriftRef} className="w-full h-full will-change-transform">
+          <img
+            ref={watermarkRef}
+            src={logoImg}
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-contain grayscale will-change-transform"
+          />
+        </div>
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">

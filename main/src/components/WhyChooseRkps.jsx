@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -23,8 +23,9 @@ import {
 import { WHY_CHOOSE_TABS, STUDENT_VOICES } from '../data/rkpsData';
 import { useInView } from '../hooks/useInView';
 import CountUp from './CountUp';
-import TabStrip from './ui/TabStrip';
 import VideoModal from './ui/VideoModal';
+
+const IMAGE_SLIDE_MS = 3000;
 
 const iconMap = {
   GraduationCap,
@@ -61,6 +62,14 @@ export default function WhyChooseRkps() {
   // SAS panel-2 has a popup video on its slides; the Students tab gets the student reels.
   const tabVideo = active.id === 'STUDENTS' ? STUDENT_VOICES[0] : null;
 
+  // Auto-advance: photo slides move on after 3 seconds; video slides advance when the video ends
+  // (see onEnded below). Paused while the student-story popup is open.
+  useEffect(() => {
+    if (!inView || active.video || playing) return;
+    const t = setTimeout(nextTab, IMAGE_SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [activeTabIdx, inView, playing, active.video]);
+
   return (
     <section
       ref={sectionRef}
@@ -83,27 +92,6 @@ export default function WhyChooseRkps() {
             Here is what makes RKPS a school parents trust.
           </p>
 
-          {/* Horizontal Tab Bar */}
-          <TabStrip
-            activeIndex={activeTabIdx}
-            tone="dark"
-            fadeClass="from-[#071f4c]"
-            wrapperClassName="sas-reveal-up mt-6"
-            className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-lg:justify-start max-lg:py-2 max-lg:px-1"
-          >
-            {WHY_CHOOSE_TABS.map((tab, idx) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTabIdx(idx)}
-                className={`px-5 py-2 rounded-full font-bebas text-base sm:text-lg tracking-wider uppercase transition-all duration-400 ease-sas cursor-pointer ${idx === activeTabIdx
-                  ? 'bg-[#a22634] text-white shadow-lg scale-105'
-                  : 'bg-white/10 text-white/80 hover:bg-white/20 hover:text-white'
-                  }`}
-              >
-                {tab.tabLabel}
-              </button>
-            ))}
-          </TabStrip>
         </div>
 
         {/* Dynamic Tab Content (SAS .panel-2 overlapping card: native section + 40% over below section) */}
@@ -147,7 +135,8 @@ export default function WhyChooseRkps() {
                   src={inView ? active.video : undefined}
                   poster={active.image}
                   autoPlay
-                  loop
+                  onEnded={nextTab}
+                  onError={nextTab}
                   muted={videoMuted}
                   ref={(el) => {
                     if (el) el.muted = videoMuted; // React's `muted` prop alone can block iOS autoplay

@@ -192,7 +192,7 @@ export const LEARNING_STAGES = [
     ageRange: "Nursery, LKG & UKG • Ages 3–5",
     desc: "A gentle first step into school. Children learn early language, phonics, numbers, and social skills through play, in a safe, well-supervised setting.",
     btnText: "LEARN MORE ABOUT PRE PRIMARY",
-    image: slide5Img,
+    image: "/photo/story-17.jpeg",
     highlights: ["Sensory Play & Motor Skills", "Play-Way Learning", "Phonics, Rhymes & Story Circles"]
   },
   {
@@ -418,32 +418,50 @@ export const STUDENT_TESTIMONIALS = [
   poster: STUDENT_VOICES[i].poster
 }));
 
-// Cards for the "Beyond the classroom" facts slider (SAS panel-5 .facts-slider).
-export const BEYOND_FACTS = [
-  { kicker: "STEM", title: "Atal Tinkering Lab", desc: "Hands-on building, coding and robotics that turn textbook principles into working projects." },
-  { kicker: "Athletics", title: "Sports & Yoga", desc: "Daily physical education, yoga and an annual sports championship for every age group." },
-  { kicker: "Performing Arts", title: "Music & Dance", desc: "Vocal, instrumental and classical dance training that builds stage confidence." },
-  { kicker: "Creative Arts", title: "Art & Craft", desc: "Studio time for drawing, painting and craft that nurtures imagination and fine motor skills." },
-  { kicker: "Mental Maths", title: "Abacus & Vedic Maths", desc: "Speed-calculation methods that sharpen concentration and number sense." },
-  { kicker: "Experiential", title: "Field Trips & Planetarium", desc: "Regional excursions, planetarium visits and botanical study that take learning outdoors." }
-];
-
 // Floyd School of Technology section on the home page.
 // Set `link` to the Floyd School website URL to show a "Learn More" button.
 export const FLOYD_SCHOOL = {
-  kicker: "TECHNOLOGY LEARNING AT RKPS",
+  // Names, details and wording follow floydschool.in/school-partnerships.
+  kicker: "OUR ON-CAMPUS TECHNOLOGY PARTNER",
+  tagline: ["Every Student Has A Destination.", "We Find The Shortest Path."],
   intro:
-    "Floyd School of Technology brings hands-on technology learning to RKPS students. Children learn to code, build robots, and understand how AI works, starting from the early classes and growing with them through Class X.",
-  link: "",
+    "Floyd School of Technology brings hands-on technology education directly to the RKPS campus. Students learn with expert mentors, explore emerging technologies and build real projects through structured, mentor-led and project-based learning.",
+  link: "https://floydschool.in/school-partnerships",
+  highlights: ["Classes 4 to 12", "Expert On-Campus Mentors", "Project Based Learning", "Runs In Our Existing Lab", "NEP 2020 & CBSE Aligned"],
   photos: [
     { img: "/photo/story-20.jpeg", caption: "Computer Lab" },
     { img: "/photo/story-32.jpeg", caption: "Science & Tech Models" },
     { img: "/photo/story-15.jpeg", caption: "Student Projects" },
   ],
+  // Floyd School's on-campus programmes. status: "live" or "soon".
   programmes: [
-    { icon: "code", title: "Coding", desc: "Step-by-step lessons from block coding to Python, so students learn to think logically and build their own programs." },
-    { icon: "ai", title: "Artificial Intelligence", desc: "Simple, practical lessons on what AI is, how it works, and how to use it safely and wisely." },
-    { icon: "robotics", title: "Robotics", desc: "Students design, build, and program robots, putting science and maths into practice." },
-    { icon: "digital", title: "Digital Skills", desc: "Everyday computer skills, internet safety, and creating presentations, documents, and simple apps." },
+    {
+      icon: "ai",
+      title: "Foundation of Artificial Intelligence",
+      status: "live",
+      duration: "4 Months • 16 Weeks • 32 Classes",
+      desc: "Master computational logic, train predictive machine learning models, and build real-time computer vision applications directly in the school lab.",
+    },
+    {
+      icon: "cyber",
+      title: "Foundations of Cyber Security",
+      status: "soon",
+      duration: "4 Months • Project Based",
+      desc: "A practical programme introducing students to digital security, ethical cybersecurity and responsible technology practices.",
+    },
+    {
+      icon: "web",
+      title: "Foundations of Web Development",
+      status: "soon",
+      duration: "4 Months • Project Based",
+      desc: "Students learn to design, code and build modern websites and web applications.",
+    },
+    {
+      icon: "iot",
+      title: "Foundations of IoT & Robotics",
+      status: "soon",
+      duration: "4 Months • Project Based",
+      desc: "A hands-on programme where students combine electronics, sensors, programming and robotics to build real systems.",
+    },
   ],
 };

@@ -86,34 +86,22 @@ export default function LearningStages({ onOpenAdmission }) {
     if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      const d = stage.dir;
+      // Always right → left, whichever tab was picked.
+      const d = 1;
       const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
 
+      // Same motion as the RKPS crest watermark in CorePillars: a fade + straight slide that eases
+      // to a stop (power3.out). The new photo glides in from the right over the old one, which stays put.
+      const slide = { duration: 1.2, ease: 'power3.out', overwrite: true };
       tl.fromTo(
         '[data-stage-layer="current"]',
-        { autoAlpha: 0 },
-        { autoAlpha: 1, duration: 0.7, ease: 'power1.inOut' },
+        { xPercent: 60 * d, autoAlpha: 0 },
+        { xPercent: 0, autoAlpha: 1, ...slide },
         0
-      )
-        .fromTo(
-          '[data-stage-layer="current"] img',
-          { scale: 1.08, xPercent: 3 * d },
-          { scale: 1, xPercent: 0, duration: 1.1, ease: 'power3.out' },
-          0
-        )
-        .to('[data-stage-layer="previous"] img', { scale: 1.04, xPercent: -3 * d, duration: 0.8 }, 0);
-
-      tl.fromTo(
-        textRef.current.querySelectorAll('[data-stage-line]'),
-        { autoAlpha: 0, x: 24 * d },
-        { autoAlpha: 1, x: 0, duration: 0.55, stagger: 0.05 },
-        0.05
-      ).fromTo(
-        textRef.current.querySelectorAll('[data-stage-check]'),
-        { scale: 0 },
-        { scale: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(2)' },
-        0.3
       );
+
+      // Copy slides in as one block from the right (no per-line stagger).
+      tl.fromTo(textRef.current, { autoAlpha: 0, x: 80 * d }, { autoAlpha: 1, x: 0, ...slide }, 0);
     }, sectionRef);
 
     return () => ctx.revert();
