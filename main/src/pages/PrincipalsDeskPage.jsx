@@ -30,7 +30,7 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
               <div className="relative rounded-2xl overflow-hidden aspect-square bg-[#0b2a63] mb-6 shadow-md border border-slate-200/80">
                 <img
                   src={principalImg}
-                  alt="Dr. Rupa Tyagi"
+                  alt="Dr. Rupa Rani Tyagi"
                   className="w-full h-full object-cover object-[50%_70%]"
                 />
               </div>
@@ -40,7 +40,7 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
                   Academic Head
                 </span>
                 <h2 className="text-2xl font-black text-[#0b2a63] heading-serif">
-                  Dr. Rupa Tyagi
+                  Dr. Rupa Rani Tyagi
                 </h2>
                 <p className="text-xs font-semibold text-slate-600">
                   Principal, Radha Krishna Public School
@@ -135,7 +135,7 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
             <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-base font-bold text-[#0b2a63] heading-serif">
-                  Dr. Rupa Tyagi
+                  Dr. Rupa Rani Tyagi
                 </p>
                 <p className="text-xs text-slate-500 font-medium">
                   Principal, Radha Krishna Public School, Ghaziabad

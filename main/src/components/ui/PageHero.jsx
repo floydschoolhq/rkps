@@ -17,9 +17,20 @@ import logoImg from '@assets/logo.jpg';
  * @param {string} accent    gold part of the headline
  * @param {string} subtitle  intro paragraph
  * @param {string} image     optional photo shown in the curved panel (desktop) / backdrop (mobile)
+ * @param {string} photoShape  Tailwind aspect/size classes for the photo panel; defaults to a 4:5
+ *                             portrait frame. Pass e.g. 'aspect-[4/3]' for wide (landscape) photos.
  * @param {React.ReactNode} children  extra actions (buttons, filter chips) under the intro
  */
-export default function PageHero({ crumbs = [], kicker, title, accent, subtitle, image, children }) {
+export default function PageHero({
+  crumbs = [],
+  kicker,
+  title,
+  accent,
+  subtitle,
+  image,
+  photoShape = 'aspect-[4/5] max-h-[460px]',
+  children
+}) {
   const heroRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -107,7 +118,7 @@ export default function PageHero({ crumbs = [], kicker, title, accent, subtitle,
           <div className="hidden lg:block lg:col-span-5">
             <div
               data-hero="photo"
-              className="relative aspect-[4/5] max-h-[460px] ml-auto rounded-3xl rounded-tl-[110px] rounded-br-[110px] overflow-hidden border-4 border-white/15 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]"
+              className={`relative ${photoShape} ml-auto rounded-3xl rounded-tl-[110px] rounded-br-[110px] overflow-hidden border-4 border-white/15 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]`}
             >
               <img src={image} alt="" aria-hidden="true" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#071f4c]/50 via-transparent to-transparent" />

@@ -1,9 +1,11 @@
 // Import media assets from shared repository
 import slide1Video from '@assets/slides/1.mp4';
 import slide2Img from '@assets/photos/play-area.webp';
-import slide3Img from '@assets/slides/3.webp';
+import sportsExerciseImg from '@assets/photos/sports-exercise.webp';
+import classroomSeniorImg from '@assets/photos/classroom-senior.webp';
 import slide4Img from '@assets/photos/trophy-winners.webp';
-import slide5Img from '@assets/slides/5.webp';
+import trophyStudent2Img from '@assets/photos/trophy-student-2.webp';
+import classroomStudyImg from '@assets/photos/classroom-study.webp';
 import principalImg from '@assets/photos/principal-rupa-tyagi.webp';
 import directorImg from '@assets/photos/director.webp';
 import exteriorImg from '@assets/Radha Krishna Public School Exterior.webp';
@@ -22,8 +24,8 @@ export const SCHOOL_INFO = {
   founded: "2004",
   yearsOfExcellence: "20+",
   affiliation: "Affiliated to CBSE, New Delhi (Affiliation Code: 2132212 / 2130572)",
-  principal: "Dr. Rupa Tyagi",
-  director: "Dr. Satish Yadav",
+  principal: "Dr. Rupa Rani Tyagi",
+  director: "Mr. Satish Yadav",
   campusAddresses: [
     {
       label: "Main Campus",
@@ -50,7 +52,6 @@ export const HERO_SLIDES = [
     src: slide1Video,
     title: "EDUCATION FOR ALL",
     kicker: "RADHA KRISHNA PUBLIC SCHOOL",
-    subtitle: "A CBSE-affiliated school in Ghaziabad for Nursery to Class X, where every child gets personal attention.",
     cta1: "ADMISSIONS",
     cta2: "ACADEMICS"
   },
@@ -59,16 +60,14 @@ export const HERO_SLIDES = [
     src: slide2Img,
     title: "CARE FOR EVERY CHILD",
     kicker: "VALUES FIRST",
-    subtitle: "Caring teachers who know each child, guide them closely, and help them do their best.",
     cta1: "ADMISSIONS",
     cta2: "ACADEMICS"
   },
   {
     type: "image",
-    src: slide3Img,
+    src: "/photo/story-19.jpeg",
     title: "LOVE, JOY, FAITH",
     kicker: "ALL-ROUND DEVELOPMENT",
-    subtitle: "Strong academics alongside sports, music, dance, art, and good values.",
     cta1: "ADMISSIONS",
     cta2: "ACADEMICS"
   },
@@ -77,7 +76,6 @@ export const HERO_SLIDES = [
     src: slide4Img,
     title: "20+ YEARS IN GHAZIABAD",
     kicker: "SINCE 2004",
-    subtitle: "Over twenty years of strong CBSE board results and students who go on to do well.",
     cta1: "ADMISSIONS",
     cta2: "ACADEMICS"
   }
@@ -126,7 +124,7 @@ export const WHY_CHOOSE_TABS = [
     person: { name: SCHOOL_INFO.principal, role: "Principal" },
     kicker: "OUR EDUCATORS",
     title: "EXPERIENCED, CARING TEACHERS",
-    desc: "Led by Principal Dr. Rupa Tyagi, our teachers look after each child's studies and well-being, with close classroom guidance and regular training.",
+    desc: "Led by Principal Dr. Rupa Rani Tyagi, our teachers look after each child's studies and well-being, with close classroom guidance and regular training.",
     image: principalImg, // poster shown until the video loads
     video: "/videos/lv_0_20261013064420.mp4",
     imagePosition: "50% 28%",
@@ -174,7 +172,7 @@ export const WHY_CHOOSE_TABS = [
     kicker: "OUR STUDENTS",
     title: "A FULL STUDENT LIFE",
     desc: "Students from Nursery to Class X study the full CBSE curriculum and take part in sports, martial arts, abacus, Vedic maths, music, and dance.",
-    image: slide3Img,
+    image: sportsExerciseImg,
     stats: [
       { num: "13", label: "Classes (Nursery to Class X)", icon: "BookOpen" },
       { num: "2,500+", label: "Students", icon: "Users" },
@@ -212,7 +210,7 @@ export const LEARNING_STAGES = [
     ageRange: "Classes VI to VIII • Ages 11–13",
     desc: "Subjects go deeper and students learn to study on their own, with hands-on science lab work while teachers track each child's progress.",
     btnText: "LEARN MORE ABOUT MIDDLE SCHOOL",
-    image: slide3Img,
+    image: classroomSeniorImg,
     highlights: ["Science Lab Practicals", "Problem Solving", "Inter-House Debates & Athletics"]
   },
   {
@@ -234,8 +232,8 @@ export const BEYOND_CLASSROOM_TABS = [
     title: "CO-CURRICULARS",
     desc: "Activities outside the classroom build confidence and teamwork. Students take part in sports, martial arts, music, dance, and Vedic maths, and learn to work together and keep trying.",
     cta: "MORE ABOUT CO-CURRICULARS",
-    primaryImage: slide4Img,
-    secondaryImage: admissionsStudentsImg
+    primaryImage: "/photo/story-08.jpeg",
+    secondaryImage: trophyStudent2Img
   },
   {
     id: "experiential",
@@ -243,8 +241,8 @@ export const BEYOND_CLASSROOM_TABS = [
     title: "EXPERIENTIAL LEARNING",
     desc: "Students learn by doing. Through the Atal Tinkering Lab, garden and nature study, planetarium visits, and field trips, they see how classroom lessons work in real life.",
     cta: "MORE ABOUT EXPERIENTIAL LEARNING",
-    primaryImage: exteriorImg,
-    secondaryImage: slide2Img
+    primaryImage: "/photo/story-12.jpeg",
+    secondaryImage: "/photo/story-14.jpeg"
   },
   {
     id: "service",
@@ -252,13 +250,13 @@ export const BEYOND_CLASSROOM_TABS = [
     title: "SERVICE LEARNING",
     desc: "Students learn to care for others and their surroundings. They take part in cleanliness drives, tree plantation, and literacy activities, and learn their duty to society.",
     cta: "MORE ABOUT SERVICE LEARNING",
-    primaryImage: slide3Img,
-    secondaryImage: slide5Img
+    primaryImage: "/photo/story-29.jpeg",
+    secondaryImage: classroomStudyImg
   }
 ];
 
-// Real RKPS results, taken from the "Subject Toppers (Xth) CBSE 2025" banner (assets/slides/3.png).
-// Photos are cropped from that banner into assets/toppers/. Add a student's own words in
+// Real RKPS results from CBSE Class X 2025.
+// Photos are saved in assets/toppers/. Add a student's own words in
 // `quote` only if they have actually given one; an empty quote is simply not shown.
 export const ALUMNI_TOPPERS = [
   {
@@ -339,7 +337,8 @@ export const ALUMNI_TOPPERS = [
 // TODO: add each parent's name and their child's class once confirmed.
 export const PARENT_TESTIMONIALS = [
   { title: "Parent Review 01", src: "/videos/parent-review-1.mp4" },
-  { title: "Parent Review 02", src: "/videos/parent-review-2.mp4" }
+  { title: "Parent Review 02", src: "/videos/parent-review-2.mp4" },
+  { title: "Parent Review 03", src: "/videos/parent-review-3.mp4" }
 ];
 
 export const COLLEGE_MARQUEE = [
@@ -432,36 +431,5 @@ export const FLOYD_SCHOOL = {
     { img: "/photo/story-20.jpeg", caption: "Computer Lab" },
     { img: "/photo/story-32.jpeg", caption: "Science & Tech Models" },
     { img: "/photo/story-15.jpeg", caption: "Student Projects" },
-  ],
-  // Floyd School's on-campus programmes. status: "live" or "soon".
-  programmes: [
-    {
-      icon: "ai",
-      title: "Foundation of Artificial Intelligence",
-      status: "live",
-      duration: "4 Months • 16 Weeks • 32 Classes",
-      desc: "Master computational logic, train predictive machine learning models, and build real-time computer vision applications directly in the school lab.",
-    },
-    {
-      icon: "cyber",
-      title: "Foundations of Cyber Security",
-      status: "soon",
-      duration: "4 Months • Project Based",
-      desc: "A practical programme introducing students to digital security, ethical cybersecurity and responsible technology practices.",
-    },
-    {
-      icon: "web",
-      title: "Foundations of Web Development",
-      status: "soon",
-      duration: "4 Months • Project Based",
-      desc: "Students learn to design, code and build modern websites and web applications.",
-    },
-    {
-      icon: "iot",
-      title: "Foundations of IoT & Robotics",
-      status: "soon",
-      duration: "4 Months • Project Based",
-      desc: "A hands-on programme where students combine electronics, sensors, programming and robotics to build real systems.",
-    },
   ],
 };

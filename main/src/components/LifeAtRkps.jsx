@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { COLLEGE_MARQUEE, CAMPUS_STORIES, SCHOOL_INFO } from '../data/rkpsData';
 import StudentTestimonials from './StudentTestimonials';
+import MemoriesParallaxGallery from './MemoriesParallaxGallery';
 import { useInView } from '../hooks/useInView';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 
@@ -32,7 +33,7 @@ export default function LifeAtRkps() {
       {/* 2. "WHAT'S YOUR STORY?" Photo Grid (SAS .panel-7 transitions) */}
       <section
         ref={sectionRef}
-        className={`py-20 sm:py-28 bg-[#052051] text-white relative overflow-hidden watermark-shield-dark ${
+        className={`pt-20 sm:pt-28 pb-0 bg-[#052051] text-white relative overflow-hidden watermark-shield-dark ${
           inView ? 'sas-in-view' : ''
         }`}
       >
@@ -76,37 +77,11 @@ export default function LifeAtRkps() {
 
           {/* Student video stories: centre reel plays, neighbours peek in on larger screens */}
           <StudentTestimonials className="sas-reveal-up mt-12 sm:mt-16" />
+        </div>
 
-          {/* 3-Column Photo Mosaic Grid (Staggered SAS Reveal, Clickable to /gallery) */}
-          <div className="mt-12 sm:mt-16 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
-            {CAMPUS_STORIES.map((story, idx) => (
-              <Link
-                key={idx}
-                to="/gallery"
-                style={{ transitionDelay: `${120 + (idx % 8) * 60}ms` }}
-                className="sas-reveal-up group relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white/10 bg-black/40 block"
-              >
-                <img
-                  src={story.img}
-                  alt={story.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-sas group-hover:scale-110"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-
-                <div className="absolute top-2 left-2 sm:top-4 sm:left-4 bg-[#a22634] text-white font-bebas text-[10px] sm:text-xs px-2 sm:px-3 py-0.5 sm:py-1 rounded shadow">
-                  {story.tag}
-                </div>
-
-                <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5 text-left">
-                  <h4 className="font-bebas text-base sm:text-xl lg:text-2xl text-white tracking-wide uppercase leading-snug group-hover:text-[#faba28] transition-colors duration-300">
-                    {story.title}
-                  </h4>
-                </div>
-              </Link>
-            ))}
-          </div>
+        {/* 4-Column Staggered Vertical Parallax Campus Memories */}
+        <div className="mt-14 sm:mt-20 relative z-10">
+          <MemoriesParallaxGallery items={CAMPUS_STORIES} />
         </div>
       </section>
     </div>

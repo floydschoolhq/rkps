@@ -209,7 +209,7 @@ export default function Footer({ onNavigateAction }) {
                 CBSE Curriculum
               </Link>
               <Link to="/mandatory-disclosure" className="hover:text-[#a22634] transition-colors">
-                Mandatory Disclosure
+                School Information & Disclosures
               </Link>
             </div>
           </div>

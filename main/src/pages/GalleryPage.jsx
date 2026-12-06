@@ -1,100 +1,62 @@
 import React, { useState } from 'react';
-import { Eye, X, Compass, ArrowRight, Camera } from 'lucide-react';
+import { Eye, X, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import AccordionGallery from '../components/AccordionGallery';
-import { STUDENT_VOICES } from '../data/rkpsData';
-import exteriorImg from '@assets/Radha Krishna Public School Exterior.webp';
-import slide2Img from '@assets/photos/play-area.webp';
-import slide3Img from '@assets/slides/3.webp';
-import slide4Img from '@assets/photos/trophy-winners.webp';
-import slide5Img from '@assets/slides/5.webp';
-import schoolBuildingImg from '@assets/photos/school-building.webp';
-import libraryImg from '@assets/photos/library.webp';
-import smartClassImg from '@assets/photos/smart-classroom.webp';
-import classroomImg from '@assets/photos/classroom-senior.webp';
-import teacherImg from '@assets/photos/teacher-guidance.webp';
-import blackboardImg from '@assets/photos/blackboard-lesson.webp';
-import sportsExerciseImg from '@assets/photos/sports-exercise.webp';
-import sportsSkippingImg from '@assets/photos/sports-skipping.webp';
-import trophyStudentImg from '@assets/photos/trophy-student-1.webp';
+import { CAMPUS_STORIES } from '../data/rkpsData';
 import studentsSmilingImg from '@assets/photos/students-smiling.webp';
 import PageHero from '../components/ui/PageHero';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
-// Real RKPS photos only. Add new ones by importing them from src/assets.
-const galleryPhotos = [
-  {
-    id: 1,
-    title: 'RKPS Campus, Lal Kuan',
-    category: 'campus',
-    categoryLabel: 'Campus & Infrastructure',
-    image: exteriorImg,
-    desc: 'The main school building on NH-9, Lal Kuan, Ghaziabad.'
-  },
-  {
-    id: 2,
-    title: 'Pre-Primary Play Area',
-    category: 'campus',
-    categoryLabel: 'Campus & Infrastructure',
-    image: slide2Img,
-    desc: 'Our youngest learners enjoying the outdoor play area.'
-  },
-  {
-    id: 3,
-    title: 'CBSE Class X Subject Toppers 2025',
-    category: 'academics',
-    categoryLabel: 'Academics',
-    image: slide3Img,
-    desc: 'Celebrating our subject toppers in the CBSE Class X board examinations, 2025.'
-  },
-  {
-    id: 4,
-    title: 'Award Winners & Their Trophies',
-    category: 'sports',
-    categoryLabel: 'Sports & Achievements',
-    image: slide4Img,
-    desc: 'Students with the trophies and medals they brought home for RKPS.'
-  },
-  {
-    id: 5,
-    title: "Teacher's Day Honours 2025",
-    category: 'cultural',
-    categoryLabel: 'Cultural & Events',
-    image: slide5Img,
-    desc: "Guests and faculty on stage at the Teacher's Day Rashtriya Puraskar Samman Samaroh."
-  },
-  ...[
-    [schoolBuildingImg, 'Main Building Entrance', 'campus', 'Campus & Infrastructure', 'The front of our main building with its arched entrance and stairways.'],
-    [libraryImg, 'School Library', 'campus', 'Campus & Infrastructure', 'Book cabinets and reading tables in the school library.'],
-    [smartClassImg, 'Smart Classroom Session', 'academics', 'Academics', 'Students following a lesson on the digital display board.'],
-    [classroomImg, 'Senior Classroom', 'academics', 'Academics', 'Senior students at work in their classroom.'],
-    [teacherImg, 'Personal Guidance', 'academics', 'Academics', 'A teacher guiding students one-on-one during class.'],
-    [blackboardImg, 'Lesson at the Blackboard', 'academics', 'Academics', 'Young learners following a lesson at the blackboard.'],
-    [sportsExerciseImg, 'Morning Fitness Drill', 'sports', 'Sports & Achievements', 'Students warming up together on the sports turf.'],
-    [sportsSkippingImg, 'Skipping in the Courtyard', 'sports', 'Sports & Achievements', 'A student skipping in the school courtyard.'],
-    [trophyStudentImg, 'Proud Trophy Winner', 'sports', 'Sports & Achievements', 'A student with the trophy he won for RKPS.'],
-    [studentsSmilingImg, 'RKPS Students', 'campus', 'Student Life', 'Students relaxing in the play area.']
-  ].map(([image, title, category, categoryLabel, desc], i) => ({ id: 6 + i, image, title, category, categoryLabel, desc })),
-  ...STUDENT_VOICES.slice(0, 4).map((v, i) => ({
-    id: 16 + i,
-    title: 'Student Voices',
-    category: 'campus',
-    categoryLabel: 'Student Life',
-    image: v.poster,
-    desc: 'Our students sharing what RKPS means to them.'
-  }))
+// Gallery filters. Each photo's tag in CAMPUS_STORIES (src/data/rkpsData.js) maps to one of them.
+const CATEGORIES = [
+  { id: 'campus', label: 'Campus Life' },
+  { id: 'academics', label: 'Academics & Labs' },
+  { id: 'achievements', label: 'Sports & Achievements' },
+  { id: 'cultural', label: 'Cultural & Events' }
 ];
+
+const TAG_TO_CATEGORY = {
+  'Pre-Primary': 'campus',
+  'Outdoors': 'campus',
+  'Early Years': 'academics',
+  'Academics': 'academics',
+  'STEM & Labs': 'academics',
+  'Environment': 'academics',
+  'Achievements': 'achievements',
+  'Sports': 'achievements',
+  'Leadership': 'achievements',
+  'Events': 'cultural',
+  'Celebrations': 'cultural',
+  'Festivals': 'cultural',
+  'Performing Arts': 'cultural',
+  'Art & Craft': 'cultural'
+};
+
+// Real RKPS photos from /public/photo. Add new ones to CAMPUS_STORIES.
+const galleryPhotos = CAMPUS_STORIES.map((story, i) => {
+  const category = TAG_TO_CATEGORY[story.tag] || 'campus';
+  return {
+    id: i + 1,
+    title: story.title,
+    category,
+    categoryLabel: CATEGORIES.find((c) => c.id === category).label,
+    image: story.img,
+    desc: story.tag
+  };
+});
+
+const storyImg = (n) => `/photo/story-${String(n).padStart(2, '0')}.jpeg`;
 
 const featuredAccordionItems = [
-  { image: exteriorImg, label: 'Our Campus', alt: 'RKPS school building', link: '#gallery-grid' },
-  { image: slide2Img, label: 'Early Years', alt: 'Pre-primary students in the play area', link: '#gallery-grid' },
-  { image: slide4Img, label: 'Achievers', alt: 'Students holding trophies', link: '#gallery-grid' },
-  { image: slide5Img, label: "Teacher's Day", alt: "Teacher's Day honours on stage", link: '#gallery-grid' },
-  { image: libraryImg, label: 'Library', alt: 'The school library', link: '#gallery-grid' },
-  { image: smartClassImg, label: 'Smart Classrooms', alt: 'Students in a smart classroom', link: '#gallery-grid' }
+  { image: storyImg(8), label: 'On Stage', alt: 'Students in costume on the cultural stage', link: '#gallery-grid' },
+  { image: storyImg(17), label: 'Early Years', alt: 'Pre-primary students celebrating Yellow Day', link: '#gallery-grid' },
+  { image: storyImg(27), label: 'Champions', alt: 'Sports team with their coach and teacher', link: '#gallery-grid' },
+  { image: storyImg(32), label: 'Science Exhibition', alt: 'Students presenting science models', link: '#gallery-grid' },
+  { image: storyImg(30), label: 'Investiture', alt: 'Student council investiture ceremony', link: '#gallery-grid' },
+  { image: storyImg(19), label: 'Playtime', alt: 'Students cheering on the playground', link: '#gallery-grid' }
 ];
 
-export default function GalleryPage({ onOpenAdmission, onOpenVirtualTour }) {
+export default function GalleryPage({ onOpenAdmission }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   useBodyScrollLock(!!selectedPhoto);
@@ -114,14 +76,8 @@ export default function GalleryPage({ onOpenAdmission, onOpenVirtualTour }) {
         accent="Media Gallery"
         subtitle="Photos of everyday school life, science activities, sports, and celebrations at Radha Krishna Public School."
         image={studentsSmilingImg}
-      >
-        {onOpenVirtualTour && (
-          <button onClick={onOpenVirtualTour} className="btn-sas">
-            <Compass className="w-4 h-4" />
-            Launch 360° Virtual Campus Tour
-          </button>
-        )}
-      </PageHero>
+        photoShape="aspect-[4/3]"
+      />
 
       {/* 2. Interactive Accordion Showcase (No Outline Frame) */}
       <section className="py-10 max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
@@ -151,13 +107,7 @@ export default function GalleryPage({ onOpenAdmission, onOpenVirtualTour }) {
         
         {/* Category Filter Pills */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
-          {[
-            { id: 'all', label: 'All Photos' },
-            { id: 'campus', label: 'Campus & Infrastructure' },
-            { id: 'academics', label: 'Science & Labs' },
-            { id: 'sports', label: 'Sports & Athletics' },
-            { id: 'cultural', label: 'Cultural & Arts' }
-          ].map((cat) => (
+          {[{ id: 'all', label: 'All Photos' }, ...CATEGORIES].map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}

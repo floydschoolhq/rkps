@@ -378,7 +378,7 @@
    into masked word spans and a parent-only background-clip:text would leave those words invisible. */
 .floyd-gradient-text,
 .floyd-gradient-text .split-word {
-  background-image: linear-gradient(90deg, #B854A2 0%, #a855f7 40%, #38bdf8 100%);
+  background-image: linear-gradient(90deg, #4f46e5 0%, #7c3aed 50%, #B854A2 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

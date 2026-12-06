@@ -4,7 +4,7 @@
  */
 
 export const MENU_TOP_BAR = [
-  { label: 'CBSE Mandatory Disclosure', to: '/mandatory-disclosure', icon: 'ShieldCheck' },
+  { label: 'School Information & Disclosures', to: '/mandatory-disclosure', icon: 'ShieldCheck' },
   { label: "What's New", action: 'whats-new', icon: 'Bell' },
   { label: 'Apply Online 2026–27', action: 'admission', icon: 'Sparkles' }
 ];
@@ -36,7 +36,7 @@ export const MAIN_MENU_CATEGORIES = [
       { label: "Principal's Desk", to: '/principals-desk' },
       { label: 'The RKPS Way', to: '/#pillars' },
       { label: 'Why Families Choose RKPS', to: '/#why-choose' },
-      { label: 'Mandatory Public Disclosure', to: '/mandatory-disclosure' }
+      { label: 'School Information & Disclosures', to: '/mandatory-disclosure' }
     ]
   },
   {
@@ -168,7 +168,7 @@ export const SEARCH_INDEX = [
   { title: 'Fee Structure 2026–27 (PDF)', category: 'Download', keywords: 'fee fees structure tuition pdf charges', href: '/fee-structure.pdf', external: true },
   { title: 'Our History (Est. 2004)', category: 'About Us', keywords: 'legacy history founded 2004 silver jubilee milestones ethos', to: '/school-legacy' },
   { title: 'Vision & Mission', category: 'About Us', keywords: 'vision mission values nep 2020 philosophy', to: '/vision-mission' },
-  { title: "Principal's Desk — Leadership Message", category: 'Leadership', keywords: 'principal message desk rupa tyagi monika sharma', to: '/principals-desk' },
+  { title: "Principal's Desk — Leadership Message", category: 'Leadership', keywords: 'principal message desk rupa rani tyagi monika sharma', to: '/principals-desk' },
   { title: "Director's Desk — Founder Vision", category: 'Leadership', keywords: 'director founder message satish yadav governance', to: '/directors-desk' },
   { title: 'Campus & Facilities', category: 'Facilities', keywords: 'campus infrastructure facilities auditorium library labs ground', to: '/facilities' },
   { title: 'Smart Digitized Classrooms', category: 'Facilities', keywords: 'smart classrooms ifpd digital interactive board', to: '/facilities#classrooms' },
@@ -178,7 +178,7 @@ export const SEARCH_INDEX = [
   { title: 'Interactive Virtual Campus Tour', category: 'Action', keywords: 'virtual tour 360 campus spots photos', action: 'virtual-tour' },
   { title: 'Academic Downloads & Mandatory Disclosure', category: 'Downloads', keywords: 'downloads pdf syllabus curriculum datesheet mandatory disclosure cbse', to: '/downloads' },
   { title: 'CBSE Curriculum & Syllabus', category: 'Downloads', keywords: 'cbse curriculum syllabus class x secondary middle primary', to: '/downloads#curriculum' },
-  { title: 'CBSE Mandatory Public Disclosure', category: 'About', keywords: 'mandatory public disclosure cbse affiliation appendix ix documents result staff infrastructure', to: '/mandatory-disclosure' },
+  { title: 'School Information & Disclosures', category: 'About', keywords: 'school information disclosures mandatory public disclosure cbse affiliation appendix ix documents result staff infrastructure', to: '/mandatory-disclosure' },
   { title: 'Transfer Certificates 2017–2025', category: 'Downloads', keywords: 'tc transfer certificate leaving school record', to: '/transfer-certificates' },
   { title: 'Examination Datesheets & Schedules', category: 'Downloads', keywords: 'exam datesheet schedule calendar timetable', to: '/downloads#datesheet' },
   { title: 'Campus Photo & Media Gallery', category: 'Gallery', keywords: 'gallery photos pictures events sports annual day', to: '/gallery' },

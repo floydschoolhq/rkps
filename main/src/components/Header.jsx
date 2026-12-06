@@ -31,6 +31,7 @@ import {
 } from '../data/navigationData';
 
 const iconRegistry = {
+  Bell,
   ShieldCheck,
   Sparkles,
   GraduationCap,
@@ -40,7 +41,7 @@ const iconRegistry = {
   Calendar
 };
 
-export default function Header({ onNavigateAction, onToggleWhatsNew }) {
+export default function Header({ onNavigateAction }) {
   const location = useLocation();
   const isHome = location.pathname === '/';
 
@@ -236,23 +237,6 @@ export default function Header({ onNavigateAction, onToggleWhatsNew }) {
                 ))}
               </div>
             </div>
-
-            {/* What's New Trigger */}
-            <button
-              onClick={onToggleWhatsNew}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-full transition-all duration-300 border cursor-pointer ${
-                solidHeader
-                  ? 'border-slate-200 text-[#0b2a63] hover:bg-slate-50 hover:border-[#0b2a63]/40'
-                  : 'border-white/35 text-white hover:bg-white/15'
-              }`}
-              title="What's New at RKPS"
-              aria-label="Open What's New announcements and quick links"
-            >
-              <Bell className="w-3.5 h-3.5 text-[#faba28]" />
-              <span className="hidden lg:inline text-xs font-extrabold tracking-wider uppercase">
-                WHAT'S NEW?
-              </span>
-            </button>
 
             {/* Search Trigger */}
             <button

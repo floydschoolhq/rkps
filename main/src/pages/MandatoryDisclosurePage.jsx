@@ -118,10 +118,10 @@ export default function MandatoryDisclosurePage() {
   return (
     <div className="bg-slate-50 text-slate-800 min-h-screen">
       <PageHero
-        crumbs={[{ label: 'About Us' }, { label: 'Mandatory Public Disclosure' }]}
-        kicker="As per CBSE Affiliation Bye-Laws (Appendix IX)"
-        title="Mandatory Public"
-        accent="Disclosure"
+        crumbs={[{ label: 'About Us' }, { label: 'School Information & Disclosures' }]}
+        kicker="CBSE Mandatory Public Disclosure · Appendix IX"
+        title="School Information &"
+        accent="Disclosures"
         subtitle="Information and documents published by Radha Krishna Public School, Ghaziabad, in the format prescribed by the Central Board of Secondary Education."
       >
         <div className="flex flex-wrap gap-2">

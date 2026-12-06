@@ -145,7 +145,7 @@ export default function VisionMissionPage({ onOpenAdmission }) {
               <div className="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shrink-0 border-4 border-white shadow-lg bg-[#0b2a63] relative">
                 <img
                   src={directorImg}
-                  alt="Dr. Satish Yadav"
+                  alt="Mr. Satish Yadav"
                   className="w-full h-full object-cover object-top"
                 />
                 <span className="absolute bottom-2 left-2 right-2 bg-black/75 backdrop-blur-xs text-white text-[10px] font-bold text-center py-0.5 rounded uppercase">
@@ -155,7 +155,7 @@ export default function VisionMissionPage({ onOpenAdmission }) {
               <div className="space-y-3 flex-1 text-center md:text-left">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-black text-[#0b2a63] heading-serif">
-                    Dr. Satish Yadav
+                    Mr. Satish Yadav
                   </h3>
                   <p className="text-xs font-bold text-[#a22634] tracking-wider uppercase">
                     Founder &amp; Managing Director
@@ -179,7 +179,7 @@ export default function VisionMissionPage({ onOpenAdmission }) {
               <div className="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shrink-0 border-4 border-white shadow-lg bg-[#0b2a63] relative">
                 <img
                   src={principalImg}
-                  alt="Dr. Rupa Tyagi"
+                  alt="Dr. Rupa Rani Tyagi"
                   className="w-full h-full object-cover object-[50%_70%]"
                 />
                 <span className="absolute bottom-2 left-2 right-2 bg-black/75 backdrop-blur-xs text-white text-[10px] font-bold text-center py-0.5 rounded uppercase">
@@ -189,7 +189,7 @@ export default function VisionMissionPage({ onOpenAdmission }) {
               <div className="space-y-3 flex-1 text-center md:text-left">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-black text-[#0b2a63] heading-serif">
-                    Dr. Rupa Tyagi
+                    Dr. Rupa Rani Tyagi
                   </h3>
                   <p className="text-xs font-bold text-[#0b2a63] tracking-wider uppercase">
                     Principal &amp; Academic Head

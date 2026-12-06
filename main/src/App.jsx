@@ -122,10 +122,7 @@ function AppShell() {
       />
 
       {/* 1. Global SAS Header, Slide-Down Search & 2-Column Split Mega-Menu */}
-      <Header
-        onNavigateAction={handleNavigateAction}
-        onToggleWhatsNew={() => setWhatsNewOpen((prev) => !prev)}
-      />
+      <Header onNavigateAction={handleNavigateAction} />
 
       {/* 2. All Application Routes (Homepage + All 9 Old Website Subpages) */}
       <main className="flex-1">
@@ -221,10 +218,7 @@ function AppShell() {
             path="/gallery"
             element={
               <SubpageWrapper>
-                <GalleryPage
-                  onOpenAdmission={() => setAdmissionOpen(true)}
-                  onOpenVirtualTour={() => setVirtualTourOpen(true)}
-                />
+                <GalleryPage onOpenAdmission={() => setAdmissionOpen(true)} />
               </SubpageWrapper>
             }
           />

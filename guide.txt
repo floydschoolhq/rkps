@@ -6,3 +6,12 @@ http://www.rkpsgzb.co/datesheet.html
 
 tcs http://www.rkpsgzb.co/tc2017-2025.html 
 
+
+
+in learing byoud  alll 6 photo to change 
+
+http://localhost:5175/gallery this section doe not need content only th elot of images and amek it better 
+
+
+Contact Phone Number *
+This seciton need to accept only the numbers nto the words

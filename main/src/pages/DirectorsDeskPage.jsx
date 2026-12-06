@@ -30,7 +30,7 @@ export default function DirectorsDeskPage({ onOpenAdmission }) {
               <div className="relative rounded-2xl overflow-hidden aspect-square bg-[#0b2a63] mb-6 shadow-md border border-slate-200/80">
                 <img
                   src={directorImg}
-                  alt="Dr. Satish Yadav"
+                  alt="Mr. Satish Yadav"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -40,7 +40,7 @@ export default function DirectorsDeskPage({ onOpenAdmission }) {
                   Founder
                 </span>
                 <h2 className="text-2xl font-black text-[#0b2a63] heading-serif">
-                  Dr. Satish Yadav
+                  Mr. Satish Yadav
                 </h2>
                 <p className="text-xs font-semibold text-slate-600">
                   Managing Director, Radha Krishna Public School
@@ -135,7 +135,7 @@ export default function DirectorsDeskPage({ onOpenAdmission }) {
             <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-base font-bold text-[#0b2a63] heading-serif">
-                  Dr. Satish Yadav
+                  Mr. Satish Yadav
                 </p>
                 <p className="text-xs text-slate-500 font-medium">
                   Founder &amp; Managing Director, Radha Krishna Public School, Ghaziabad
