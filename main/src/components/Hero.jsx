@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { gsap, splitWords, prefersReducedMotion } from '../lib/gsap';
-import { INTRO_DONE_EVENT } from './IntroLoader';
 import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { HERO_SLIDES } from '../data/rkpsData';
 
@@ -12,14 +11,6 @@ export default function Hero({ onNavigateAction, onScrollToStages }) {
   const mediaRef = useRef(null);
   const contentRef = useRef(null);
   const titleRef = useRef(null);
-  const [introTick, setIntroTick] = useState(0);
-
-  // Replay the title animation once the intro screen lifts, so visitors actually see it.
-  useEffect(() => {
-    const onIntroDone = () => setIntroTick((t) => t + 1);
-    window.addEventListener(INTRO_DONE_EVENT, onIntroDone);
-    return () => window.removeEventListener(INTRO_DONE_EVENT, onIntroDone);
-  }, []);
 
   // Scroll parallax: the background drifts slower than the page, and the copy lifts and fades out.
   useLayoutEffect(() => {
@@ -51,7 +42,7 @@ export default function Hero({ onNavigateAction, onScrollToStages }) {
       });
     });
     return () => ctx.revert();
-  }, [currentSlide, introTick]);
+  }, [currentSlide]);
 
   useEffect(() => {
     const timer = setInterval(() => {

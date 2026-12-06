@@ -1,0 +1,147 @@
+RKPS WEBSITE vs OTHER INDIAN SCHOOL WEBSITES
+Prepared: 6 Dec 2026
+Sites compared (7): DPS R.K. Puram, DPS Indirapuram (Ghaziabad), DPS Noida, Ahlcon International,
+Modern School Barakhamba Road, Sanskriti School, Ryan Group.
+(Could not load: Jaipuria Ghaziabad, DPS Ghaziabad, Amity, Bal Bharati. Ryan is a group site, so it is left out of the table.)
+
+======================================================================
+1. WHAT OTHER SCHOOL WEBSITES HAVE
+======================================================================
+Item                        DPS RKP  DPS Indi  DPS Noida  Ahlcon  Modern  Sanskriti  RKPS now
+About / Principal message     yes      yes       yes       yes     yes      yes       yes (4 pages)
+Admissions + fee structure    yes      yes       yes       yes     -        yes       yes
+Mandatory Disclosure          yes      yes       yes       yes     -        -         yes (mostly empty)
+TC                            yes      yes       yes       note    portal   -         page (all empty)
+Notices / circulars           yes      yes       news      yes     yes      yes       no (only "What's New")
+Academic calendar             yes      yes       yes       yes     yes      -         no
+Online fee payment            yes      yes       yes       -       yes      -         no
+Bus routes / transport        yes      yes       yes       yes     yes      -         no
+Careers / vacancies           yes      yes       yes       yes     yes      -         no
+Alumni                        yes      yes       yes       yes     yes      -         no
+Gallery (photo + video)       yes      yes       yes       yes     yes      photo     photo only
+Parent / ERP login            -        yes       yes       yes     -        -         yes (FAKE)
+Virtual tour                  -        -         -         yes     -        -         yes (photo slideshow)
+Intro loader animation        -        -         -         -       -        -         yes
+
+Home pages on these sites are short: slider, welcome, notices/news, results/achievements,
+principal's message, gallery, quick links, contact. Typically 6–10 sections with little text each.
+
+======================================================================
+2. RKPS PAGES: KEEP / MERGE / REMOVE   (now 12 pages, target 7)
+======================================================================
+KEEP
+- Home
+- Admissions: shorten the FAQ; remove unverified bus claims (GPS, female attendant, Noida coverage)
+- Facilities
+- Gallery
+- Contact
+- Mandatory Disclosure: 4 of the 6 single schools link it; fill in every "To be updated" value and
+  upload the 8 documents
+- Downloads: keep only once real PDFs are attached (the curriculum and datesheet cards have no files now)
+
+MERGE INTO ONE "ABOUT US" PAGE
+- School Legacy + Vision & Mission + Director's Desk + Principal's Desk
+  Reason: the two Desk pages are copies of each other, the same photos repeat on all 4 pages, and the
+  Director and Principal each have 2 different quotes. Other schools keep these under one About menu
+  with short pages.
+
+REMOVE / HIDE UNTIL THERE IS DATA
+- Transfer Certificates page: all 8 sessions show 0 records. Other schools use a TC form, a PDF or an
+  outside parent portal.
+
+======================================================================
+3. HOME PAGE SECTIONS   (now 10, target 6)
+======================================================================
+KEEP
+- Hero slider
+- Learning Stages: shorten to age + 1 line per stage; the "Learn more" buttons wrongly open the admission form
+- Prepared for the Future: board results + parent videos
+- Life at RKPS: student video stories
+- Come and See / enquiry form
+
+REMOVE
+- Intro loader animation: none of the 7 schools use one; it delays the first view
+- Core Pillars ("The RKPS Way"): repeats Why Choose and Beyond the Classroom
+- "Memories" 32-photo grid in Life at RKPS: the exact same photos and titles as the Gallery page
+- Choose ONE of: "Why Choose RKPS" (5 tabs, ~20 stats) OR "Beyond the Classroom" (3 tabs); keep the stronger one
+
+SHORTEN
+- Floyd School section: make it a small partner strip; it uses the partner's marketing copy and says
+  "Classes 4 to 12" (RKPS goes only to Class X); "1,000+ students / 50+ partners" are the partner's numbers
+- "Where our students go next" college ticker: IIT, AIIMS, SRCC, BITS etc. have no source; remove or verify
+
+======================================================================
+4. MENU / HEADER / FOOTER
+======================================================================
+- Menu has 8 groups; cut to about 6 (other schools use 6–9): About, Admissions, Academics,
+  Facilities, Gallery, Contact (+ Disclosure in the footer)
+- Remove the "Home" menu group (it only lists home sections)
+- "Academics" and "Co-Curriculars" groups only point to home sections; give them real targets or drop them
+- ERP portal login (Parent/Student/Faculty) is fake: any ID shows "Authentication Successful".
+  DPS Noida, DPS Indirapuram and Ahlcon link to their real ERP; link the real one or remove it.
+- "360° Interactive Virtual Tour" is a 6-photo slideshow; only Ahlcon has a tour. Rename it
+  "Campus Photos" or remove it.
+- Apply / Visit / Virtual Tour links appear 3–4 times each in menu, search and portals; keep one of each
+- Footer: 15 quick links; cut to about 8
+- Footer "Child Safeguarding" link goes to Contact, which has no safeguarding content
+- Header shows only affiliation no. 2132212; the disclosure page lists 2132212 / 2130572
+
+======================================================================
+5. TEXT & CLAIMS TO FIX, TRIM OR VERIFY
+======================================================================
+Contradictions
+- Alumni: 15,000+ (home) vs 10,000+ (School Legacy)
+- Teacher experience: 8.5 years (home) vs 8+ (School Legacy)
+- Facilities: "11 facility areas / 5 STEM labs" (home) vs 6 tiles / 1 lab (Facilities page)
+- Address: "Pratap Vihar, Sector 12" (Contact, Legacy) vs Sector-11 + NH-9 Lal Kuan (footer/data)
+- Email: rkpshelpdesk@gmail.com (Contact) vs rkps.gzb@gmail.com (everywhere else)
+- Hours: 8:00–3:30 (Contact) vs 8:00–3:00 (Downloads)
+- Principal "Ph.D., 22+ years" (Desk page) vs qualification "To be updated" (Disclosure)
+- Session: 2025–26 vs 2026–27 mixed on Downloads
+- Footer shows 3 phone numbers; the data has 4
+
+Unverified claims (keep only if true)
+- "AI & Robotics labs", "Atal Tinkering Lab", "planetarium visits", "Grand Central Knowledge Library"
+- 20,000+ library books, CCTV, trained coaches, scholarships
+- 85% post-graduate teachers, 50+ training sessions, 2,000+ families, 200+ parent volunteers
+- "99.0% highest Class X score": the topper data shows a 98/100 top subject score
+- What's New drawer news: "Regional AI Innovation Cup", "Taekwondo Champions Trophy"; looks made up
+- Milestones in School Legacy (2005 affiliation, 2018 robotics lab, smart boards in every class)
+
+Broken or fake features
+- Contact page form sends nothing (shows success + confetti only)
+- 3 separate enquiry forms (home, admission popup, contact): keep 1
+- Admission popup says "counselors will call", but it only opens the visitor's email app
+- Google Maps link uses a made-up place ID
+- Facilities popup "Schedule Campus Visit" opens the admission form, not the visit form
+- Placeholder names "Parent Review 01/02/03" and "Student Story 01..."
+
+Text to cut
+- Director's and Principal's letters: 4 paragraphs each; cut to 1 short paragraph each on the merged About page
+- Admissions page: heavy; keep steps, age table, documents and 3–4 FAQs
+- Downloads page: remove the fake "526 KB, Approved by School Management" and "Official circular" labels
+- "20+ years / since 2004 / 100% CBSE" repeated in 6+ places; say it once on home, once on About
+
+======================================================================
+6. CONSIDER ADDING (most other schools have these; keep it small)
+======================================================================
+- Notices / circulars list or home-page news ticker (6 of 6 schools)
+- Academic calendar PDF (5 of 6)
+- Bus routes / transport (5 of 6)
+- Careers / vacancies (5 of 6)
+- Alumni section (5 of 6)
+- Online fee payment link, if the school uses one (4 of 6)
+- Videos in the Gallery (DPS Indirapuram, Ahlcon)
+- Show the real 2025 subject toppers (ALUMNI_TOPPERS data exists but is not shown anywhere)
+
+======================================================================
+7. SUMMARY
+======================================================================
+Pages: 12 → 7 (Home, About Us, Admissions, Facilities, Gallery, Contact, Mandatory Disclosure;
+       Downloads once real files are added)
+Home sections: 10 → 6
+Menu groups: 8 → 6
+Enquiry forms: 3 → 1
+Remove: fake ERP login, fake virtual tour, empty TC page, intro loader, made-up news, unverified stats
+Add: notices, academic calendar, bus routes, careers, alumni
+

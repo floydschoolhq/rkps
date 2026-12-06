@@ -166,11 +166,6 @@ export default function WhyChooseRkps() {
                 </button>
               )}
 
-              {/* Crimson Tag Top Left */}
-              <div className="absolute top-4 left-4 bg-[#a22634] text-white font-bebas text-sm sm:text-base px-4 py-1.5 rounded-md shadow-lg tracking-wider">
-                {active.tag}
-              </div>
-
               <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
 
               {/* Name plate for the Director / Principal tabs */}

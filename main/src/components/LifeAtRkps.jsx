@@ -1,8 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { COLLEGE_MARQUEE, CAMPUS_STORIES, SCHOOL_INFO } from '../data/rkpsData';
+import { COLLEGE_MARQUEE, SCHOOL_INFO } from '../data/rkpsData';
 import StudentTestimonials from './StudentTestimonials';
-import MemoriesParallaxGallery from './MemoriesParallaxGallery';
 import { useInView } from '../hooks/useInView';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 
@@ -30,10 +29,10 @@ export default function LifeAtRkps() {
         </div>
       </div>
 
-      {/* 2. "WHAT'S YOUR STORY?" Photo Grid (SAS .panel-7 transitions) */}
+      {/* 2. "WHAT'S YOUR STORY?" student video stories */}
       <section
         ref={sectionRef}
-        className={`pt-20 sm:pt-28 pb-0 bg-[#052051] text-white relative overflow-hidden watermark-shield-dark ${
+        className={`py-20 sm:py-28 bg-[#052051] text-white relative overflow-hidden watermark-shield-dark ${
           inView ? 'sas-in-view' : ''
         }`}
       >
@@ -77,11 +76,6 @@ export default function LifeAtRkps() {
 
           {/* Student video stories: centre reel plays, neighbours peek in on larger screens */}
           <StudentTestimonials className="sas-reveal-up mt-12 sm:mt-16" />
-        </div>
-
-        {/* 4-Column Staggered Vertical Parallax Campus Memories */}
-        <div className="mt-14 sm:mt-20 relative z-10">
-          <MemoriesParallaxGallery items={CAMPUS_STORIES} />
         </div>
       </section>
     </div>

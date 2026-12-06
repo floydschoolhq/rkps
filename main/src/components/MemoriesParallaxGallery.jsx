@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { gsap, prefersReducedMotion } from '../lib/gsap';
 
-// Staggered opposing vertical travel kept inside [-40%, -2%] so tracks never expose empty top/bottom gaps.
+// Staggered opposing vertical travel kept inside [-36%, -4%] across 12-tile tracks so 100svh stays covered edge-to-edge.
 const COLUMN_PARALLAX = [
-  { from: -38, to: -2, staticOffset: '-mt-6' },
-  { from: -4, to: -40, staticOffset: '-mt-16' },
-  { from: -34, to: -2, staticOffset: '-mt-4' },
-  { from: -6, to: -38, staticOffset: '-mt-12' },
+  { from: -36, to: -4, staticOffset: '-mt-6' },
+  { from: -4, to: -36, staticOffset: '-mt-16' },
+  { from: -32, to: -4, staticOffset: '-mt-4' },
+  { from: -6, to: -34, staticOffset: '-mt-12' },
 ];
 
 export default function MemoriesParallaxGallery({
@@ -27,7 +27,15 @@ export default function MemoriesParallaxGallery({
     items.forEach((item, idx) => {
       cols[idx % 4].push(item);
     });
-    return cols;
+    // Ensure >= 12 cards per column so 100svh viewports have zero top/bottom gaps while scrubbing
+    return cols.map((col) => {
+      if (col.length === 0 || col.length >= 12) return col;
+      const padded = [...col];
+      while (padded.length < 12) {
+        padded.push(...col.slice(0, 12 - padded.length));
+      }
+      return padded;
+    });
   }, [items]);
 
   useLayoutEffect(() => {
@@ -61,12 +69,12 @@ export default function MemoriesParallaxGallery({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full h-[72vh] sm:h-[82vh] min-h-[520px] max-h-[820px] overflow-hidden border-t border-white/10 ${
+      className={`relative w-full h-screen h-svh min-h-[600px] overflow-hidden border-t border-white/10 ${
         darkSurface ? 'bg-[#031333]' : 'bg-black'
       }`}
     >
       {/* 4-Column Staggered Grid with Hairline Dividers */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 h-full divide-x divide-white/10 max-w-[1600px] mx-auto">
+      <div className="grid grid-cols-2 lg:grid-cols-4 w-full h-full divide-x divide-white/10">
         {columns.map((colItems, colIdx) => {
           const motion = COLUMN_PARALLAX[colIdx];
           return (
@@ -124,7 +132,7 @@ export default function MemoriesParallaxGallery({
           {eyebrow}
         </span>
 
-        <h3 className="font-bebas text-5xl sm:text-7xl md:text-8xl text-white tracking-wider uppercase leading-[0.95] drop-shadow-[0_8px_32px_rgba(0,0,0,0.65)] max-w-3xl">
+        <h3 className="font-bebas text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white tracking-wider uppercase leading-[0.92] drop-shadow-[0_8px_32px_rgba(0,0,0,0.65)] max-w-4xl">
           {title}
         </h3>
 
