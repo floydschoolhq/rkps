@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LEARNING_STAGES } from '../data/rkpsData';
 import { useInView } from '../hooks/useInView';
@@ -6,6 +6,9 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsap';
 import TabStrip from './ui/TabStrip';
 import { CheckCircle2, ArrowRight, FileText } from 'lucide-react';
 
+
+// How long each stage stays up before the section moves on to the next one by itself.
+const AUTO_ADVANCE_MS = 5000;
 
 export default function LearningStages({ onOpenAdmission }) {
   // The reveal is bound to the content wrapper, not the <section>: the section's large top padding
@@ -30,6 +33,27 @@ export default function LearningStages({ onOpenAdmission }) {
     if (idx === stage.idx) return;
     setStage({ idx, prev: stage.idx, dir: idx > stage.idx ? 1 : -1 });
   };
+
+  // Is the section on screen right now? The auto-advance only runs while it is, so a visitor
+  // who scrolls down to it starts at whichever stage was showing rather than one mid-cycle.
+  const [onScreen, setOnScreen] = useState(false);
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.25 });
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
+
+  // Auto-advance: Pre Primary -> Primary -> Middle -> Secondary -> back to Pre Primary, every 5 seconds.
+  // Clicking a tab restarts the 5-second count, because the timer resets whenever the stage changes.
+  useEffect(() => {
+    if (!onScreen) return;
+    const t = setTimeout(() => {
+      setStage((s) => ({ idx: (s.idx + 1) % LEARNING_STAGES.length, prev: s.idx, dir: 1 }));
+    }, AUTO_ADVANCE_MS);
+    return () => clearTimeout(t);
+  }, [stage.idx, onScreen]);
 
   const onTabKeyDown = (e) => {
     const last = LEARNING_STAGES.length - 1;
@@ -90,7 +114,7 @@ export default function LearningStages({ onOpenAdmission }) {
       const d = 1;
       const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
 
-      // Same motion as the RKPS crest watermark in CorePillars: a fade + straight slide that eases
+      // A fade + straight slide that eases
       // to a stop (power3.out). The new photo glides in from the right over the old one, which stays put.
       const slide = { duration: 1.2, ease: 'power3.out', overwrite: true };
       tl.fromTo(

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { COLLEGE_MARQUEE, SCHOOL_INFO } from '../data/rkpsData';
+import { CAMPUS_STORIES, SCHOOL_INFO } from '../data/rkpsData';
 import StudentTestimonials from './StudentTestimonials';
+import MemoriesParallaxGallery from './MemoriesParallaxGallery';
 import { useInView } from '../hooks/useInView';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 
@@ -10,29 +11,10 @@ export default function LifeAtRkps() {
 
   return (
     <div id="life">
-      {/* 1. Placement & Academic Marquee */}
-      <div className="bg-white border-y border-slate-200 py-6 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 mb-2 text-center">
-          <span className="text-[11px] font-extrabold tracking-widest uppercase text-[#a22634]">
-            WHERE OUR STUDENTS GO NEXT
-          </span>
-        </div>
-        <div className="flex whitespace-nowrap overflow-hidden">
-          <div className="flex animate-marquee gap-8 sm:gap-14 text-slate-700 font-bebas text-2xl sm:text-3xl tracking-widest uppercase items-center">
-            {COLLEGE_MARQUEE.concat(COLLEGE_MARQUEE).map((item, i) => (
-              <span key={i} className="flex items-center gap-6">
-                <span>{item}</span>
-                <span className="text-[#faba28] text-xl">•</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* 2. "WHAT'S YOUR STORY?" student video stories */}
+      {/* 2. "WHAT'S YOUR STORY?" Photo Grid (SAS .panel-7 transitions) */}
       <section
         ref={sectionRef}
-        className={`py-20 sm:py-28 bg-[#052051] text-white relative overflow-hidden watermark-shield-dark ${
+        className={`pt-20 sm:pt-28 pb-0 bg-[#052051] text-white relative overflow-hidden watermark-shield-dark ${
           inView ? 'sas-in-view' : ''
         }`}
       >
@@ -76,6 +58,11 @@ export default function LifeAtRkps() {
 
           {/* Student video stories: centre reel plays, neighbours peek in on larger screens */}
           <StudentTestimonials className="sas-reveal-up mt-12 sm:mt-16" />
+        </div>
+
+        {/* 4-Column Staggered Vertical Parallax Campus Memories */}
+        <div className="mt-14 sm:mt-20 relative z-10">
+          <MemoriesParallaxGallery items={CAMPUS_STORIES} />
         </div>
       </section>
     </div>

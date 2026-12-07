@@ -4,8 +4,6 @@ import slide2Img from '@assets/photos/play-area.webp';
 import sportsExerciseImg from '@assets/photos/sports-exercise.webp';
 import classroomSeniorImg from '@assets/photos/classroom-senior.webp';
 import slide4Img from '@assets/photos/trophy-winners.webp';
-import trophyStudent2Img from '@assets/photos/trophy-student-2.webp';
-import classroomStudyImg from '@assets/photos/classroom-study.webp';
 import principalImg from '@assets/photos/principal-rupa-tyagi.webp';
 import directorImg from '@assets/photos/director.webp';
 import exteriorImg from '@assets/Radha Krishna Public School Exterior.webp';
@@ -78,24 +76,6 @@ export const HERO_SLIDES = [
     kicker: "SINCE 2004",
     cta1: "ADMISSIONS",
     cta2: "ACADEMICS"
-  }
-];
-
-export const CORE_PILLARS = [
-  {
-    title: "QUALITY LEARNING",
-    badge: "ACADEMICS",
-    desc: "CBSE teaching that builds clear concepts and thinking skills, in a calm, stress-free classroom."
-  },
-  {
-    title: "EVERY CHILD VALUED",
-    badge: "CARE FOR EVERY CHILD",
-    desc: "A friendly school where teachers know every student and give individual attention, building confidence and good values."
-  },
-  {
-    title: "BEYOND THE CLASSROOM",
-    badge: "ACTIVITIES",
-    desc: "Sports, yoga, music, dance, art and craft, abacus, and Vedic maths are part of school life, alongside regular studies."
   }
 ];
 
@@ -225,36 +205,6 @@ export const LEARNING_STAGES = [
   }
 ];
 
-export const BEYOND_CLASSROOM_TABS = [
-  {
-    id: "co-curriculars",
-    label: "Co-Curriculars",
-    title: "CO-CURRICULARS",
-    desc: "Activities outside the classroom build confidence and teamwork. Students take part in sports, martial arts, music, dance, and Vedic maths, and learn to work together and keep trying.",
-    cta: "MORE ABOUT CO-CURRICULARS",
-    primaryImage: "/photo/story-08.jpeg",
-    secondaryImage: trophyStudent2Img
-  },
-  {
-    id: "experiential",
-    label: "Experiential Learning",
-    title: "EXPERIENTIAL LEARNING",
-    desc: "Students learn by doing. Through the Atal Tinkering Lab, garden and nature study, planetarium visits, and field trips, they see how classroom lessons work in real life.",
-    cta: "MORE ABOUT EXPERIENTIAL LEARNING",
-    primaryImage: "/photo/story-12.jpeg",
-    secondaryImage: "/photo/story-14.jpeg"
-  },
-  {
-    id: "service",
-    label: "Service Learning",
-    title: "SERVICE LEARNING",
-    desc: "Students learn to care for others and their surroundings. They take part in cleanliness drives, tree plantation, and literacy activities, and learn their duty to society.",
-    cta: "MORE ABOUT SERVICE LEARNING",
-    primaryImage: "/photo/story-29.jpeg",
-    secondaryImage: classroomStudyImg
-  }
-];
-
 // Real RKPS results from CBSE Class X 2025.
 // Photos are saved in assets/toppers/. Add a student's own words in
 // `quote` only if they have actually given one; an empty quote is simply not shown.
@@ -341,52 +291,40 @@ export const PARENT_TESTIMONIALS = [
   { title: "Parent Review 03", src: "/videos/parent-review-3.mp4" }
 ];
 
-export const COLLEGE_MARQUEE = [
-  "IIT DELHI",
-  "AIIMS NEW DELHI",
-  "SRCC DELHI UNIVERSITY",
-  "ST. STEPHEN'S COLLEGE",
-  "DELHI TECHNOLOGICAL UNIVERSITY (DTU)",
-  "NIT ALLAHABAD",
-  "BITS PILANI",
-  "NATIONAL DEFENCE ACADEMY (NDA)",
-  "100% CBSE BOARD RESULTS"
-];
-
 // "What's your story?" photo grid: campus photos in /public/photo.
 export const CAMPUS_STORIES = [
-  { title: "Young Artists Showcase", tag: "Art & Craft", img: "/photo/story-01.jpeg" },
-  { title: "Prize Distribution Ceremony", tag: "Events", img: "/photo/story-02.jpeg" },
-  { title: "Certificate Award Winners", tag: "Achievements", img: "/photo/story-03.jpeg" },
-  { title: "Merit Certificate Honours", tag: "Achievements", img: "/photo/story-04.jpeg" },
-  { title: "Student Achievers", tag: "Achievements", img: "/photo/story-05.jpeg" },
-  { title: "Junior Wing Award Winners", tag: "Achievements", img: "/photo/story-06.jpeg" },
-  { title: "Festive Celebrations on Campus", tag: "Celebrations", img: "/photo/story-07.jpeg" },
-  { title: "Cultural Stage Performance", tag: "Performing Arts", img: "/photo/story-08.jpeg" },
-  { title: "Mythology Dress-Up Day", tag: "Festivals", img: "/photo/story-09.jpeg" },
-  { title: "Guest Felicitation", tag: "Events", img: "/photo/story-10.jpeg" },
-  { title: "Little Ones' Celebration", tag: "Pre-Primary", img: "/photo/story-11.jpeg" },
-  { title: "Campus Garden Walk", tag: "Environment", img: "/photo/story-12.jpeg" },
-  { title: "Maths Project Exhibition", tag: "STEM & Labs", img: "/photo/story-13.jpeg" },
-  { title: "Exhibition Visitors", tag: "STEM & Labs", img: "/photo/story-14.jpeg" },
-  { title: "Science Fun Exhibition", tag: "STEM & Labs", img: "/photo/story-15.jpeg" },
-  { title: "Student Council Meet", tag: "Leadership", img: "/photo/story-16.jpeg" },
-  { title: "Yellow Day Celebration", tag: "Pre-Primary", img: "/photo/story-17.jpeg" },
-  { title: "Hands-On Learning", tag: "Early Years", img: "/photo/story-18.jpeg" },
-  { title: "Joy on the Playground", tag: "Outdoors", img: "/photo/story-19.jpeg" },
-  { title: "Computer Lab Session", tag: "Academics", img: "/photo/story-20.jpeg" },
-  { title: "Library Reading Hour", tag: "Academics", img: "/photo/story-21.jpeg" },
-  { title: "Ethnic Day Gathering", tag: "Celebrations", img: "/photo/story-22.jpeg" },
-  { title: "Classroom Activity", tag: "Academics", img: "/photo/story-23.jpeg" },
-  { title: "Kindergarten Assembly", tag: "Pre-Primary", img: "/photo/story-24.jpeg" },
-  { title: "Fancy Dress Parade", tag: "Celebrations", img: "/photo/story-25.jpeg" },
-  { title: "Cultural Costume Show", tag: "Performing Arts", img: "/photo/story-26.jpeg" },
-  { title: "Sports Champions", tag: "Sports", img: "/photo/story-27.jpeg" },
-  { title: "Festive Decorations", tag: "Festivals", img: "/photo/story-28.jpeg" },
-  { title: "Nature Field Visit", tag: "Environment", img: "/photo/story-29.jpeg" },
-  { title: "Investiture Ceremony", tag: "Leadership", img: "/photo/story-30.jpeg" },
-  { title: "Student Council Investiture", tag: "Leadership", img: "/photo/story-31.jpeg" },
-  { title: "Science Exhibition Models", tag: "STEM & Labs", img: "/photo/story-32.jpeg" }
+  { title: "Young Artists Showcase", tag: "Art & Craft", img: "/photo/story-01.jpeg", w: 1600, h: 896 },
+  { title: "Prize Distribution Ceremony", tag: "Events", img: "/photo/story-02.jpeg", w: 1600, h: 896 },
+  { title: "Certificate Award Winners", tag: "Achievements", img: "/photo/story-03.jpeg", w: 1280, h: 720 },
+  { title: "Merit Certificate Honours", tag: "Achievements", img: "/photo/story-04.jpeg", w: 1280, h: 720 },
+  { title: "Student Achievers", tag: "Achievements", img: "/photo/story-05.jpeg", w: 1280, h: 720 },
+  { title: "Junior Wing Award Winners", tag: "Achievements", img: "/photo/story-06.jpeg", w: 1280, h: 960 },
+  { title: "Festive Celebrations on Campus", tag: "Celebrations", img: "/photo/story-07.jpeg", w: 1600, h: 896 },
+  { title: "Cultural Stage Performance", tag: "Performing Arts", img: "/photo/story-08.jpeg", w: 1280, h: 720 },
+  { title: "Mythology Dress-Up Day", tag: "Festivals", img: "/photo/story-09.jpeg", w: 1600, h: 896 },
+  { title: "Guest Felicitation", tag: "Events", img: "/photo/story-10.jpeg", w: 1600, h: 896 },
+  { title: "Little Ones' Celebration", tag: "Pre-Primary", img: "/photo/story-11.jpeg", w: 1599, h: 899 },
+  { title: "Campus Garden Walk", tag: "Environment", img: "/photo/story-12.jpeg", w: 1280, h: 720 },
+  { title: "Maths Project Exhibition", tag: "STEM & Labs", img: "/photo/story-13.jpeg", w: 1280, h: 960 },
+  { title: "Exhibition Visitors", tag: "STEM & Labs", img: "/photo/story-14.jpeg", w: 1280, h: 960 },
+  { title: "Science Fun Exhibition", tag: "STEM & Labs", img: "/photo/story-15.jpeg", w: 1280, h: 720 },
+  { title: "Student Council Meet", tag: "Leadership", img: "/photo/story-16.jpeg", w: 1599, h: 899 },
+  { title: "Yellow Day Celebration", tag: "Pre-Primary", img: "/photo/story-17.jpeg", w: 1080, h: 779 },
+  { title: "Hands-On Learning", tag: "Early Years", img: "/photo/story-18.jpeg", w: 1080, h: 1069 },
+  { title: "Joy on the Playground", tag: "Outdoors", img: "/photo/story-19.jpeg", w: 1599, h: 899 },
+  { title: "Computer Lab Session", tag: "Academics", img: "/photo/story-20.jpeg", w: 1280, h: 720 },
+  { title: "Library Reading Hour", tag: "Academics", img: "/photo/story-21.jpeg", w: 1280, h: 720 },
+  { title: "Ethnic Day Gathering", tag: "Celebrations", img: "/photo/story-22.jpeg", w: 1600, h: 896 },
+  { title: "Classroom Activity", tag: "Academics", img: "/photo/story-23.jpeg", w: 1280, h: 720 },
+  { title: "Kindergarten Assembly", tag: "Pre-Primary", img: "/photo/story-24.jpeg", w: 1600, h: 739 },
+  { title: "Fancy Dress Parade", tag: "Celebrations", img: "/photo/story-25.jpeg", w: 1600, h: 896 },
+  { title: "Cultural Costume Show", tag: "Performing Arts", img: "/photo/story-26.jpeg", w: 1280, h: 720 },
+  { title: "Sports Champions", tag: "Sports", img: "/photo/story-27.jpeg", w: 1600, h: 1200 },
+  { title: "Festive Decorations", tag: "Festivals", img: "/photo/story-28.jpeg", w: 899, h: 1599 },
+  { title: "Nature Field Visit", tag: "Environment", img: "/photo/story-29.jpeg", w: 1280, h: 720 },
+  { title: "Investiture Ceremony", tag: "Leadership", img: "/photo/story-30.jpeg", w: 1280, h: 720 },
+  { title: "Student Council Investiture", tag: "Leadership", img: "/photo/story-31.jpeg", w: 1280, h: 720 },
+  { title: "Science Exhibition Models", tag: "STEM & Labs", img: "/photo/story-32.jpeg", w: 1280, h: 720 }
 ];
 
 // Student testimonial reels in /public/videos (portrait 9:16), used by the
@@ -420,16 +358,12 @@ export const STUDENT_TESTIMONIALS = [
 // Floyd School of Technology section on the home page.
 // Set `link` to the Floyd School website URL to show a "Learn More" button.
 export const FLOYD_SCHOOL = {
-  // Names, details and wording follow floydschool.in/school-partnerships.
-  kicker: "OUR ON-CAMPUS TECHNOLOGY PARTNER",
-  tagline: ["Every Student Has A Destination.", "We Find The Shortest Path."],
+  kicker: "OUR TECHNOLOGY PARTNER",
+  // RKPS's own wording, not the partner's marketing copy. No class range or partner-wide numbers:
+  // the old "Classes 4 to 12" was wrong for RKPS (Nursery to Class X).
   intro:
-    "Floyd School of Technology brings hands-on technology education directly to the RKPS campus. Students learn with expert mentors, explore emerging technologies and build real projects through structured, mentor-led and project-based learning.",
+    "Floyd School of Technology runs mentor-led technology classes on the RKPS campus, in our own computer lab. Students learn by planning and building real projects, step by step.",
   link: "https://floydschool.in/school-partnerships",
-  highlights: ["Classes 4 to 12", "Expert On-Campus Mentors", "Project Based Learning", "Runs In Our Existing Lab", "NEP 2020 & CBSE Aligned"],
-  photos: [
-    { img: "/photo/story-20.jpeg", caption: "Computer Lab" },
-    { img: "/photo/story-32.jpeg", caption: "Science & Tech Models" },
-    { img: "/photo/story-15.jpeg", caption: "Student Projects" },
-  ],
+  highlights: ["Expert mentors on campus", "Project-based learning", "NEP 2020 & CBSE aligned"],
+  photo: { img: "/photo/story-20.jpeg", caption: "In our computer lab" },
 };

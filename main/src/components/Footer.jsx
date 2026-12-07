@@ -239,6 +239,17 @@ export default function Footer({ onNavigateAction }) {
               </Link>
             </div>
             <span>Copyright © 2026 Radha Krishna Public School. All rights reserved.</span>
+            <span>
+              Designed by{' '}
+              <a
+                href="https://floydschool.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#0b2a63] hover:text-[#a22634] hover:underline"
+              >
+                the Floyd School of Technology
+              </a>
+            </span>
           </div>
         </div>
       </div>

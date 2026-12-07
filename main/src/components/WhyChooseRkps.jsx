@@ -16,14 +16,12 @@ import {
   CheckCircle2,
   ShieldCheck,
   Shield,
-  Play,
   Volume2,
   VolumeX
 } from 'lucide-react';
-import { WHY_CHOOSE_TABS, STUDENT_VOICES } from '../data/rkpsData';
+import { WHY_CHOOSE_TABS } from '../data/rkpsData';
 import { useInView } from '../hooks/useInView';
 import CountUp from './CountUp';
-import VideoModal from './ui/VideoModal';
 
 const IMAGE_SLIDE_MS = 3000;
 
@@ -57,18 +55,15 @@ export default function WhyChooseRkps() {
   };
 
   const active = WHY_CHOOSE_TABS[activeTabIdx];
-  const [playing, setPlaying] = useState(null);
   const [videoMuted, setVideoMuted] = useState(true);
-  // SAS panel-2 has a popup video on its slides; the Students tab gets the student reels.
-  const tabVideo = active.id === 'STUDENTS' ? STUDENT_VOICES[0] : null;
 
   // Auto-advance: photo slides move on after 3 seconds; video slides advance when the video ends
-  // (see onEnded below). Paused while the student-story popup is open.
+  // (see onEnded below).
   useEffect(() => {
-    if (!inView || active.video || playing) return;
+    if (!inView || active.video) return;
     const t = setTimeout(nextTab, IMAGE_SLIDE_MS);
     return () => clearTimeout(t);
-  }, [activeTabIdx, inView, playing, active.video]);
+  }, [activeTabIdx, inView, active.video]);
 
   return (
     <section
@@ -168,29 +163,22 @@ export default function WhyChooseRkps() {
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
 
-              {/* Name plate for the Director / Principal tabs */}
+              {/* Name plate for the Director / Principal tabs: no box, just a soft shade at the foot of the
+                  video with a short gold rule, the role as a small gold eyebrow and the name in white. */}
               {active.person && (
-                <div className="absolute bottom-4 left-4 right-20 z-10 pointer-events-none">
-                  <div className="inline-block bg-[#071f4c]/85 backdrop-blur-md border-l-4 border-[#faba28] px-4 py-2 rounded-r-md shadow-lg">
-                    <div className="font-bebas text-xl sm:text-2xl text-white tracking-wider leading-none">{active.person.name}</div>
-                    <div className="mt-1 text-[11px] font-bold uppercase tracking-widest text-[#faba28]">{active.person.role}</div>
+                <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none bg-gradient-to-t from-black/75 via-black/30 to-transparent pt-20 pb-5 sm:pb-6 pl-5 sm:pl-7 pr-20">
+                  <div className="animate-sas-slide-up">
+                    <span className="block w-8 h-[2px] bg-[#faba28] mb-2.5" />
+                    <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.28em] text-[#faba28]">
+                      {active.person.role}
+                    </div>
+                    <div className="mt-1 font-bebas text-2xl sm:text-3xl text-white tracking-wide leading-none drop-shadow-md">
+                      {active.person.name}
+                    </div>
                   </div>
                 </div>
               )}
 
-              {tabVideo && (
-                <button
-                  type="button"
-                  onClick={() => setPlaying(tabVideo)}
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 cursor-pointer group/play"
-                  aria-label="Play student story video"
-                >
-                  <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#a22634] text-white flex items-center justify-center shadow-2xl ring-8 ring-white/15 transition-transform duration-300 group-hover/play:scale-110">
-                    <Play className="w-7 h-7 sm:w-8 sm:h-8 translate-x-0.5" fill="currentColor" />
-                  </span>
-                  <span className="font-bebas text-lg tracking-widest uppercase text-white drop-shadow">Watch their story</span>
-                </button>
-              )}
             </div>
           </div>
 
@@ -257,7 +245,6 @@ export default function WhyChooseRkps() {
           </div>
         </div>
       </div>
-      <VideoModal video={playing} onClose={() => setPlaying(null)} />
     </section>
   );
 }

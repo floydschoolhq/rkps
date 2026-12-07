@@ -383,3 +383,18 @@
   background-clip: text;
   color: transparent;
 }
+
+/* Gallery viewer: the next photo glides in from the side you moved towards. */
+@keyframes galleryInRight {
+  from { opacity: 0; transform: translateX(48px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes galleryInLeft {
+  from { opacity: 0; transform: translateX(-48px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+.gallery-in-right { animation: galleryInRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.gallery-in-left  { animation: galleryInLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .gallery-in-right, .gallery-in-left { animation: none; }
+}

@@ -16,10 +16,8 @@ export const MAIN_MENU_CATEGORIES = [
     to: '/',
     subLinks: [
       { label: 'Homepage Overview', to: '/' },
-      { label: 'The RKPS Way (Core Pillars)', to: '/#pillars' },
       { label: 'Reasons to Soar with Us', to: '/#why-choose' },
       { label: 'Learning at Every Stage', to: '/#stages' },
-      { label: 'Learning Beyond the Classroom', to: '/#beyond' },
       { label: 'Prepared for the Future', to: '/#future' },
       { label: 'Life at RKPS', to: '/#life' },
       { label: 'Quick Admission Enquiry', to: '/#enquiry' }
@@ -34,7 +32,6 @@ export const MAIN_MENU_CATEGORIES = [
       { label: 'Vision & Mission', to: '/vision-mission' },
       { label: "Director's Desk", to: '/directors-desk' },
       { label: "Principal's Desk", to: '/principals-desk' },
-      { label: 'The RKPS Way', to: '/#pillars' },
       { label: 'Why Families Choose RKPS', to: '/#why-choose' },
       { label: 'School Information & Disclosures', to: '/mandatory-disclosure' }
     ]
@@ -81,11 +78,11 @@ export const MAIN_MENU_CATEGORIES = [
   {
     id: 'co-curriculars',
     label: 'Co-Curriculars',
-    to: '/#beyond',
+    to: '/#why-choose',
     subLinks: [
-      { label: 'Activities, Sports & Yoga', to: '/#beyond' },
-      { label: 'Experiential STEM Learning', to: '/#beyond' },
-      { label: 'Service Learning & Values', to: '/#beyond' },
+      { label: 'Activities, Sports & Yoga', to: '/#why-choose' },
+      { label: 'Experiential STEM Learning', to: '/#why-choose' },
+      { label: 'Service Learning & Values', to: '/#why-choose' },
       { label: 'Campus Photo & Video Gallery', to: '/gallery' }
     ]
   },
@@ -187,6 +184,6 @@ export const SEARCH_INDEX = [
   { title: 'Faculty & SEVA Portal Login', category: 'Portal', keywords: 'faculty staff teacher seva portal login', action: 'erp-staff' },
   { title: 'Contact Us & Campus Map', category: 'Contact', keywords: 'contact phone email address lal kuan pratap vihar ghaziabad map location', to: '/contact' },
   { title: 'Learning Stages (Pre-Primary to Secondary)', category: 'Academics', keywords: 'pre primary nursery lkg ukg middle secondary stages wings', to: '/#stages' },
-  { title: 'Learning Beyond the Classroom (Co-Curriculars)', category: 'Student Life', keywords: 'co-curriculars clubs experiential service learning activities music dance', to: '/#beyond' },
+  { title: 'Student Life & Co-Curriculars', category: 'Student Life', keywords: 'co-curriculars clubs experiential service learning activities music dance', to: '/#why-choose' },
   { title: 'CBSE Board Toppers & Alumni Voices', category: 'Results', keywords: 'toppers alumni results board class x parents testimonial', to: '/#future' }
 ];
