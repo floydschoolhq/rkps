@@ -10,7 +10,7 @@ import { CheckCircle2, ArrowRight, FileText } from 'lucide-react';
 // How long each stage stays up before the section moves on to the next one by itself.
 const AUTO_ADVANCE_MS = 5000;
 
-export default function LearningStages({ onOpenAdmission }) {
+export default function LearningStages() {
   // The reveal is bound to the content wrapper, not the <section>: the section's large top padding
   // sits underneath the overlapping "Reasons to Soar" card, so triggering on the section top made the
   // headline animate while it was still hidden.
@@ -230,13 +230,14 @@ export default function LearningStages({ onOpenAdmission }) {
             </ul>
 
             <div data-stage-line className="mt-8 flex flex-wrap items-center gap-3">
-              <button
-                onClick={onOpenAdmission}
+              {/* Goes to the age & class table on the Admissions page, which covers every stage */}
+              <Link
+                to="/admissions#eligibility"
                 className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 rounded-full border-2 border-[#a22634] text-[#a22634] hover:bg-[#a22634] hover:text-white font-bebas text-base sm:text-lg tracking-wider uppercase transition-all duration-400 ease-sas shadow-sm hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <span>{active.btnText}</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
 
               <Link
                 to="/downloads#curriculum"
