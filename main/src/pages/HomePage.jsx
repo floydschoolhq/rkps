@@ -20,7 +20,7 @@ export default function HomePage({ onNavigateAction, onOpenAdmission, onOpenVisi
         onScrollToStages={scrollToStages}
       />
       <WhyChooseRkps />
-      <LearningStages />
+      <LearningStages onOpenAdmission={onOpenAdmission} />
       <FloydSchool />
       <PreparedForFuture />
       <LifeAtRkps />

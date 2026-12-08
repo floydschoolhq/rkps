@@ -115,8 +115,8 @@ export default function AdmissionsPage({ onOpenAdmission }) {
         </div>
       </section>
 
-      {/* 3. Age Eligibility Matrix (Clean MIT-Style Table). The home page's "Learn more" stage buttons land here. */}
-      <section id="eligibility" className="scroll-mt-28 py-16 bg-white border-y border-slate-200">
+      {/* 3. Age Eligibility Matrix (Clean MIT-Style Table) */}
+      <section className="py-16 bg-white border-y border-slate-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">CBSE &amp; State Regulations</span>
