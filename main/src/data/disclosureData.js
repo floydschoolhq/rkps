@@ -17,7 +17,7 @@ export const GENERAL_INFO = [
   { label: 'School Code (if applicable)', value: '60883' },
   { label: 'Complete Address with Pin Code', value: SCHOOL_INFO.campusAddresses[0].address },
   { label: 'Principal Name', value: SCHOOL_INFO.principal },
-  { label: 'Principal Qualification', value: PENDING },
+  { label: 'Principal Qualification', value: 'MA BED PhD' },
   { label: 'School Email ID', value: SCHOOL_INFO.email, href: `mailto:${SCHOOL_INFO.email}` },
   { label: 'Contact Details (Landline / Mobile)', value: SCHOOL_INFO.phones.join(', ') }
 ];
@@ -43,6 +43,7 @@ export const ACADEMIC_DOCUMENTS = [
 
 // Class X board results. Add one row per year, newest first.
 export const RESULTS_CLASS_X = [
+  { year: '2026', registered: '50', passed: '48', percentage: '96%', remarks: 'NA' },
   { year: '2025', registered: PENDING, passed: PENDING, percentage: '100%', remarks: '' },
   { year: '2024', registered: PENDING, passed: PENDING, percentage: '100%', remarks: '' },
   { year: '2023', registered: PENDING, passed: PENDING, percentage: '100%', remarks: '' }
@@ -50,21 +51,25 @@ export const RESULTS_CLASS_X = [
 
 export const STAFF = [
   { label: 'Principal', value: SCHOOL_INFO.principal },
-  { label: 'Total No. of Teachers', value: PENDING },
-  { label: '— PGT', value: PENDING },
-  { label: '— TGT', value: PENDING },
-  { label: '— PRT', value: PENDING },
-  { label: 'Teachers Section Ratio', value: PENDING },
-  { label: 'Details of Special Educator', value: PENDING },
-  { label: 'Details of Counsellor and Wellness Teacher', value: PENDING }
+  { label: 'Total No. of Teachers', value: '32' },
+  { label: '— PGT', value: '0' },
+  { label: '— TGT', value: '14' },
+  { label: '— PRT', value: '15' },
+  { label: 'Teachers Section Ratio', value: '1:2' },
+  { label: 'Details of Special Educator', value: '1' },
+  { label: 'Details of Counsellor and Wellness Teacher', value: '1' }
 ];
 
 export const INFRASTRUCTURE = [
-  { label: 'Total Campus Area of the School (in sq. mtr.)', value: PENDING },
-  { label: 'No. and Size of the Classrooms (in sq. mtr.)', value: PENDING },
-  { label: 'No. and Size of Laboratories including Computer Labs (in sq. mtr.)', value: PENDING },
+  { label: 'Total Campus Area of the School (in sq. mtr.)', value: '4172' },
+  { label: 'No. and Size of the Classrooms (in sq. mtr.)', value: '30 & 52' },
+  { label: 'No. and Size of Laboratories including Computer Labs (in sq. mtr.)', value: '4 & 56' },
   { label: 'Internet Facility (Y/N)', value: 'Y' },
-  { label: 'No. of Girls Toilets', value: PENDING },
-  { label: 'No. of Boys Toilets', value: PENDING },
-  { label: "Link of YouTube Video of the Inspection of School covering the Infrastructure", value: PENDING }
+  { label: 'No. of Girls Toilets', value: '14' },
+  { label: 'No. of Boys Toilets', value: '14' },
+  {
+    label: 'Link of YouTube Video of the Inspection of School covering the Infrastructure',
+    value: 'https://www.youtube.com/watch?v=mee3Afu_Z_k',
+    href: 'https://www.youtube.com/watch?v=mee3Afu_Z_k'
+  }
 ];
