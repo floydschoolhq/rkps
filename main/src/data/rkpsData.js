@@ -79,6 +79,24 @@ export const HERO_SLIDES = [
   }
 ];
 
+export const CORE_PILLARS = [
+  {
+    title: "QUALITY LEARNING",
+    badge: "ACADEMICS",
+    desc: "CBSE teaching that builds clear concepts and thinking skills, in a calm, stress-free classroom."
+  },
+  {
+    title: "EVERY CHILD VALUED",
+    badge: "CARE FOR EVERY CHILD",
+    desc: "A friendly school where teachers know every student and give individual attention, building confidence and good values."
+  },
+  {
+    title: "BEYOND THE CLASSROOM",
+    badge: "ACTIVITIES",
+    desc: "Sports, yoga, music, dance, art and craft, abacus, and Vedic maths are part of school life, alongside regular studies."
+  }
+];
+
 export const WHY_CHOOSE_TABS = [
   {
     id: "HISTORY",
