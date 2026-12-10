@@ -168,40 +168,36 @@ export const LEARNING_STAGES = [
     label: "Pre Primary",
     stageName: "Pre Primary Years",
     ageRange: "Nursery, LKG & UKG • Ages 3–5",
-    desc: "A gentle first step into school. Children learn early language, phonics, numbers, and social skills through play, in a safe, well-supervised setting.",
+    desc: "A gentle first step into school: phonics, numbers and social skills, learned through play.",
     btnText: "LEARN MORE ABOUT PRE PRIMARY",
-    image: "/photo/story-17.jpeg",
-    highlights: ["Sensory Play & Motor Skills", "Play-Way Learning", "Phonics, Rhymes & Story Circles"]
+    image: "/photo/story-17.jpeg"
   },
   {
     id: "primary",
     label: "Primary",
     stageName: "Primary School",
     ageRange: "Classes I to V • Ages 6–10",
-    desc: "Strong basics in reading, writing, and maths, taught with clear routines, smart boards, and regular updates to parents.",
+    desc: "Strong basics in reading, writing and maths, with clear routines and regular updates to parents.",
     btnText: "LEARN MORE ABOUT PRIMARY SCHOOL",
-    image: slide2Img,
-    highlights: ["Mental Maths, English & Hindi", "Environmental Studies", "Abacus & Computer Basics"]
+    image: slide2Img
   },
   {
     id: "middle",
     label: "Middle",
     stageName: "Middle School",
     ageRange: "Classes VI to VIII • Ages 11–13",
-    desc: "Subjects go deeper and students learn to study on their own, with hands-on science lab work while teachers track each child's progress.",
+    desc: "Deeper subjects, hands-on lab work, and learning to study independently.",
     btnText: "LEARN MORE ABOUT MIDDLE SCHOOL",
-    image: classroomSeniorImg,
-    highlights: ["Science Lab Practicals", "Problem Solving", "Inter-House Debates & Athletics"]
+    image: classroomSeniorImg
   },
   {
     id: "secondary",
     label: "Secondary",
     stageName: "Secondary School",
     ageRange: "Classes IX & X • Ages 14–16",
-    desc: "Focused preparation for the CBSE Class X board exams, with subject guidance, regular practice tests, and steady support from teachers.",
+    desc: "Focused preparation for the CBSE Class X board exams, with regular practice tests.",
     btnText: "LEARN MORE ABOUT SECONDARY SCHOOL",
-    image: slide4Img,
-    highlights: ["Board Exam Preparation", "Regular Revision Tests", "One-to-One Teacher Guidance"]
+    image: slide4Img
   }
 ];
 

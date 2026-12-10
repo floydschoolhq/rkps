@@ -4,7 +4,7 @@ import { LEARNING_STAGES } from '../data/rkpsData';
 import { useInView } from '../hooks/useInView';
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsap';
 import TabStrip from './ui/TabStrip';
-import { CheckCircle2, ArrowRight, FileText } from 'lucide-react';
+import { ArrowRight, FileText } from 'lucide-react';
 
 
 // How long each stage stays up before the section moves on to the next one by itself.
@@ -212,22 +212,9 @@ export default function LearningStages() {
               {active.stageName}
             </h3>
 
-            <p data-stage-line className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+            <p data-stage-line className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
               {active.desc}
             </p>
-
-            <ul className="mt-6 space-y-2.5">
-              {active.highlights.map((item) => (
-                <li
-                  key={`${active.id}-${item}`}
-                  data-stage-line
-                  className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 font-medium"
-                >
-                  <CheckCircle2 data-stage-check className="w-4 h-4 text-[#a22634] shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
 
             <div data-stage-line className="mt-8 flex flex-wrap items-center gap-3">
               {/* Goes to the age & class table on the Admissions page, which covers every stage */}

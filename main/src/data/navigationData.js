@@ -11,19 +11,6 @@ export const MENU_TOP_BAR = [
 
 export const MAIN_MENU_CATEGORIES = [
   {
-    id: 'home',
-    label: 'Home',
-    to: '/',
-    subLinks: [
-      { label: 'Homepage Overview', to: '/' },
-      { label: 'Reasons to Soar with Us', to: '/#why-choose' },
-      { label: 'Learning at Every Stage', to: '/#stages' },
-      { label: 'Prepared for the Future', to: '/#future' },
-      { label: 'Life at RKPS', to: '/#life' },
-      { label: 'Quick Admission Enquiry', to: '/#enquiry' }
-    ]
-  },
-  {
     id: 'about',
     label: 'About Us',
     to: '/school-legacy',
@@ -54,10 +41,8 @@ export const MAIN_MENU_CATEGORIES = [
     label: 'Academics',
     to: '/#stages',
     subLinks: [
-      { label: 'Pre-Primary Wing (Nursery–UKG)', to: '/#stages' },
-      { label: 'Primary School (Grades I–V)', to: '/#stages' },
-      { label: 'Middle School (Grades VI–VIII)', to: '/#stages' },
-      { label: 'Secondary School (Grades IX–X)', to: '/#stages' },
+      { label: 'Learning at Every Stage', to: '/#stages' },
+      { label: 'Age & Class Eligibility', to: '/admissions#eligibility' },
       { label: 'CBSE Curriculum & Syllabus', to: '/downloads#curriculum' },
       { label: 'Exam Datesheet & Schedules', to: '/downloads#datesheet' }
     ]
@@ -72,18 +57,8 @@ export const MAIN_MENU_CATEGORIES = [
       { label: 'Science, AI & Robotics Labs', to: '/facilities#labs' },
       { label: 'Grand Central Knowledge Library', to: '/facilities#library' },
       { label: 'Sports Grounds', to: '/facilities#ground' },
+      { label: 'Campus Photo & Video Gallery', to: '/gallery' },
       { label: 'Interactive Virtual Campus Tour', action: 'virtual-tour' }
-    ]
-  },
-  {
-    id: 'co-curriculars',
-    label: 'Co-Curriculars',
-    to: '/#why-choose',
-    subLinks: [
-      { label: 'Activities, Sports & Yoga', to: '/#why-choose' },
-      { label: 'Experiential STEM Learning', to: '/#why-choose' },
-      { label: 'Service Learning & Values', to: '/#why-choose' },
-      { label: 'Campus Photo & Video Gallery', to: '/gallery' }
     ]
   },
   {
