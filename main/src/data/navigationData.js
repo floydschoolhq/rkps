@@ -37,7 +37,6 @@ export const MAIN_MENU_CATEGORIES = [
     subLinks: [
       { label: 'Campus Overview', to: '/facilities' },
       { label: 'Smart Digitized Classrooms', to: '/facilities#classrooms' },
-      { label: 'Science, AI & Robotics Labs', to: '/facilities#labs' },
       { label: 'Grand Central Knowledge Library', to: '/facilities#library' },
       { label: 'Sports Grounds', to: '/facilities#ground' },
       { label: 'Campus Photo & Video Gallery', to: '/gallery' }
@@ -54,6 +53,15 @@ export const MAIN_MENU_CATEGORIES = [
       { label: 'Student Login Portal', action: 'erp-student' },
       { label: 'Faculty / Staff Portal', action: 'erp-staff' },
       { label: 'Contact & Campus Directions', to: '/contact' }
+    ]
+  },
+  {
+    id: 'gallery',
+    label: 'Gallery',
+    to: '/gallery',
+    subLinks: [
+      { label: 'Photo & Video Gallery', to: '/gallery' },
+      { label: 'Browse All Campus Photos', to: '/gallery#gallery-grid' }
     ]
   },
   {
@@ -91,7 +99,6 @@ export const POPULAR_SEARCHES = [
   { label: 'What is the admission process for 2027–28?', to: '/admissions' },
   { label: 'Where can I view or download the Fee Structure?', href: '/fee-structure.pdf', external: true },
   { label: 'How do I log in to the Parent / Student ERP Portal?', action: 'erp-parent' },
-  { label: 'What science, AI & robotics labs does RKPS offer?', to: '/facilities#labs' },
   { label: 'Where can I download the CBSE Curriculum?', to: '/downloads#curriculum' },
   { label: "Read the Director's and Principal's Messages", to: '/directors-desk' },
   { label: 'How do I book a campus visit or contact the school?', action: 'visit' }
@@ -122,7 +129,6 @@ export const SEARCH_INDEX = [
   { title: "Director's Desk — Founder Vision", category: 'Leadership', keywords: 'director founder message satish yadav governance', to: '/directors-desk' },
   { title: 'Campus & Facilities', category: 'Facilities', keywords: 'campus infrastructure facilities auditorium library labs ground', to: '/facilities' },
   { title: 'Smart Digitized Classrooms', category: 'Facilities', keywords: 'smart classrooms ifpd digital interactive board', to: '/facilities#classrooms' },
-  { title: 'Science, AI & Robotics Tinkering Labs', category: 'Facilities', keywords: 'science physics chemistry biology ai robotics atal tinkering lab stem', to: '/facilities#labs' },
   { title: 'Grand Central Knowledge Library', category: 'Facilities', keywords: 'library books kindle reading periodicals volumes', to: '/facilities#library' },
   { title: 'Sports Grounds', category: 'Facilities', keywords: 'sports cricket basketball football taekwondo yoga ground athletics', to: '/facilities#ground' },
   { title: 'Academic Downloads & Mandatory Disclosure', category: 'Downloads', keywords: 'downloads pdf syllabus curriculum mandatory disclosure cbse', to: '/downloads' },

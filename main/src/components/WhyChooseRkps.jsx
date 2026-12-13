@@ -21,9 +21,12 @@ import {
 } from 'lucide-react';
 import { WHY_CHOOSE_TABS } from '../data/rkpsData';
 import { useInView } from '../hooks/useInView';
+import { useOnScreen } from '../hooks/useOnScreen';
 import CountUp from './CountUp';
 
 const IMAGE_SLIDE_MS = 3000;
+// Slides with several photos (Community, Campus, Students) swap photos at this pace.
+const PHOTO_SWAP_MS = 3500;
 
 const iconMap = {
   GraduationCap,
@@ -66,26 +69,48 @@ export default function WhyChooseRkps() {
   // (see onEnded below).
   useEffect(() => {
     if (!inView || active.video) return;
-    const t = setTimeout(nextTab, IMAGE_SLIDE_MS);
+    const t = setTimeout(nextTab, active.slideMs || IMAGE_SLIDE_MS);
     return () => clearTimeout(t);
   }, [activeTabIdx, inView, active.video]);
 
-  // Autoplay the principal's video whenever its slide is on screen, and pause it when scrolled away.
-  // Calling play() ourselves is more reliable than the autoplay attribute alone, since the src is only
-  // set once the section comes into view.
+  // Photo rotation inside a slide: starts from the first photo on every slide change.
+  // The count is tied to the slide it belongs to, so a new slide never flashes another slide's photo.
+  const [photo, setPhoto] = useState({ tab: 0, idx: 0 });
+  const photoIdx = photo.tab === activeTabIdx ? photo.idx : 0;
+  useEffect(() => {
+    if (!inView || !active.images || active.images.length < 2) return;
+    const count = active.images.length;
+    const tab = activeTabIdx;
+    const t = setInterval(
+      () => setPhoto((p) => ({ tab, idx: p.tab === tab ? (p.idx + 1) % count : 1 % count })),
+      PHOTO_SWAP_MS
+    );
+    return () => {
+      clearInterval(t);
+      setPhoto({ tab: -1, idx: 0 }); // next visit to this slide starts again from its first photo
+    };
+  }, [activeTabIdx, inView]);
+
+  // Play the principal's video while this section is on screen; pause it when scrolled away and
+  // resume when the visitor scrolls back. (inView only flips once, so a separate observer tracks it.)
   const videoRef = useRef(null);
+  const unmuteArmed = useRef(false);
+  const onScreen = useOnScreen(sectionRef, 0.25);
   useEffect(() => {
     const el = videoRef.current;
     if (!el || !active.video) return;
-    if (inView) {
+    if (onScreen && inView) {
       el.muted = videoMuted;
       el.play().catch(() => {
         // Browser blocked sound: play muted for now, then unmute on the first user gesture.
         el.muted = true;
         setVideoMuted(true);
         el.play().catch(() => {});
+        if (unmuteArmed.current) return;
+        unmuteArmed.current = true;
         const unmute = (e) => {
           GESTURES.forEach((g) => document.removeEventListener(g, unmute, true));
+          unmuteArmed.current = false;
           // A press on the speaker button is handled by its own click toggle.
           if (e.target.closest?.('[data-video-mute]')) return;
           el.muted = false;
@@ -96,7 +121,7 @@ export default function WhyChooseRkps() {
     } else {
       el.pause();
     }
-  }, [inView, activeTabIdx, active.video]);
+  }, [onScreen, inView, activeTabIdx, active.video]);
 
   return (
     <section
@@ -165,7 +190,6 @@ export default function WhyChooseRkps() {
                   // Large file: only fetched once this section is on screen. No poster photo: video only.
                   src={inView ? active.video : undefined}
                   poster={active.image}
-                  autoPlay
                   onEnded={nextTab}
                   onError={nextTab}
                   muted={videoMuted}
@@ -179,12 +203,33 @@ export default function WhyChooseRkps() {
                   className="w-full h-full object-contain"
                 />
               ) : (
-                <img
-                  src={active.image}
-                  alt={active.title}
-                  style={{ objectPosition: active.imagePosition || '50% 50%' }}
-                  className={`w-full h-full object-cover transition-transform duration-700 ease-sas ${active.wide ? '' : 'group-hover:scale-105'}`}
-                />
+                (active.images || [active.image]).map((img, i) => {
+                  // Photos are stacked and crossfade; only the current one is visible. An entry may be
+                  // { src, contain: true }: that photo is shown whole (zoomed out) in the same frame,
+                  // over a blurred copy of itself so the frame stays filled.
+                  const src = typeof img === 'string' ? img : img.src;
+                  const contain = typeof img === 'object' && img.contain;
+                  const shown = i === photoIdx;
+                  return (
+                    <div
+                      key={src}
+                      aria-hidden={shown ? undefined : true}
+                      className={`absolute inset-0 transition-opacity duration-700 ease-sas ${shown ? 'opacity-100' : 'opacity-0'}`}
+                    >
+                      {contain && (
+                        <img src={src} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-70" />
+                      )}
+                      <img
+                        src={src}
+                        alt={shown ? active.title : ''}
+                        style={{ objectPosition: active.imagePosition || '50% 50%' }}
+                        className={`absolute inset-0 w-full h-full ${contain ? 'object-contain' : 'object-cover'} transition-transform duration-700 ease-sas ${
+                          active.wide || contain ? '' : 'group-hover:scale-105'
+                        }`}
+                      />
+                    </div>
+                  );
+                })
               )}
 
               {active.video && (

@@ -1,210 +1,253 @@
 import React, { useState } from 'react';
-import { Award, CheckCircle2, FileText, Calendar, Users, ArrowRight, ShieldCheck, HelpCircle, ChevronDown, Download, Sparkles } from 'lucide-react';
+import { ArrowRight, Download, Minus, Phone, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageHero from '../components/ui/PageHero';
 import admHeroImg from '@assets/photos/students-smiling.webp';
 
+const steps = [
+  {
+    title: 'Registration',
+    desc: 'Fill in the online registration form, or collect the 2027–28 prospectus from the school admissions desk.'
+  },
+  {
+    title: 'Interaction & Assessment',
+    desc: 'A friendly interaction for Nursery to UKG, and a simple assessment for Classes I to X.'
+  },
+  {
+    title: 'Document Verification',
+    desc: 'Submit the birth certificate, previous report cards, transfer certificate and photographs for checking.'
+  },
+  {
+    title: 'Confirmation',
+    desc: 'Receive the admission letter and pay the fee to confirm your child’s seat for session 2027–28.'
+  }
+];
+
+const eligibility = [
+  { grade: 'Nursery', age: '3 to 4 years', cutoff: 'As on 31st March 2027' },
+  { grade: 'LKG / UKG', age: '4 to 5 years', cutoff: 'As on 31st March 2027' },
+  { grade: 'Class I', age: '5 to 6 years', cutoff: 'As on 31st March 2027' },
+  { grade: 'Classes II – X', age: 'As per previous class TC & CBSE norms', cutoff: 'Merit in entrance assessment' }
+];
+
+// Monthly composite tuition fee, from the 2027–28 fee structure (fee-structure.pdf).
+const tuition = [
+  { label: 'Nursery – UKG', fee: '₹3,450' },
+  { label: 'Class I – V', fee: '₹3,750' },
+  { label: 'Class VI – VIII', fee: '₹4,000' },
+  { label: 'Class IX', fee: '₹4,700' },
+  { label: 'Class X', fee: '₹5,500' }
+];
+
+const documents = [
+  'Original birth certificate issued by the Municipal Corporation (Nursery to Class I)',
+  'Transfer Certificate (TC) countersigned by the education authority (Class II onwards)',
+  'Previous year’s final report card / mark sheet from a recognised school',
+  '4 passport-size photographs of the student and 2 of each parent / guardian',
+  'Aadhaar card copies of the child and parents',
+  'Category certificate (SC / ST / OBC), if applicable'
+];
+
+const faqs = [
+  {
+    q: 'What is the admission procedure for mid-session transfers?',
+    a: 'Mid-session admission depends on seats being available in that class. Parents must provide the previous school TC countersigned by the education department and the last term report card.'
+  },
+  {
+    q: 'Is school transport available?',
+    a: 'Yes. RKPS buses have GPS tracking, CCTV and a female attendant, and cover the main areas around the school. Transport fees are by route (₹2,100 – ₹2,800 per month); see the fee structure for the areas covered.'
+  },
+  {
+    q: 'Which classes does RKPS offer?',
+    a: 'RKPS offers Nursery, LKG and UKG, followed by Classes I to X under the CBSE curriculum. Classes XI and XII are not offered.'
+  },
+  {
+    q: 'Is there any fee concession?',
+    a: 'Yes. A 5% discount applies when the whole year’s fee is paid at once, and a 50% tuition concession applies to the third (youngest) sibling. Students with excellent results or achievements in sports or Olympiads may also receive a concession.'
+  }
+];
+
+/** Left-aligned section heading: small crimson label, large Bebas title, hairline rule underneath. */
+function SectionHead({ label, title, light = false, aside }) {
+  return (
+    <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-8 sm:mb-10 border-b ${light ? 'border-white/20' : 'border-slate-300'}`}>
+      <div>
+        <p className={`text-[11px] font-bold uppercase tracking-[0.22em] ${light ? 'text-[#faba28]' : 'text-[#a22634]'}`}>{label}</p>
+        <h2 className={`font-bebas text-4xl sm:text-5xl tracking-wide leading-none mt-2 ${light ? 'text-white' : 'text-[#0b2a63]'}`}>{title}</h2>
+      </div>
+      {aside}
+    </div>
+  );
+}
+
 export default function AdmissionsPage({ onOpenAdmission }) {
-  const [activeFaq, setActiveFaq] = useState(null);
-
-  const steps = [
-    {
-      num: '01',
-      title: 'Online Registration',
-      desc: 'Fill in the online registration form, or collect the 2027–28 prospectus from the school admissions desk.'
-    },
-    {
-      num: '02',
-      title: 'Interaction & Assessment',
-      desc: 'A friendly interaction for Nursery to UKG, and a simple assessment for Classes I to X.'
-    },
-    {
-      num: '03',
-      title: 'Document Verification',
-      desc: 'Submit the birth certificate, previous report cards, transfer certificate, and student photographs for checking.'
-    },
-    {
-      num: '04',
-      title: 'Admission Confirmation',
-      desc: 'Receive the admission letter and pay the fee to confirm your child’s seat for session 2027–28.'
-    }
-  ];
-
-  const eligibility = [
-    { grade: 'Nursery', age: '3 to 4 Years', cutoff: 'As of 31st March 2026' },
-    { grade: 'Kindergarten (LKG / UKG)', age: '4 to 5 Years', cutoff: 'As of 31st March 2026' },
-    { grade: 'Grade I', age: '5 to 6 Years', cutoff: 'As of 31st March 2026' },
-    { grade: 'Grades II – X', age: 'Based on previous class TC & CBSE age norms', cutoff: 'Merit in entrance assessment' }
-  ];
-
-  const documents = [
-    'Original Birth Certificate issued by Municipal Corporation (for Nursery to Class I)',
-    'Transfer Certificate (TC) countersigned by appropriate education authority (Class II onwards)',
-    'Previous year’s final report card / mark sheet from recognized school',
-    '4 passport-size photographs of the student and 2 each of both parents / guardians',
-    'Aadhar Card copies of the child and parents',
-    'Category certificate (SC/ST/OBC) if applicable for official records'
-  ];
-
-  const faqs = [
-    {
-      q: 'What is the admission procedure for mid-session transfers?',
-      a: 'Mid-session admission depends on seats being available in that class. Parents must provide the previous school TC countersigned by the education department and last term academic report card.'
-    },
-    {
-      q: 'Are transportation facilities available across Ghaziabad and Noida?',
-      a: 'Yes. RKPS school buses have GPS tracking, CCTV, and a female attendant, and cover the main areas around the school. Please contact the school office for routes.'
-    },
-    {
-      q: 'Which classes does RKPS offer?',
-      a: 'RKPS offers Nursery, LKG and UKG, followed by Classes I to X under the CBSE curriculum. Classes XI and XII are not offered.'
-    },
-    {
-      q: 'Does RKPS offer scholarship programs for meritorious students?',
-      a: 'Yes. Students with excellent results, or who do well in national sports or Olympiads, can receive a tuition fee concession.'
-    }
-  ];
+  const [openFaq, setOpenFaq] = useState(0);
 
   return (
-    <div className="bg-slate-50 text-slate-800 min-h-screen">
-      
-      {/* 1. Modern Architectural Page Hero (MIT/Ravensbourne Style) */}
+    <div className="bg-[#f8f9fa] text-slate-800 min-h-screen">
       <PageHero
         crumbs={[{ label: 'Admissions' }, { label: 'Process & Guidelines' }]}
         kicker="Academic Session 2027–28 • Admissions Open"
         title="Admissions"
-        accent="Process & Criteria"
-        subtitle="Admissions are open for Nursery to Class X. Here is everything you need to know: the process, age criteria, and documents."
+        accent="2027–28"
+        subtitle="Admissions are open from Nursery to Class X. Here is everything you need: the process, age criteria, fees and documents."
         image={admHeroImg}
       >
         <div className="flex flex-wrap items-center gap-3">
           <button onClick={onOpenAdmission} className="btn-sas">
             Apply Online Now <ArrowRight className="w-4 h-4" />
           </button>
-          <Link to="/contact" className="btn-sas-ghost">Schedule Campus Walkthrough</Link>
+          <Link to="/contact" className="btn-sas-ghost">Schedule a Campus Visit</Link>
         </div>
       </PageHero>
 
-      {/* 2. Step-by-Step Admission Pathway */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">Enrolment Process</span>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#0b2a63] heading-serif mt-1">
-            4-Step Admission Process
-          </h2>
-          <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
-          <p className="text-sm text-slate-600 mt-2 font-normal">
-            A simple, clear admission process in four steps.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+      {/* 1. Process: four columns split by hairlines, large numerals, no cards */}
+      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHead label="How to Apply" title="Four Steps to Admission" />
+        {/* Each step hangs off a thin left rule, like a printed prospectus. */}
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-8">
           {steps.map((st, i) => (
-            <div key={i} className="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-sm relative group hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-              <span className="text-4xl font-black text-[#a22634]/30 heading-serif block mb-3 font-sans">
-                {st.num}
-              </span>
-              <h3 className="text-lg font-bold text-[#0b2a63] heading-serif mb-2 group-hover:text-[#0b2a63] transition-colors">
-                {st.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                {st.desc}
-              </p>
-            </div>
+            <li
+              key={st.title}
+              className="pl-5 sm:pl-6 border-l-2 border-slate-200 hover:border-[#a22634] transition-colors duration-300"
+            >
+              <span className="font-bebas text-6xl leading-none text-[#a22634]">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="mt-3 font-bebas text-2xl tracking-wide text-[#0b2a63] leading-tight">{st.title}</h3>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed max-w-xs">{st.desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      {/* 3. Age Eligibility Matrix (Clean MIT-Style Table). The home page's "Learn more" stage buttons land here. */}
-      <section id="eligibility" className="scroll-mt-28 py-16 bg-white border-y border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">CBSE &amp; State Regulations</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2a63] heading-serif mt-1">
-              Age Eligibility Criteria (2027–28)
-            </h2>
-            <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
-          </div>
-
-          <div className="overflow-x-auto rounded-3xl border border-slate-200 shadow-sm">
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#071f4c] text-white uppercase text-[11px] tracking-wider">
-                <tr>
-                  <th className="py-4 px-6 font-bold">Grade Level</th>
-                  <th className="py-4 px-6 font-bold">Age Requirement</th>
-                  <th className="py-4 px-6 font-bold">Cutoff / Admission Norm</th>
+      {/* 2. Age criteria + fees. The home page's stage buttons land on #eligibility. */}
+      <section id="eligibility" className="scroll-mt-28 py-16 sm:py-24 bg-white border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
+          <div className="lg:col-span-7">
+            <SectionHead label="Eligibility" title="Age Criteria" />
+            <table className="w-full text-left">
+              <thead>
+                <tr className="text-[11px] uppercase tracking-[0.16em] text-slate-500">
+                  <th className="pb-3 font-bold">Class</th>
+                  <th className="pb-3 font-bold">Age</th>
+                  <th className="pb-3 font-bold hidden sm:table-cell">Cut-off</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 bg-white">
-                {eligibility.map((row, i) => (
-                  <tr key={i} className="hover:bg-slate-50 transition-colors">
-                    <td className="py-3.5 px-6 font-bold text-[#0b2a63]">{row.grade}</td>
-                    <td className="py-3.5 px-6 text-slate-700 font-medium">{row.age}</td>
-                    <td className="py-3.5 px-6 text-slate-500">{row.cutoff}</td>
+              <tbody>
+                {eligibility.map((row) => (
+                  <tr key={row.grade} className="border-t border-slate-200 align-top">
+                    <td className="py-4 pr-4 font-bold text-[#0b2a63] whitespace-nowrap">{row.grade}</td>
+                    <td className="py-4 pr-4 text-sm text-slate-800">
+                      {row.age}
+                      <span className="block sm:hidden mt-1 text-xs text-slate-500">{row.cutoff}</span>
+                    </td>
+                    <td className="py-4 text-sm text-slate-500 hidden sm:table-cell">{row.cutoff}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
-      </section>
 
-      {/* 4. Mandatory Documents Checklist */}
-      <section className="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#071f4c] text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-[#0b2a63]/40">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-2xl bg-[#faba28] text-[#0b2a63] flex items-center justify-center font-bold">
-              ✓
-            </div>
-            <div>
-              <h3 className="text-xl sm:text-2xl font-bold heading-serif text-white">
-                Documents Required
-              </h3>
-              <p className="text-xs text-slate-300">Please prepare self-attested photocopies along with original documents for verification</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {documents.map((doc, idx) => (
-              <div key={idx} className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-200">
-                <CheckCircle2 className="w-4 h-4 text-[#faba28] shrink-0 mt-0.5" />
-                <span className="leading-relaxed">{doc}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Frequently Asked Questions (FAQ Accordion) */}
-      <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">Clarifications</span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#0b2a63] heading-serif mt-1">
-            Frequently Asked Questions
-          </h2>
-          <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
-        </div>
-
-        <div className="space-y-3">
-          {faqs.map((faq, i) => (
-            <div key={i} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-              <button
-                onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-                className="w-full text-left p-5 flex items-center justify-between font-bold text-xs sm:text-sm text-[#0b2a63] hover:text-[#0b2a63] transition-colors cursor-pointer"
-              >
-                <span>{faq.q}</span>
-                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${activeFaq === i ? 'rotate-180' : ''}`} />
-              </button>
-              {activeFaq === i && (
-                <div className="px-5 pb-5 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                  {faq.a}
+          <div className="lg:col-span-5">
+            <SectionHead label="Fees 2027–28" title="Monthly Tuition" />
+            <dl>
+              {tuition.map((t) => (
+                <div key={t.label} className="flex items-baseline justify-between gap-4 py-3.5 border-t border-slate-200 first:border-t-0">
+                  <dt className="text-sm text-slate-700">{t.label}</dt>
+                  <dd className="font-bebas text-2xl tracking-wide text-[#0b2a63] tabular-nums">{t.fee}</dd>
                 </div>
-              )}
-            </div>
-          ))}
+              ))}
+            </dl>
+            <p className="mt-5 pt-5 border-t border-slate-300 text-sm text-slate-600 leading-relaxed">
+              Plus one-time registration (₹1,000) and admission charges. 5% off when the whole year is paid at once.
+            </p>
+            <a
+              href="/fee-structure.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#a22634] hover:text-[#0b2a63] underline underline-offset-4 decoration-[#a22634]/30 hover:decoration-[#0b2a63] transition-colors"
+            >
+              <Download className="w-4 h-4" /> Full fee structure (PDF)
+            </a>
+          </div>
         </div>
       </section>
 
+      {/* 3. Documents: plain numbered checklist on navy */}
+      <section className="bg-[#071f4c] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <SectionHead
+            light
+            label="Keep These Ready"
+            title="Documents Required"
+            aside={<p className="text-sm text-white/70 max-w-sm sm:text-right">Bring self-attested photocopies along with the originals for verification.</p>}
+          />
+          <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-14">
+            {documents.map((doc, i) => (
+              <li key={doc} className="flex gap-5 py-4 border-b border-white/15">
+                <span className="font-bebas text-xl text-[#faba28] leading-6 w-6 shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-sm sm:text-[15px] text-white/90 leading-6">{doc}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 4. FAQ: hairline list, plus / minus */}
+      <section className="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHead label="Questions" title="Frequently Asked" />
+        <div className="border-b border-slate-300">
+          {faqs.map((faq, i) => {
+            const open = openFaq === i;
+            return (
+              <div key={faq.q} className="border-t border-slate-300 first:border-t-0">
+                <button
+                  onClick={() => setOpenFaq(open ? null : i)}
+                  aria-expanded={open}
+                  className="w-full text-left py-5 flex items-start justify-between gap-6 cursor-pointer group"
+                >
+                  <span className={`text-base sm:text-lg font-semibold transition-colors ${open ? 'text-[#a22634]' : 'text-[#0b2a63] group-hover:text-[#a22634]'}`}>
+                    {faq.q}
+                  </span>
+                  {open ? (
+                    <Minus className="w-5 h-5 shrink-0 mt-1 text-[#a22634]" />
+                  ) : (
+                    <Plus className="w-5 h-5 shrink-0 mt-1 text-slate-400 group-hover:text-[#a22634]" />
+                  )}
+                </button>
+                {open && <p className="pb-6 -mt-1 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">{faq.a}</p>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 5. Closing call to action */}
+      <section className="border-t-4 border-[#a22634] bg-[#0b2a63] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div>
+            <h2 className="font-bebas text-4xl sm:text-5xl tracking-wide leading-none">
+              Ready to join <span className="text-[#faba28]">RKPS?</span>
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-white/75 max-w-xl">
+              Apply online in a few minutes, or call the admissions desk and we’ll guide you through every step.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              onClick={onOpenAdmission}
+              className="inline-flex items-center gap-2 h-12 px-7 bg-[#faba28] hover:bg-white text-[#0b2a63] font-bebas text-xl tracking-wider transition-colors cursor-pointer"
+            >
+              Apply Now <ArrowRight className="w-4 h-4" />
+            </button>
+            <a
+              href="tel:9810624925"
+              className="inline-flex items-center gap-2 h-12 px-6 border border-white/40 hover:border-white font-bebas text-xl tracking-wider transition-colors"
+            >
+              <Phone className="w-4 h-4" /> 98106 24925
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -116,6 +116,22 @@ function AppShell() {
         onNavigateAction={handleNavigateAction}
       />
 
+      {/* Left-edge "APPLY NOW" tab, vertically centred (like the SAS "What's New?" tab).
+          Opens the slide-out panel above, which ends with the Apply for Admission button. */}
+      <button
+        type="button"
+        onClick={() => setWhatsNewOpen(true)}
+        aria-label="Apply now: open admissions and announcements panel"
+        // The tab is rotated 180° so the text reads bottom-to-top; left/right classes are mirrored
+        // (rounded-l / border-r / negative shadow show up on the visual right).
+        className={`fixed left-0 top-1/2 z-40 flex items-center px-2 py-4 sm:px-2.5 sm:py-5 rounded-l-xl bg-[#a22634] hover:bg-[#7a1f2b] text-white shadow-[-4px_0_20px_rgba(0,0,0,0.25)] border border-r-0 border-white/20 transition-[opacity,background-color] duration-300 ease-sas cursor-pointer ${
+          whatsNewOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
+        style={{ writingMode: 'vertical-rl', transform: 'translateY(-50%) rotate(180deg)' }}
+      >
+        <span className="font-bebas text-base sm:text-lg tracking-[0.2em] uppercase leading-none">Apply Now</span>
+      </button>
+
       {/* 1. Global SAS Header, Slide-Down Search & 2-Column Split Mega-Menu */}
       <Header onNavigateAction={handleNavigateAction} />
 

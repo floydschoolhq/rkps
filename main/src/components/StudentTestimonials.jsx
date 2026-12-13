@@ -9,7 +9,7 @@ const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(
  * One 9:16 reel. The active card plays (muted by default) with its own controls;
  * side cards show the poster and become active when tapped.
  */
-function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, onTogglePlay, onToggleMute, onEnded, onSelect }) {
+function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, onTogglePlay, onToggleMute, onEnded, onSelect, noun = 'student story' }) {
   const localRef = useRef(null);
   const [duration, setDuration] = useState(0);
 
@@ -41,7 +41,7 @@ function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, o
     <div
       role={active ? undefined : 'button'}
       tabIndex={active ? undefined : 0}
-      aria-label={active ? undefined : `Play student story ${item.id}`}
+      aria-label={active ? undefined : `Play ${noun} ${item.title || item.id}`}
       onClick={active ? onTogglePlay : onSelect}
       onKeyDown={(e) => {
         if (!active && (e.key === 'Enter' || e.key === ' ')) {
@@ -65,12 +65,13 @@ function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, o
           localRef.current = el;
           videoRef?.(el);
         }}
-        src={item.video}
+        // No poster image (parent reviews): start at 0.1 s so the first frame shows as the preview.
+        src={item.poster ? item.video : `${item.video}#t=0.1`}
         poster={item.poster}
         muted={muted}
         playsInline
         // Side cards only need their poster; don't pull the video over mobile data.
-        preload={active ? 'metadata' : 'none'}
+        preload={active || !item.poster ? 'metadata' : 'none'}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
         onEnded={active ? onEnded : undefined}
         className="w-full h-full object-cover"
@@ -88,6 +89,16 @@ function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, o
 
       {/* Video controls pinned to the bottom of the card. */}
       <div className="absolute bottom-0 inset-x-0 z-20 flex flex-col pointer-events-none">
+      {/* Name plate (parent reviews): gold rule, role as a gold eyebrow, name in white. */}
+      {item.title && (
+        <div className="px-4 pb-1 text-left">
+          <span className="block w-8 h-[2px] bg-[#faba28] mb-2" />
+          {item.role && (
+            <div className="text-[10px] font-semibold uppercase tracking-[0.18em] leading-snug text-[#faba28]">{item.role}</div>
+          )}
+          <div className="mt-1 font-bebas text-2xl text-white tracking-wide leading-none drop-shadow-md">{item.title}</div>
+        </div>
+      )}
       {active && (
         <div className="px-3 flex items-center justify-between text-white pointer-events-auto">
           <div className="flex items-center gap-1">
@@ -141,8 +152,14 @@ function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, o
  * "What's your story?" student video carousel: the centre reel plays, the neighbours peek in
  * on md+ and are tappable. Swipe on touch screens, arrows everywhere. Plays only while on screen.
  */
-export default function StudentTestimonials({ className = '' }) {
-  const items = STUDENT_TESTIMONIALS;
+export default function StudentTestimonials({
+  className = '',
+  items = STUDENT_TESTIMONIALS,
+  eyebrow = 'Real Stories',
+  label = 'Student video stories',
+  noun = 'student story',
+  light = false // light page background (parent reviews): darker eyebrow, arrows and dots
+}) {
   const len = items.length;
   const [activeIndex, setActiveIndex] = useState(Math.min(1, len - 1));
   const [playing, setPlaying] = useState(false);
@@ -225,11 +242,13 @@ export default function StudentTestimonials({ className = '' }) {
   const nextIndex = (activeIndex + 1) % len;
   const autoplay = inView && !prefersReducedMotion();
 
-  const shared = { muted, time: 0, playing: false, shouldPlay: false, onToggleMute: () => setMuted((m) => !m) };
+  const shared = { muted, noun, time: 0, playing: false, shouldPlay: false, onToggleMute: () => setMuted((m) => !m) };
 
   return (
-    <div ref={rootRef} className={className} role="region" aria-roledescription="carousel" aria-label="Student video stories">
-      <p className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[#faba28]">Real Stories</p>
+    <div ref={rootRef} className={className} role="region" aria-roledescription="carousel" aria-label={label}>
+      {eyebrow && (
+        <p className={`text-[11px] font-extrabold tracking-[0.25em] uppercase ${light ? 'text-[#a22634]' : 'text-[#faba28]'}`}>{eyebrow}</p>
+      )}
 
       <div
         className="mt-6 flex items-center justify-center gap-4 md:gap-6 touch-pan-y"
@@ -267,7 +286,7 @@ export default function StudentTestimonials({ className = '' }) {
       {/* Quote (only when the student has given one) */}
       {active.quote && (
         <div key={activeIndex} className="animate-sas-slide-up max-w-xl mx-auto mt-8 px-4 text-center">
-          <p className="text-base md:text-lg italic text-white/80 leading-relaxed">"{active.quote}"</p>
+          <p className={`text-base md:text-lg italic leading-relaxed ${light ? 'text-slate-600' : 'text-white/80'}`}>"{active.quote}"</p>
         </div>
       )}
 
@@ -276,8 +295,10 @@ export default function StudentTestimonials({ className = '' }) {
           <button
             type="button"
             onClick={goPrev}
-            aria-label="Previous student story"
-            className="w-11 h-11 rounded-full bg-white/10 hover:bg-[#a22634] text-white border border-white/25 hover:border-[#a22634] flex items-center justify-center transition-all duration-300 cursor-pointer"
+            aria-label={`Previous ${noun}`}
+            className={`w-11 h-11 rounded-full hover:bg-[#a22634] hover:text-white border hover:border-[#a22634] ${
+              light ? 'bg-white text-[#0b2a63] border-slate-300' : 'bg-white/10 text-white border-white/25'
+            } flex items-center justify-center transition-all duration-300 cursor-pointer`}
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -287,9 +308,11 @@ export default function StudentTestimonials({ className = '' }) {
                 key={t.id}
                 type="button"
                 onClick={() => setActiveIndex(i)}
-                aria-label={`Show student story ${t.id}`}
+                aria-label={`Show ${noun} ${t.title || t.id}`}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  i === activeIndex ? 'w-7 bg-[#faba28]' : 'w-2 bg-white/35 hover:bg-white/60'
+                  i === activeIndex
+                    ? `w-7 ${light ? 'bg-[#a22634]' : 'bg-[#faba28]'}`
+                    : `w-2 ${light ? 'bg-slate-300 hover:bg-slate-400' : 'bg-white/35 hover:bg-white/60'}`
                 }`}
               />
             ))}
@@ -297,7 +320,7 @@ export default function StudentTestimonials({ className = '' }) {
           <button
             type="button"
             onClick={goNext}
-            aria-label="Next student story"
+            aria-label={`Next ${noun}`}
             className="w-11 h-11 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white flex items-center justify-center transition-all duration-300 cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />

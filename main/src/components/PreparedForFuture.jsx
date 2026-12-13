@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
-import { Play } from 'lucide-react';
+import React from 'react';
 import { PARENT_TESTIMONIALS } from '../data/rkpsData';
 import { useInView } from '../hooks/useInView';
-import VideoModal from './ui/VideoModal';
+import StudentTestimonials from './StudentTestimonials';
+
+// Parent reviews in the shape the reel carousel expects.
+const PARENT_VIDEOS = PARENT_TESTIMONIALS.map((p, i) => ({ ...p, id: i + 1, video: p.src }));
 
 export default function PreparedForFuture() {
   const [sectionRef, inView] = useInView();
-  const [activeVideo, setActiveVideo] = useState(null);
 
   return (
     <section
@@ -42,54 +43,19 @@ export default function PreparedForFuture() {
             <span className="h-px w-12 sm:w-20 bg-slate-300" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-7 max-w-4xl mx-auto">
-            {PARENT_TESTIMONIALS.map((item) => (
-              <figure
-                key={item.src}
-                className="group relative flex flex-col rounded-2xl bg-[#071f4c] border border-slate-200 border-b-4 border-b-[#a22634] shadow-lg overflow-hidden transition-all duration-300 ease-sas hover:-translate-y-1 hover:shadow-2xl"
-              >
-                <div className="relative aspect-[9/16] bg-black overflow-hidden">
-                  <video
-                    src={`${item.src}#t=0.1`}
-                    playsInline
-                    preload="metadata"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-sas group-hover:scale-[1.03]"
-                    aria-label={item.title}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
-
-                  <button
-                    type="button"
-                    onClick={() => setActiveVideo(item)}
-                    aria-label={`Play review by ${item.title}`}
-                    className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 cursor-pointer group/play"
-                  >
-                    <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#a22634] text-white flex items-center justify-center shadow-2xl ring-8 ring-white/20 transition-transform duration-300 group-hover/play:scale-110">
-                      <Play className="w-6 h-6 translate-x-0.5" fill="currentColor" />
-                    </span>
-                    <span className="font-bebas text-base tracking-widest uppercase text-white drop-shadow">
-                      Watch Review
-                    </span>
-                  </button>
-                </div>
-
-                <figcaption className="px-4 py-3.5 text-left border-t border-white/10">
-                  <div className="font-bebas text-xl sm:text-2xl tracking-wide text-white leading-tight">
-                    {item.title}
-                  </div>
-                  {item.role && (
-                    <div className="mt-1 text-xs text-[#faba28] font-medium leading-snug">
-                      {item.role}
-                    </div>
-                  )}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          {/* Same reel carousel as the student reviews: the centre video autoplays while on screen,
+              neighbours peek in on larger screens, swipe or arrows move left / right, and it moves
+              on to the next parent when a video ends. */}
+          <StudentTestimonials
+            items={PARENT_VIDEOS}
+            eyebrow={null}
+            label="Parent video reviews"
+            noun="parent review"
+            light
+            className="text-center"
+          />
         </div>
       </div>
-
-      <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
     </section>
   );
 }

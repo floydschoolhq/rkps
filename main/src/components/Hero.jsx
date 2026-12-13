@@ -2,6 +2,7 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { gsap, splitWords, prefersReducedMotion } from '../lib/gsap';
 import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { HERO_SLIDES } from '../data/rkpsData';
+import { useOnScreen } from '../hooks/useOnScreen';
 
 export default function Hero({ onNavigateAction, onScrollToStages }) {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -60,6 +61,15 @@ export default function Hero({ onNavigateAction, onScrollToStages }) {
   };
 
   const active = HERO_SLIDES[currentSlide];
+
+  // Pause the background video when the hero is scrolled out of view; resume when it's back.
+  const heroOnScreen = useOnScreen(sectionRef, 0.15);
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (heroOnScreen) el.play().catch(() => {});
+    else el.pause();
+  }, [heroOnScreen]);
 
   // Load slide media only when it's showing or up next, so phones don't download every slide up front.
   const [loaded, setLoaded] = useState(() => new Set([0, 1 % HERO_SLIDES.length]));

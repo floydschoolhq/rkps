@@ -187,7 +187,8 @@ export default function Header({ onNavigateAction }) {
                   solidHeader ? 'text-[#a22634]' : 'text-[#faba28]'
                 }`}
               >
-                Est. 2004 • CBSE<span className="hidden lg:inline"> Affiliation #2132212</span>
+                Est. 2004 • <span className="lg:hidden">CBSE</span>
+                <span className="hidden lg:inline">Affiliated to CBSE, New Delhi (Vide Code: 2132212)</span>
               </span>
             </div>
           </Link>
@@ -254,13 +255,7 @@ export default function Header({ onNavigateAction }) {
               </span>
             </button>
 
-            {/* Quick Apply CTA */}
-            <button
-              onClick={() => triggerItem({ action: 'admission' })}
-              className="hidden sm:inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white text-xs font-extrabold uppercase tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 shadow-md cursor-pointer"
-            >
-              <span>APPLY NOW</span>
-            </button>
+            {/* Apply Now lives in the left-edge tab (see App.jsx). */}
 
             {/* Circular MENU ☰ Button (Exact SAS signature pill) */}
             <button

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  Building2, BookOpen, Trophy, Cpu, Music, ShieldCheck, CheckCircle2, 
+  Building2, BookOpen, Trophy, Music, ShieldCheck, CheckCircle2, 
   ArrowRight, ArrowUpRight, X, ChevronRight
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -58,20 +58,6 @@ const facilityBentoItems = [
     details: 'Smart classrooms for Classes IX and X with focused CBSE board preparation, regular revision tests, and subject mentoring by experienced faculty.'
   },
   {
-    id: 'stem-lab',
-    anchorId: 'labs',
-    title: 'Robotics & STEM Lab',
-    subtitle: 'Robotics kits, coding computers, and hands-on electronics projects.',
-    tag: 'STEM',
-    category: 'stem',
-    tagColor: 'bg-[#0b2a63] text-white font-bold',
-    image: smartClassImg,
-    span: 'lg:col-span-1 min-h-[240px] sm:min-h-[260px]',
-    icon: Cpu,
-    badgeFeatures: ['Atal Tinkering Lab', 'Robotics Kits', 'Coding'],
-    details: 'A hands-on lab where students build and program projects using Arduino and other electronics kits.'
-  },
-  {
     id: 'sports',
     anchorId: 'ground',
     title: 'Sports Grounds',
@@ -80,7 +66,7 @@ const facilityBentoItems = [
     category: 'sports',
     tagColor: 'bg-[#a22634] text-white font-bold',
     image: sportsImg,
-    span: 'lg:col-span-1 min-h-[240px] sm:min-h-[260px]',
+    span: 'lg:col-span-2 min-h-[240px] sm:min-h-[260px]', // wide card fills the row the STEM lab used to share
     icon: Trophy,
     badgeFeatures: ['Cricket', 'Basketball', 'Trained Coaches'],
     details: 'Cricket practice nets, a basketball court, badminton courts, and track and field training under trained physical education teachers.'
@@ -154,16 +140,6 @@ export default function FacilitiesPage({ onOpenAdmission }) {
             }`}
           >
             Academic Wings
-          </button>
-          <button
-            onClick={() => setActiveCategory('stem')}
-            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-              activeCategory === 'stem'
-                ? 'bg-[#0b2a63] text-white shadow-md'
-                : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-xs'
-            }`}
-          >
-            STEM &amp; Robotics
           </button>
           <button
             onClick={() => setActiveCategory('sports')}

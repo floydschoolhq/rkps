@@ -139,6 +139,9 @@ export const WHY_CHOOSE_TABS = [
     title: "A SCHOOL FAMILIES TRUST",
     desc: "Since 2004, RKPS has served families in Lal Kuan, Pratap Vihar, and across Ghaziabad. Parents and teachers stay in close touch through regular meetings and school events.",
     image: admissionsStudentsImg,
+    // Slide stays 7 s; its photos swap every 3.5 s.
+    images: [admissionsStudentsImg, "/photo/story-22.jpeg"],
+    slideMs: 7000,
     wide: true, // landscape photo: shown in a landscape frame so nothing is cropped
     stats: [
       { num: "15,000+", label: "Alumni", icon: "GraduationCap" },
@@ -155,6 +158,8 @@ export const WHY_CHOOSE_TABS = [
     title: "SPACES BUILT FOR LEARNING",
     desc: "Smart classrooms, science and computer labs, a well-stocked library, sports grounds, a yoga room, and activity rooms.",
     image: schoolBuildingImg,
+    images: [schoolBuildingImg, "/photo/story-21.jpeg"],
+    slideMs: 7000,
     stats: [
       { num: "11", label: "Facility Areas", icon: "Building2" },
       { num: "20,000+", label: "Library Books", icon: "BookOpen" },
@@ -170,6 +175,9 @@ export const WHY_CHOOSE_TABS = [
     title: "A FULL STUDENT LIFE",
     desc: "Students from Nursery to Class X study the full CBSE curriculum and take part in sports, martial arts, abacus, Vedic maths, music, and dance.",
     image: sportsExerciseImg,
+    // The team photo is shown whole ("contain") inside the same frame instead of being cropped.
+    images: [sportsExerciseImg, { src: "/photo/story-27.jpeg", contain: true }],
+    slideMs: 7000,
     stats: [
       { num: "13", label: "Classes (Nursery to Class X)", icon: "BookOpen" },
       { num: "2,500+", label: "Students", icon: "Users" },
@@ -184,7 +192,7 @@ export const LEARNING_STAGES = [
     id: "pre-primary",
     label: "Pre Primary",
     stageName: "Pre Primary Years",
-    ageRange: "Nursery, LKG & UKG • Ages 3–5",
+    ageRange: "Nursery, LKG & UKG",
     desc: "A gentle first step into school: phonics, numbers and social skills, learned through play.",
     btnText: "LEARN MORE ABOUT PRE PRIMARY",
     image: "/photo/story-17.jpeg"
@@ -193,7 +201,7 @@ export const LEARNING_STAGES = [
     id: "primary",
     label: "Primary",
     stageName: "Primary School",
-    ageRange: "Classes I to V • Ages 6–10",
+    ageRange: "Classes I to V",
     desc: "Strong basics in reading, writing and maths, with clear routines and regular updates to parents.",
     btnText: "LEARN MORE ABOUT PRIMARY SCHOOL",
     image: slide2Img
@@ -202,7 +210,7 @@ export const LEARNING_STAGES = [
     id: "middle",
     label: "Middle",
     stageName: "Middle School",
-    ageRange: "Classes VI to VIII • Ages 11–13",
+    ageRange: "Classes VI to VIII",
     desc: "Deeper subjects, hands-on lab work, and learning to study independently.",
     btnText: "LEARN MORE ABOUT MIDDLE SCHOOL",
     image: classroomSeniorImg
@@ -211,7 +219,7 @@ export const LEARNING_STAGES = [
     id: "secondary",
     label: "Secondary",
     stageName: "Secondary School",
-    ageRange: "Classes IX & X • Ages 14–16",
+    ageRange: "Classes IX & X",
     desc: "Focused preparation for the CBSE Class X board exams, with regular practice tests.",
     btnText: "LEARN MORE ABOUT SECONDARY SCHOOL",
     image: slide4Img
@@ -300,17 +308,17 @@ export const ALUMNI_TOPPERS = [
 export const PARENT_TESTIMONIALS = [
   {
     title: "Dr. Azad Alam Siddiqui",
-    role: "Father of Tabiyah Siddiqui (Class VIII A) & Ayesha Siddiqui (Class II B)",
+    role: "Father of Tabiyah (VIII A) & Ayesha (II B)",
     src: "/videos/parent-review-1.mp4"
   },
   {
-    title: "Kanika Pandey",
-    role: "Mother of Manika Pandey (Class VI A)",
+    title: "Mrs. Kanika Pandey",
+    role: "Mother of Manika (VI A)",
     src: "/videos/parent-review-2.mp4"
   },
   {
-    title: "Ratan Pal Singh",
-    role: "Father of Paarth Singh (Class VIII B)",
+    title: "Mr. Ratan Pal Singh",
+    role: "Father of Paarth (VIII B)",
     src: "/videos/parent-review-3.mp4"
   }
 ];
