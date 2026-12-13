@@ -3,12 +3,6 @@
  * Connects every page, hash anchor, PDF download, and modal from the complete RKPS site.
  */
 
-export const MENU_TOP_BAR = [
-  { label: 'School Information & Disclosures', to: '/mandatory-disclosure', icon: 'ShieldCheck' },
-  { label: "What's New", action: 'whats-new', icon: 'Bell' },
-  { label: 'Apply Online 2027–28', action: 'admission', icon: 'Sparkles' }
-];
-
 export const MAIN_MENU_CATEGORIES = [
   {
     id: 'about',

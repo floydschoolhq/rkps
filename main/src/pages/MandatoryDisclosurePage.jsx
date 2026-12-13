@@ -122,19 +122,7 @@ export default function MandatoryDisclosurePage() {
         title="School Information &"
         accent="Disclosures"
         subtitle="Information and documents published by Radha Krishna Public School, Ghaziabad, in the format prescribed by the Central Board of Secondary Education."
-      >
-        <div className="flex flex-wrap gap-2">
-          {SECTIONS.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className="px-4 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-[#faba28] hover:text-[#0b2a63] text-white border border-white/20 transition-colors"
-            >
-              {s.letter}. {s.title}
-            </a>
-          ))}
-        </div>
-      </PageHero>
+      />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
         <p className="flex items-center gap-2 text-xs text-slate-500 font-medium">

@@ -7,8 +7,6 @@ import {
   Menu,
   X,
   ChevronRight,
-  Bell,
-  ShieldCheck,
   Sparkles,
   GraduationCap,
   FileText,
@@ -20,7 +18,6 @@ import {
 } from 'lucide-react';
 import logoImg from '@assets/logo.jpg';
 import {
-  MENU_TOP_BAR,
   MAIN_MENU_CATEGORIES,
   MENU_BOTTOM_TILES,
   PORTAL_LINKS,
@@ -31,8 +28,6 @@ import {
 } from '../data/navigationData';
 
 const iconRegistry = {
-  Bell,
-  ShieldCheck,
   Sparkles,
   GraduationCap,
   FileText,
@@ -495,23 +490,6 @@ export default function Header({ onNavigateAction }) {
             <X className="w-5 h-5" />
           </button>
 
-          {/* Menu Top Bar (.menu-top-bar) */}
-          <div className="px-6 sm:px-12 pt-8 pb-5 pr-20 border-b border-white/10 flex flex-wrap items-center gap-4 sm:gap-7 relative z-10">
-            {MENU_TOP_BAR.map((item, idx) => {
-              const IconComp = iconRegistry[item.icon] || ShieldCheck;
-              return (
-                <button
-                  key={idx}
-                  onClick={() => triggerItem(item)}
-                  className="inline-flex items-center gap-2 text-xs font-extrabold tracking-widest uppercase text-white/90 hover:text-[#faba28] transition-colors duration-300 cursor-pointer"
-                >
-                  <IconComp className="w-4 h-4 text-[#faba28]" />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
           {/* DESKTOP: SAS 2-Column Split Interactive Navigation (lg+) */}
           <div className="hidden lg:grid lg:grid-cols-12 flex-1 relative overflow-hidden z-10">
             {/* Vertical Divider Hairline (Matching SAS ::before at ~52%) */}
@@ -555,7 +533,7 @@ export default function Header({ onNavigateAction }) {
             </nav>
 
             {/* Right Column: Level 2 Sub-Links (Crossfade + Subtle Slide Reveal) */}
-            <div className="col-span-6 py-8 pl-9 pr-10 overflow-y-auto">
+            <div className="col-span-6 py-8 pl-9 pr-20 overflow-y-auto">
               <div key={activeCategory.id} className="animate-sas-slide-right">
                 <div className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-[#faba28] mb-4">
                   {activeCategory.label}
@@ -584,7 +562,7 @@ export default function Header({ onNavigateAction }) {
           </div>
 
           {/* MOBILE / TABLET: SAS Smooth Accordion Menu (< lg) */}
-          <div className="lg:hidden flex-1 overflow-y-auto px-6 py-4 divide-y divide-white/10 relative z-10">
+          <div className="lg:hidden flex-1 overflow-y-auto px-6 pt-16 pb-4 divide-y divide-white/10 relative z-10">
             {MAIN_MENU_CATEGORIES.map((cat) => {
               const expanded = mobileExpandedId === cat.id;
               return (
