@@ -84,8 +84,7 @@ export const MENU_BOTTOM_TILES = [
 export const PORTAL_LINKS = [
   { label: 'Parent ERP Login', desc: 'Attendance, fees & report cards', action: 'erp-parent' },
   { label: 'Student Login Portal', desc: 'Assignments, syllabus & exams', action: 'erp-student' },
-  { label: 'Faculty & Staff Login', desc: 'Academic & SEVA dashboard', action: 'erp-staff' },
-  { label: 'Downloads & Disclosures', desc: 'Fee structure, CBSE syllabus & PDFs', to: '/downloads' }
+  { label: 'Faculty & Staff Login', desc: 'Academic & SEVA dashboard', action: 'erp-staff' }
 ];
 
 export const SEARCH_TOP_BAR = [

@@ -4,7 +4,6 @@ import slide2Img from '@assets/photos/play-area.webp';
 import sportsExerciseImg from '@assets/photos/sports-exercise.webp';
 import classroomSeniorImg from '@assets/photos/classroom-senior.webp';
 import slide4Img from '@assets/photos/trophy-winners.webp';
-import principalImg from '@assets/photos/principal-rupa-tyagi.webp';
 import directorImg from '@assets/photos/director.webp';
 import schoolBuildingImg from '@assets/photos/school-building.webp';
 import admissionsStudentsImg from '@assets/photos/students-smiling.webp';
@@ -123,7 +122,6 @@ export const WHY_CHOOSE_TABS = [
     kicker: "OUR EDUCATORS",
     title: "EXPERIENCED, CARING TEACHERS",
     desc: "Led by Principal Dr. Rupa Rani Tyagi, our teachers look after each child's studies and well-being, with close classroom guidance and regular training.",
-    image: principalImg, // poster shown until the video loads
     video: "/videos/lv_0_20261013064420.mp4",
     imagePosition: "50% 28%",
     stats: [

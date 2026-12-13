@@ -126,7 +126,7 @@ export default function WhyChooseRkps() {
             >
               {active.video ? (
                 <video
-                  // Large file: only fetched once this section is on screen; the photo shows until then.
+                  // Large file: only fetched once this section is on screen. No poster photo: video only.
                   src={inView ? active.video : undefined}
                   poster={active.image}
                   autoPlay
