@@ -5,7 +5,6 @@ import {
   ArrowRight,
   GraduationCap,
   FileText,
-  Compass,
   Calendar,
   ExternalLink
 } from 'lucide-react';
@@ -23,7 +22,6 @@ export default function WhatsNewDrawer({ isOpen, onClose, onNavigateAction }) {
   const quickActions = [
     { label: 'Admissions 2026–27', desc: 'Process, age criteria & seats', to: '/admissions', icon: GraduationCap },
     { label: 'Schedule a Campus Visit', desc: 'Book a guided campus tour', action: 'visit', icon: Calendar },
-    { label: 'Interactive Virtual Tour', desc: 'Take a look around our campus', action: 'virtual-tour', icon: Compass },
     { label: 'Fee Structure & Downloads', desc: 'CBSE syllabus, datesheets & PDFs', to: '/downloads', icon: FileText }
   ];
 

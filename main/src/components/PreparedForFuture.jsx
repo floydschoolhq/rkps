@@ -92,7 +92,7 @@ export default function PreparedForFuture() {
             {PARENT_TESTIMONIALS.map((item) => (
               <figure
                 key={item.src}
-                className="group relative rounded-2xl bg-[#071f4c] border border-slate-200 border-b-4 border-b-[#a22634] shadow-lg overflow-hidden transition-all duration-300 ease-sas hover:-translate-y-1 hover:shadow-2xl"
+                className="group relative flex flex-col rounded-2xl bg-[#071f4c] border border-slate-200 border-b-4 border-b-[#a22634] shadow-lg overflow-hidden transition-all duration-300 ease-sas hover:-translate-y-1 hover:shadow-2xl"
               >
                 <div className="relative aspect-[9/16] bg-black overflow-hidden">
                   <video
@@ -107,7 +107,7 @@ export default function PreparedForFuture() {
                   <button
                     type="button"
                     onClick={() => setActiveVideo(item)}
-                    aria-label={`Play ${item.title}`}
+                    aria-label={`Play review by ${item.title}`}
                     className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 cursor-pointer group/play"
                   >
                     <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#a22634] text-white flex items-center justify-center shadow-2xl ring-8 ring-white/20 transition-transform duration-300 group-hover/play:scale-110">
@@ -118,6 +118,17 @@ export default function PreparedForFuture() {
                     </span>
                   </button>
                 </div>
+
+                <figcaption className="px-4 py-3.5 text-left border-t border-white/10">
+                  <div className="font-bebas text-xl sm:text-2xl tracking-wide text-white leading-tight">
+                    {item.title}
+                  </div>
+                  {item.role && (
+                    <div className="mt-1 text-xs text-[#faba28] font-medium leading-snug">
+                      {item.role}
+                    </div>
+                  )}
+                </figcaption>
               </figure>
             ))}
           </div>

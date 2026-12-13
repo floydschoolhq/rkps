@@ -24,7 +24,6 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 import AdmissionModal from './components/modals/AdmissionModal';
 import VisitModal from './components/modals/VisitModal';
 import ErpLoginModal from './components/modals/ErpLoginModal';
-import VirtualTourModal from './components/modals/VirtualTourModal';
 
 function SubpageWrapper({ children }) {
   return (
@@ -42,7 +41,6 @@ function AppShell() {
   const [visitOpen, setVisitOpen] = useState(false);
   const [erpOpen, setErpOpen] = useState(false);
   const [erpRole, setErpRole] = useState('parent');
-  const [virtualTourOpen, setVirtualTourOpen] = useState(false);
   const [whatsNewOpen, setWhatsNewOpen] = useState(false);
 
   /**
@@ -60,9 +58,6 @@ function AppShell() {
             return;
           case 'visit':
             setVisitOpen(true);
-            return;
-          case 'virtual-tour':
-            setVirtualTourOpen(true);
             return;
           case 'erp-parent':
             setErpRole('parent');
@@ -177,7 +172,6 @@ function AppShell() {
               <SubpageWrapper>
                 <FacilitiesPage
                   onOpenAdmission={() => setAdmissionOpen(true)}
-                  onOpenVirtualTour={() => setVirtualTourOpen(true)}
                 />
               </SubpageWrapper>
             }
@@ -265,10 +259,6 @@ function AppShell() {
         initialRole={erpRole}
       />
 
-      <VirtualTourModal
-        isOpen={virtualTourOpen}
-        onClose={() => setVirtualTourOpen(false)}
-      />
     </div>
   );
 }

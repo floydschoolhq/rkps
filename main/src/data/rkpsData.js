@@ -6,7 +6,7 @@ import classroomSeniorImg from '@assets/photos/classroom-senior.webp';
 import slide4Img from '@assets/photos/trophy-winners.webp';
 import principalImg from '@assets/photos/principal-rupa-tyagi.webp';
 import directorImg from '@assets/photos/director.webp';
-import exteriorImg from '@assets/Radha Krishna Public School Exterior.webp';
+import schoolBuildingImg from '@assets/photos/school-building.webp';
 import admissionsStudentsImg from '@assets/photos/students-smiling.webp';
 import logoImg from '@assets/logo.jpg';
 import topper_anusha_pandey from '@assets/toppers/anusha-pandey.webp';
@@ -155,7 +155,7 @@ export const WHY_CHOOSE_TABS = [
     kicker: "OUR CAMPUS",
     title: "SPACES BUILT FOR LEARNING",
     desc: "Smart classrooms, science and computer labs, a well-stocked library, sports grounds, a yoga room, and activity rooms.",
-    image: exteriorImg,
+    image: schoolBuildingImg,
     stats: [
       { num: "11", label: "Facility Areas", icon: "Building2" },
       { num: "20,000+", label: "Library Books", icon: "BookOpen" },
@@ -298,11 +298,22 @@ export const ALUMNI_TOPPERS = [
 ];
 
 // Parent video reviews in /public/videos (portrait 9:16).
-// TODO: add each parent's name and their child's class once confirmed.
 export const PARENT_TESTIMONIALS = [
-  { title: "Parent Review 01", src: "/videos/parent-review-1.mp4" },
-  { title: "Parent Review 02", src: "/videos/parent-review-2.mp4" },
-  { title: "Parent Review 03", src: "/videos/parent-review-3.mp4" }
+  {
+    title: "Dr. Azad Alam Siddiqui",
+    role: "Father of Tabiyah Siddiqui (Class VIII A) & Ayesha Siddiqui (Class II B)",
+    src: "/videos/parent-review-1.mp4"
+  },
+  {
+    title: "Kanika Pandey",
+    role: "Mother of Manika Pandey (Class VI A)",
+    src: "/videos/parent-review-2.mp4"
+  },
+  {
+    title: "Ratan Pal Singh",
+    role: "Father of Paarth Singh (Class VIII B)",
+    src: "/videos/parent-review-3.mp4"
+  }
 ];
 
 // "What's your story?" photo grid: campus photos in /public/photo.

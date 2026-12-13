@@ -43,7 +43,7 @@ export default function Footer({ onNavigateAction }) {
         {/* 3-Column Institutional Layout (Exact match of SAS Page 17) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-slate-200">
           {/* Column 1: School Identity & Social Media */}
-          <div className="md:col-span-12 lg:col-span-4 flex flex-col items-start">
+          <div className="md:col-span-6 lg:col-span-7 flex flex-col items-start">
             <Link to="/" className="flex items-center gap-3 group">
               <img
                 src={logoImg}
@@ -107,7 +107,7 @@ export default function Footer({ onNavigateAction }) {
           </div>
 
           {/* Column 2: CONTACT */}
-          <div className="md:col-span-6 lg:col-span-4">
+          <div className="md:col-span-6 lg:col-span-5">
             <h4 className="font-bebas text-2xl text-[#0b2a63] tracking-wider uppercase mb-4">
               CONTACT
             </h4>
@@ -145,72 +145,6 @@ export default function Footer({ onNavigateAction }) {
                   <span>Directions & Enquiry Desk →</span>
                 </Link>
               </div>
-            </div>
-          </div>
-
-          {/* Column 3: QUICK LINKS (2 sub-columns covering EVERY page & portal) */}
-          <div className="md:col-span-6 lg:col-span-4">
-            <h4 className="font-bebas text-2xl text-[#0b2a63] tracking-wider uppercase mb-4">
-              QUICK LINKS
-            </h4>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-600">
-              <Link to="/admissions" className="hover:text-[#a22634] transition-colors">
-                Admissions 2026–27
-              </Link>
-              <Link to="/school-legacy" className="hover:text-[#a22634] transition-colors">
-                School Legacy
-              </Link>
-              <button
-                onClick={() => onNavigateAction({ action: 'admission' })}
-                className="text-left hover:text-[#a22634] transition-colors cursor-pointer"
-              >
-                Apply Online Now
-              </button>
-              <Link to="/vision-mission" className="hover:text-[#a22634] transition-colors">
-                Vision & Mission
-              </Link>
-              <button
-                onClick={() => onNavigateAction({ action: 'visit' })}
-                className="text-left hover:text-[#a22634] transition-colors cursor-pointer"
-              >
-                Schedule a Visit
-              </button>
-              <Link to="/directors-desk" className="hover:text-[#a22634] transition-colors">
-                Director's Desk
-              </Link>
-              <button
-                onClick={() => onNavigateAction({ action: 'virtual-tour' })}
-                className="text-left hover:text-[#a22634] transition-colors cursor-pointer"
-              >
-                Virtual Campus Tour
-              </button>
-              <Link to="/principals-desk" className="hover:text-[#a22634] transition-colors">
-                Principal's Desk
-              </Link>
-              <button
-                onClick={() => onNavigateAction({ action: 'erp-parent' })}
-                className="text-left hover:text-[#a22634] transition-colors cursor-pointer"
-              >
-                ERP & Parent Portal
-              </button>
-              <Link to="/facilities" className="hover:text-[#a22634] transition-colors">
-                Campus & Facilities
-              </Link>
-              <button
-                onClick={() => onNavigateAction({ action: 'erp-student' })}
-                className="text-left hover:text-[#a22634] transition-colors cursor-pointer"
-              >
-                Student & SEVA Portal
-              </button>
-              <Link to="/gallery" className="hover:text-[#a22634] transition-colors">
-                Photo Gallery
-              </Link>
-              <Link to="/downloads#curriculum" className="hover:text-[#a22634] transition-colors">
-                CBSE Curriculum
-              </Link>
-              <Link to="/mandatory-disclosure" className="hover:text-[#a22634] transition-colors">
-                School Information & Disclosures
-              </Link>
             </div>
           </div>
         </div>

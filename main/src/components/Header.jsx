@@ -204,7 +204,7 @@ export default function Header({ onNavigateAction }) {
               <button
                 onClick={() => setPortalsOpen((prev) => !prev)}
                 aria-expanded={portalsOpen}
-                className={`flex items-center gap-1.5 text-xs font-extrabold tracking-wider uppercase px-3.5 py-2 rounded-full transition-all duration-300 border cursor-pointer ${
+                className={`flex items-center gap-1.5 text-xs font-extrabold tracking-wider uppercase h-10 px-4 rounded-full transition-all duration-300 border cursor-pointer ${
                   solidHeader
                     ? 'border-slate-200 text-[#0b2a63] hover:bg-slate-50 hover:border-[#0b2a63]/40'
                     : 'border-white/35 text-white hover:bg-white/15'
@@ -245,7 +245,7 @@ export default function Header({ onNavigateAction }) {
                 setPortalsOpen(false);
                 setSearchOpen(true);
               }}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-full transition-all duration-300 border cursor-pointer ${
+              className={`flex items-center justify-center gap-1.5 h-10 w-10 lg:w-auto lg:px-4 rounded-full transition-all duration-300 border cursor-pointer ${
                 solidHeader
                   ? 'border-slate-200 text-[#0b2a63] hover:bg-slate-50 hover:border-[#0b2a63]/40'
                   : 'border-white/35 text-white hover:bg-white/15'
@@ -262,7 +262,7 @@ export default function Header({ onNavigateAction }) {
             {/* Quick Apply CTA */}
             <button
               onClick={() => triggerItem({ action: 'admission' })}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white text-xs font-extrabold uppercase tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 shadow-md cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white text-xs font-extrabold uppercase tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 shadow-md cursor-pointer"
             >
               <span>APPLY NOW</span>
             </button>
@@ -274,7 +274,7 @@ export default function Header({ onNavigateAction }) {
                 setPortalsOpen(false);
                 setMenuOpen(true);
               }}
-              className={`flex items-center gap-2.5 pl-1.5 sm:pl-3.5 pr-1.5 py-1.5 rounded-full border transition-all duration-300 cursor-pointer group ${
+              className={`flex items-center justify-center gap-3 h-10 w-10 sm:w-auto sm:pl-4 sm:pr-[3px] rounded-full border transition-all duration-300 cursor-pointer group ${
                 solidHeader
                   ? 'border-[#0b2a63] text-[#0b2a63] hover:bg-[#0b2a63]/5'
                   : 'border-white/45 text-white hover:bg-white/15'
@@ -282,8 +282,8 @@ export default function Header({ onNavigateAction }) {
               aria-label="Open Navigation Menu"
               aria-expanded={menuOpen}
             >
-              <span className="hidden sm:inline text-xs font-extrabold tracking-widest uppercase">MENU</span>
-              <span className="w-8 h-8 rounded-full bg-[#0b2a63] group-hover:bg-[#a22634] text-white flex items-center justify-center transition-colors duration-300">
+              <span className="hidden sm:inline text-xs font-extrabold tracking-widest uppercase leading-none">MENU</span>
+              <span className="w-8 h-8 shrink-0 rounded-full bg-[#0b2a63] group-hover:bg-[#a22634] text-white flex items-center justify-center transition-colors duration-300">
                 <Menu className="w-4 h-4" />
               </span>
             </button>
@@ -635,8 +635,8 @@ export default function Header({ onNavigateAction }) {
             })}
           </div>
 
-          {/* Menu Bottom Utility Bar: 4 Alternating Dark-Navy Tiles (Exact SAS .menu-bottom-bar) */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-white/10 shrink-0 relative z-10">
+          {/* Menu Bottom Utility Bar: 3 Alternating Dark-Navy Tiles (Exact SAS .menu-bottom-bar) */}
+          <div className="grid grid-cols-3 border-t border-white/10 shrink-0 relative z-10">
             {MENU_BOTTOM_TILES.map((tile, idx) => {
               const IconComp = iconRegistry[tile.icon] || GraduationCap;
               const tileBg = idx % 2 === 0 ? 'bg-[#092352]' : 'bg-[#071f4c]';

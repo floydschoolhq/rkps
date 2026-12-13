@@ -6,7 +6,7 @@ import { X } from 'lucide-react';
  * Plays with sound once opened (the click that opened it counts as the user gesture).
  * Escape, the close button, or a click on the backdrop closes it.
  *
- * @param {{ src: string, poster?: string, title: string } | null} video
+ * @param {{ src: string, poster?: string, title: string, role?: string } | null} video
  */
 export default function VideoModal({ video, onClose }) {
   const closeRef = useRef(null);
@@ -54,6 +54,9 @@ export default function VideoModal({ video, onClose }) {
           className="w-full max-h-[80vh] aspect-[9/16] object-cover rounded-2xl bg-black shadow-2xl"
         />
         <p className="mt-3 text-center font-bebas text-xl tracking-wider uppercase text-white/90">{video.title}</p>
+        {video.role && (
+          <p className="mt-0.5 text-center text-xs sm:text-sm text-[#faba28] font-medium">{video.role}</p>
+        )}
       </div>
     </div>
   );

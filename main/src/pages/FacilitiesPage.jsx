@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Building2, BookOpen, Trophy, Cpu, Music, ShieldCheck, CheckCircle2, 
-  ArrowRight, ArrowUpRight, X, Compass, ChevronRight
+  ArrowRight, ArrowUpRight, X, ChevronRight
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -100,7 +100,7 @@ const facilityBentoItems = [
   }
 ];
 
-export default function FacilitiesPage({ onOpenAdmission, onOpenVirtualTour }) {
+export default function FacilitiesPage({ onOpenAdmission }) {
   const [selectedFacility, setSelectedFacility] = useState(null);
   const [activeCategory, setActiveCategory] = useState('all');
   useBodyScrollLock(!!selectedFacility);
@@ -298,16 +298,6 @@ export default function FacilitiesPage({ onOpenAdmission, onOpenVirtualTour }) {
               >
                 Schedule Guided Tour
               </Link>
-
-              {onOpenVirtualTour && (
-                <button
-                  onClick={onOpenVirtualTour}
-                  className="font-bebas px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-base sm:text-lg uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer"
-                >
-                  <Compass className="w-4 h-4 text-[#faba28]" />
-                  <span>360° Virtual Tour</span>
-                </button>
-              )}
             </div>
 
           </div>

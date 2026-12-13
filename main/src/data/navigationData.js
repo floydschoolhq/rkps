@@ -37,17 +37,6 @@ export const MAIN_MENU_CATEGORIES = [
     ]
   },
   {
-    id: 'academics',
-    label: 'Academics',
-    to: '/#stages',
-    subLinks: [
-      { label: 'Learning at Every Stage', to: '/#stages' },
-      { label: 'Age & Class Eligibility', to: '/admissions#eligibility' },
-      { label: 'CBSE Curriculum & Syllabus', to: '/downloads#curriculum' },
-      { label: 'Exam Datesheet & Schedules', to: '/downloads#datesheet' }
-    ]
-  },
-  {
     id: 'facilities',
     label: 'Facilities',
     to: '/facilities',
@@ -57,8 +46,7 @@ export const MAIN_MENU_CATEGORIES = [
       { label: 'Science, AI & Robotics Labs', to: '/facilities#labs' },
       { label: 'Grand Central Knowledge Library', to: '/facilities#library' },
       { label: 'Sports Grounds', to: '/facilities#ground' },
-      { label: 'Campus Photo & Video Gallery', to: '/gallery' },
-      { label: 'Interactive Virtual Campus Tour', action: 'virtual-tour' }
+      { label: 'Campus Photo & Video Gallery', to: '/gallery' }
     ]
   },
   {
@@ -90,8 +78,7 @@ export const MAIN_MENU_CATEGORIES = [
 
 export const MENU_BOTTOM_TILES = [
   { label: 'Admissions', to: '/admissions', icon: 'GraduationCap' },
-  { label: 'Downloads', to: '/downloads', icon: 'FileText' },
-  { label: 'Virtual Tour', action: 'virtual-tour', icon: 'Compass' },
+  { label: 'Schedule a Visit', action: 'visit', icon: 'Calendar' },
   { label: 'Contact Us', to: '/contact', icon: 'MapPin' }
 ];
 
@@ -104,7 +91,6 @@ export const PORTAL_LINKS = [
 
 export const SEARCH_TOP_BAR = [
   { label: 'Admissions 2026–27', to: '/admissions', icon: 'GraduationCap' },
-  { label: 'Virtual Tour', action: 'virtual-tour', icon: 'Compass' },
   { label: 'Schedule a Visit', action: 'visit', icon: 'Calendar' },
   { label: 'Apply Now', action: 'admission', icon: 'Sparkles' }
 ];
@@ -147,7 +133,6 @@ export const SEARCH_INDEX = [
   { title: 'Science, AI & Robotics Tinkering Labs', category: 'Facilities', keywords: 'science physics chemistry biology ai robotics atal tinkering lab stem', to: '/facilities#labs' },
   { title: 'Grand Central Knowledge Library', category: 'Facilities', keywords: 'library books kindle reading periodicals volumes', to: '/facilities#library' },
   { title: 'Sports Grounds', category: 'Facilities', keywords: 'sports cricket basketball football taekwondo yoga ground athletics', to: '/facilities#ground' },
-  { title: 'Interactive Virtual Campus Tour', category: 'Action', keywords: 'virtual tour 360 campus spots photos', action: 'virtual-tour' },
   { title: 'Academic Downloads & Mandatory Disclosure', category: 'Downloads', keywords: 'downloads pdf syllabus curriculum datesheet mandatory disclosure cbse', to: '/downloads' },
   { title: 'CBSE Curriculum & Syllabus', category: 'Downloads', keywords: 'cbse curriculum syllabus class x secondary middle primary', to: '/downloads#curriculum' },
   { title: 'School Information & Disclosures', category: 'About', keywords: 'school information disclosures mandatory public disclosure cbse affiliation appendix ix documents result staff infrastructure', to: '/mandatory-disclosure' },

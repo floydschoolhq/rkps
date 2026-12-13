@@ -46,7 +46,7 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
                   Principal, Radha Krishna Public School
                 </p>
                 <p className="text-xs text-slate-500 font-medium pt-1">
-                  Ph.D. • 22+ Years of Teaching Experience
+                  M.A., B.Ed., Ph.D. (English) • 22+ Years of Teaching Experience
                 </p>
               </div>
 
@@ -139,6 +139,9 @@ export default function PrincipalsDeskPage({ onOpenAdmission }) {
                 </p>
                 <p className="text-xs text-slate-500 font-medium">
                   Principal, Radha Krishna Public School, Ghaziabad
+                </p>
+                <p className="text-xs text-slate-500 font-medium">
+                  M.A., B.Ed., Ph.D. (English)
                 </p>
               </div>
 

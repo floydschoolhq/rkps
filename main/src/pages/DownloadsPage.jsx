@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Download, FileText, CalendarDays, BookOpen, Clock, CheckCircle2, FileCheck, Search, Filter, ExternalLink, Eye, CreditCard } from 'lucide-react';
+import {
+  Download, FileText, CalendarDays, BookOpen, Search, Eye, CreditCard, ArrowRight, X
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import feeStructurePdf from '@assets/SCAN_20261009_082427092.pdf';
 import PageHero from '../components/ui/PageHero';
@@ -7,385 +9,338 @@ import PageHero from '../components/ui/PageHero';
 const curriculumDownloads = [
   {
     id: 'curr-3',
-    title: 'Secondary School (Class IX & X) CBSE Board Curriculum',
-    category: 'Secondary (IX-X)',
+    title: 'Secondary (Class IX & X) CBSE Curriculum',
     grade: 'Class 9 & 10',
-    subjects: 'English Language & Lit, Hindi Course A, Mathematics Standard/Basic, Science, Social Science, IT',
-    year: '2026–27',
-    date: 'Academic Year 2026–27',
-    desc: 'Comprehensive annual syllabus, internal assessment bifurcation, periodic tests, and portfolio work.'
+    subjects: 'English Language & Literature, Hindi Course A, Mathematics (Standard/Basic), Science, Social Science, IT',
+    desc: 'Annual syllabus, internal assessment split, periodic tests and portfolio work.'
   },
   {
     id: 'curr-4',
-    title: 'Middle Wing (Class VI to VIII) Integrated Academic Blueprint',
-    category: 'Middle Wing (VI-VIII)',
-    grade: 'Class 6 - 8',
+    title: 'Middle Wing (Class VI to VIII) Academic Plan',
+    grade: 'Class 6 – 8',
     subjects: 'English, Hindi, Sanskrit, Mathematics, Integrated Science, Social Science, Computer Science',
-    year: '2026–27',
-    date: 'Academic Year 2026–27',
-    desc: 'Competency-based learning modules aligned with CBSE curriculum guidelines.'
+    desc: 'Competency-based learning modules aligned with CBSE guidelines.'
   },
   {
     id: 'curr-5',
-    title: 'Primary Wing (Class I to V) Experiential Curriculum Guide',
-    category: 'Primary Wing (I-V)',
-    grade: 'Class 1 - 5',
+    title: 'Primary Wing (Class I to V) Curriculum Guide',
+    grade: 'Class 1 – 5',
     subjects: 'Foundational Literacy, Numeracy, EVS, General Awareness, Visual Arts, Music & Physical Fitness',
-    year: '2026–27',
-    date: 'Academic Year 2026–27',
-    desc: 'Activity-based foundational curriculum focusing on language skills, numeracy, and creative expression.'
+    desc: 'Activity-based curriculum focused on language, numeracy and creative expression.'
   },
   {
     id: 'curr-6',
-    title: 'Foundational Stage (Nursery, LKG, UKG) Early Learning Framework',
-    category: 'Early Years',
-    grade: 'Nursery - UKG',
+    title: 'Foundational Stage (Nursery, LKG, UKG) Framework',
+    grade: 'Nursery – UKG',
     subjects: 'Phonics, Sensory Discovery, Motor Development, Play Activities, Social Readiness',
-    year: '2026–27',
-    date: 'Academic Year 2026–27',
-    desc: 'Activity-based non-formal syllabus following early childhood education standards.'
+    desc: 'Play-based early learning following early childhood education standards.'
   }
 ];
 
 const datesheetDownloads = [
   {
     id: 'date-1',
-    title: 'Annual Board Examination Schedule 2026 (Class X)',
-    category: 'CBSE Board Examinations',
+    title: 'Board Examination Schedule (Class X)',
+    category: 'CBSE Board',
+    session: '2025–26',
     period: 'February – April 2026',
-    timing: '10:30 AM – 01:30 PM (Morning Shift)',
-    status: 'Official Schedule',
-    desc: 'Official CBSE date sheet for the All India Secondary School Examination (AISSE), Class X.'
+    timing: '10:30 AM – 1:30 PM'
   },
   {
     id: 'date-2',
-    title: 'Annual Final Term Examinations Timetable (Class IX)',
-    category: 'Internal Assessment',
+    title: 'Annual Final Term Examinations (Class IX)',
+    category: 'Internal',
+    session: '2025–26',
     period: 'February – March 2026',
-    timing: '09:00 AM – 12:15 PM',
-    status: 'Active Schedule',
-    desc: 'Comprehensive datesheet, preparatory leave details, and subject-wise reporting instructions.'
+    timing: '9:00 AM – 12:15 PM'
   },
   {
     id: 'date-3',
-    title: 'Periodic Test Evaluation Schedule (Class I to VIII)',
-    category: 'Periodic Assessments',
+    title: 'Periodic Test Schedule (Class I to VIII)',
+    category: 'Periodic Test',
+    session: '2025–26',
     period: 'Dec 2025 – Jan 2026',
-    timing: '08:30 AM – 11:30 AM',
-    status: 'Active Schedule',
-    desc: 'Mid-session unit test evaluation schedule and syllabus coverage outline for primary & middle wings.'
+    timing: '8:30 AM – 11:30 AM'
   },
   {
     id: 'date-5',
-    title: 'School Academic Calendar & Gazetted Holidays List 2026–27',
-    category: 'Annual Calendar',
-    period: 'Academic Session 2026–27',
-    timing: 'Full Session Schedule',
-    status: 'Annual Schedule',
-    desc: 'Complete annual almanac highlighting term breaks, inter-school activities, PTM dates, and vacations.'
+    title: 'Academic Calendar & Holidays List',
+    category: 'Calendar',
+    session: '2026–27',
+    period: 'Full academic session',
+    timing: 'Term breaks, PTMs & vacations'
   }
 ];
+
+const TABS = [
+  { id: 'all', label: 'All', icon: FileText },
+  { id: 'fee', label: 'Fee Structure', icon: CreditCard },
+  { id: 'curriculum', label: 'Curriculum', icon: BookOpen },
+  { id: 'datesheet', label: 'Datesheets', icon: CalendarDays }
+];
+
+function SectionHeading({ icon: Icon, kicker, title, count }) {
+  return (
+    <div className="flex items-end justify-between gap-4 mb-5">
+      <div>
+        <div className="flex items-center gap-2 text-[#a22634] text-xs font-bold uppercase tracking-widest">
+          <Icon className="w-4 h-4" />
+          <span>{kicker}</span>
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0b2a63] heading-serif mt-1">{title}</h2>
+      </div>
+      {count != null && (
+        <span className="text-xs font-semibold text-slate-500 shrink-0">
+          {count} {count === 1 ? 'document' : 'documents'}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function RequestLink() {
+  return (
+    <Link
+      to="/contact"
+      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0b2a63] hover:text-[#a22634] transition-colors whitespace-nowrap group"
+    >
+      <span>Request a copy</span>
+      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+    </Link>
+  );
+}
 
 export default function DownloadsPage({ onOpenAdmission }) {
   const [activeTab, setActiveTab] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredCurriculum = curriculumDownloads.filter(c =>
-    c.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    c.subjects.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    c.grade.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const q = searchQuery.trim().toLowerCase();
+  const matches = (...fields) => !q || fields.some((f) => f.toLowerCase().includes(q));
 
-  const filteredDatesheets = datesheetDownloads.filter(d =>
-    d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    d.category.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredCurriculum = curriculumDownloads.filter((c) => matches(c.title, c.subjects, c.grade));
+  const filteredDatesheets = datesheetDownloads.filter((d) => matches(d.title, d.category, d.period));
+  const feeMatches = matches('fee structure fees tuition payment 2026–27');
+
+  const show = (tab) => activeTab === 'all' || activeTab === tab;
+  const showFee = show('fee') && feeMatches;
+  const showCurriculum = show('curriculum') && filteredCurriculum.length > 0;
+  const showDatesheets = show('datesheet') && filteredDatesheets.length > 0;
+  const nothingFound = !showFee && !showCurriculum && !showDatesheets;
+
+  const counts = {
+    all: curriculumDownloads.length + datesheetDownloads.length + 1,
+    fee: 1,
+    curriculum: curriculumDownloads.length,
+    datesheet: datesheetDownloads.length
+  };
 
   return (
     <div className="bg-slate-50 text-slate-800 min-h-screen">
-      {/* 1. Page header (shared homepage-style hero) */}
       <PageHero
         crumbs={[{ label: 'Academics' }, { label: 'Downloads' }]}
         kicker="Academic Guidelines & Schedules"
         title="Curriculum &"
         accent="Datesheets"
-        subtitle="Access official CBSE syllabi, course blueprints, examination schedules, and academic calendars for Radha Krishna Public School."
-      >
-          {/* Quick Filter Navigation Buttons */}
-          <div className="flex flex-wrap items-center justify-start gap-3 mt-8">
-            <button
-              onClick={() => setActiveTab('all')}
-              className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'all'
-                  ? 'bg-[#faba28] text-[#0b2a63] shadow-md scale-105'
-                  : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
-              }`}
-            >
-              All Documents
-            </button>
-            <a
-              href="#curriculum"
-              onClick={() => setActiveTab('curriculum')}
-              className={`px-5 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                activeTab === 'curriculum'
-                  ? 'bg-[#faba28] text-[#0b2a63] shadow-md scale-105'
-                  : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Curriculum ({curriculumDownloads.length})</span>
-            </a>
-            <a
-              href="#datesheet"
-              onClick={() => setActiveTab('datesheet')}
-              className={`px-5 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                activeTab === 'datesheet'
-                  ? 'bg-[#faba28] text-[#0b2a63] shadow-md scale-105'
-                  : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
-              }`}
-            >
-              <CalendarDays className="w-3.5 h-3.5" />
-              <span>Datesheets ({datesheetDownloads.length})</span>
-            </a>
-            <a
-              href="#fee-structure"
-              onClick={() => setActiveTab('fee')}
-              className={`px-5 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                activeTab === 'fee'
-                  ? 'bg-[#faba28] text-[#0b2a63] shadow-md scale-105'
-                  : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
-              }`}
-            >
-              <CreditCard className="w-3.5 h-3.5" />
-              <span>Fee Structure (2026–27)</span>
-            </a>
-          </div>
-      </PageHero>
+        subtitle="Fee structure, CBSE syllabi, examination schedules and the academic calendar for Radha Krishna Public School."
+      />
 
-      {/* 2. Search & Controls Bar */}
-      <section className="py-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
-        <div className="bg-white p-4 rounded-2xl shadow-lg border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="relative w-full sm:w-96">
+      {/* Toolbar: category tabs + search */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20">
+        <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-2 flex flex-col md:flex-row md:items-center gap-2">
+          <div role="tablist" aria-label="Document categories" className="flex gap-1 overflow-x-auto">
+            {TABS.map(({ id, label, icon: Icon }) => {
+              const active = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveTab(id)}
+                  className={`flex items-center gap-2 h-10 px-4 rounded-xl text-sm font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                    active ? 'bg-[#0b2a63] text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-[#0b2a63]'
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span>{label}</span>
+                  <span className={`text-[11px] font-bold ${active ? 'text-[#faba28]' : 'text-slate-400'}`}>
+                    {counts[id]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative md:ml-auto md:w-72">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
-              type="text"
-              placeholder="Search by class, subject, or exam..."
+              type="search"
+              placeholder="Search class, subject or exam"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1d4fa8] focus:bg-white transition-all"
+              className="w-full h-10 pl-10 pr-9 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1d4fa8] focus:bg-white transition-all"
             />
-          </div>
-
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
-            <Filter className="w-3.5 h-3.5 text-[#1d4fa8]" />
-            <span>Academic Session: <strong className="text-[#0b2a63] font-extrabold">2026–27</strong></span>
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-[#0b2a63] hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* Featured Official Fee Structure Card */}
-      {(activeTab === 'all' || activeTab === 'fee') && (
-        <section id="fee-structure" className="scroll-mt-28 py-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-[#071f4c] via-[#0b2a63] to-[#071f4c] rounded-3xl p-6 sm:p-8 text-white border border-[#faba28]/30 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-[#faba28]/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-              <div className="space-y-2 max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#faba28]/20 text-[#faba28] text-xs font-bold uppercase tracking-wider border border-[#faba28]/30">
-                  <CreditCard className="w-3.5 h-3.5 text-[#faba28]" />
-                  <span>Official Circular • Academic Session 2026–27</span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold heading-serif text-white">
-                  Radha Krishna Public School Fee Structure (2026–27)
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
-                  Official certified fee schedule covering Nursery to Class X, payment timelines, and admission criteria.
-                </p>
-                <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-300">
-                  <span className="flex items-center gap-1 font-semibold text-emerald-400">
-                    <CheckCircle2 className="w-4 h-4" /> Official Scanned Circular
-                  </span>
-                  <span>•</span>
-                  <span>Format: PDF (526 KB)</span>
-                  <span>•</span>
-                  <span>Approved by School Management</span>
-                </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+        {/* Fee structure (featured, the one downloadable document) */}
+        {showFee && (
+          <section id="fee-structure" className="scroll-mt-28">
+            <SectionHeading icon={CreditCard} kicker="Session 2026–27" title="Fee Structure" />
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
+              <div className="w-14 h-14 shrink-0 rounded-xl bg-[#a22634]/10 text-[#a22634] flex items-center justify-center">
+                <FileText className="w-7 h-7" />
               </div>
-
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full md:w-auto">
+              <div className="flex-1 min-w-0">
+                <h3 className="text-lg font-bold text-[#0b2a63] heading-serif">
+                  Fee Structure 2026–27 (Nursery to Class X)
+                </h3>
+                <p className="text-sm text-slate-600 mt-1">
+                  Official fee schedule with payment timelines and admission charges.
+                </p>
+                <p className="text-xs text-slate-400 mt-2 font-medium">PDF · 526 KB · Scanned circular</p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
                 <a
                   href={feeStructurePdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all border border-white/20 flex items-center justify-center gap-2 flex-1 sm:flex-initial"
+                  className="h-11 px-4 rounded-xl border border-slate-200 text-[#0b2a63] text-sm font-bold hover:bg-slate-50 transition-colors flex items-center gap-2"
                 >
-                  <Eye className="w-4 h-4 text-[#faba28]" />
+                  <Eye className="w-4 h-4" />
                   <span>Preview</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
                 </a>
                 <a
                   href={feeStructurePdf}
                   download="RKPS_Fee_Structure_2026-27.pdf"
-                  className="font-bebas px-6 py-3 rounded-full bg-[#faba28] hover:bg-[#faba28] text-[#0b2a63] text-base sm:text-lg uppercase tracking-wider transition-all shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center gap-2 flex-1 sm:flex-initial"
+                  className="h-11 px-5 rounded-xl bg-[#faba28] hover:brightness-95 text-[#0b2a63] text-sm font-extrabold transition-all flex items-center gap-2 shadow-sm"
                 >
-                  <Download className="w-4 h-4 text-[#0b2a63]" />
-                  <span>Download PDF</span>
+                  <Download className="w-4 h-4" />
+                  <span>Download</span>
                 </a>
               </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      {/* 3. Curriculum Section */}
-      {(activeTab === 'all' || activeTab === 'curriculum') && (
-        <section id="curriculum" className="scroll-mt-28 py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-200">
-            <div>
-              <div className="flex items-center gap-2 text-[#a22634] text-xs font-bold uppercase tracking-widest">
-                <BookOpen className="w-4 h-4 text-[#a22634]" />
-                <span>Academic Blueprints</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0b2a63] heading-serif mt-1">
-                Curriculum &amp; Syllabi
-              </h2>
-            </div>
-            <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-[#0b2a63]/5 text-[#0b2a63] text-xs font-bold border border-[#0b2a63]/20">
-              CBSE Affiliated Pedagogy
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filteredCurriculum.map((item) => (
-              <div
-                key={item.id}
-                className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-md hover:shadow-xl transition-all relative overflow-hidden group flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#0b2a63] bg-[#0b2a63]/5 px-2.5 py-1 rounded-full border border-[#0b2a63]/20">
-                      {item.grade}
-                    </span>
-                    <span className="text-[10px] font-semibold text-slate-500">
-                      Session 2026–27
-                    </span>
-                  </div>
-
-                  <h3 className="text-base sm:text-lg font-bold text-[#0b2a63] heading-serif mb-2 group-hover:text-[#a22634] transition-colors">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-xs text-slate-600 leading-relaxed font-medium mb-3">
-                    {item.desc}
-                  </p>
-
-                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-[11px] text-slate-600 font-medium mb-4">
-                    <strong className="text-slate-800">Key Subjects:</strong> {item.subjects}
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-500 font-medium">
-                    {item.date}
+        {/* Curriculum */}
+        {showCurriculum && (
+          <section id="curriculum" className="scroll-mt-28">
+            <SectionHeading
+              icon={BookOpen}
+              kicker="CBSE · Session 2026–27"
+              title="Curriculum & Syllabi"
+              count={filteredCurriculum.length}
+            />
+            <ul className="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100 overflow-hidden">
+              {filteredCurriculum.map((item) => (
+                <li key={item.id} className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-4 hover:bg-slate-50/60 transition-colors">
+                  <span className="sm:w-32 shrink-0 text-xs font-bold uppercase tracking-wider text-[#0b2a63] sm:pt-1">
+                    {item.grade}
                   </span>
-                  <span className="text-[11px] text-[#0b2a63] font-semibold bg-[#0b2a63]/5 px-2.5 py-1 rounded-md border border-[#0b2a63]/10 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1d4fa8]" />
-                    <span>CBSE Aligned</span>
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 4. Datesheet Section */}
-      {(activeTab === 'all' || activeTab === 'datesheet') && (
-        <section id="datesheet" className="scroll-mt-28 py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-200">
-            <div>
-              <div className="flex items-center gap-2 text-[#a22634] text-xs font-bold uppercase tracking-widest">
-                <CalendarDays className="w-4 h-4 text-[#a22634]" />
-                <span>Examination Schedules</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0b2a63] heading-serif mt-1">
-                Datesheets &amp; Examination Timetables
-              </h2>
-            </div>
-            <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-[#a22634]/5 text-[#a22634] text-xs font-bold border border-[#a22634]/25">
-              Session 2025–26 &amp; 2026–27
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredDatesheets.map((item) => (
-              <div
-                key={item.id}
-                className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-md hover:shadow-xl transition-all relative overflow-hidden group flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#a22634] bg-[#a22634]/5 px-2.5 py-1 rounded-full border border-[#a22634]/25">
-                      {item.category}
-                    </span>
-                    <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                      {item.status}
-                    </span>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-base font-bold text-[#0b2a63]">{item.title}</h3>
+                    <p className="text-sm text-slate-600 mt-1">{item.desc}</p>
+                    <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                      <span className="font-semibold text-slate-700">Subjects:</span> {item.subjects}
+                    </p>
                   </div>
+                  <div className="shrink-0 sm:pt-1">
+                    <RequestLink />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-                  <h3 className="text-base font-bold text-[#0b2a63] heading-serif mb-2 group-hover:text-[#a22634] transition-colors">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-xs text-slate-600 leading-relaxed font-medium mb-4">
-                    {item.desc}
-                  </p>
-
-                  <div className="space-y-1.5 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 mb-4">
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 text-[#a22634] shrink-0" />
-                      <span className="text-[11px] font-medium"><strong>Period:</strong> {item.period}</span>
+        {/* Datesheets */}
+        {showDatesheets && (
+          <section id="datesheet" className="scroll-mt-28">
+            <SectionHeading
+              icon={CalendarDays}
+              kicker="Examination Schedules"
+              title="Datesheets & Calendar"
+              count={filteredDatesheets.length}
+            />
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              {/* Column headers (desktop) */}
+              <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-3 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="col-span-5">Schedule</span>
+                <span className="col-span-3">Period</span>
+                <span className="col-span-2">Timing</span>
+                <span className="col-span-2 text-right">Copy</span>
+              </div>
+              <ul className="divide-y divide-slate-100">
+                {filteredDatesheets.map((item) => (
+                  <li
+                    key={item.id}
+                    className="px-5 sm:px-6 py-4 grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-4 md:items-center hover:bg-slate-50/60 transition-colors"
+                  >
+                    <div className="md:col-span-5">
+                      <h3 className="text-sm sm:text-base font-bold text-[#0b2a63]">{item.title}</h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        {item.category} · Session {item.session}
+                      </p>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <FileText className="w-3.5 h-3.5 text-[#a22634] shrink-0" />
-                      <span className="text-[11px] font-medium"><strong>Shift:</strong> {item.timing}</span>
+                    <span className="md:col-span-3 text-sm text-slate-700">{item.period}</span>
+                    <span className="md:col-span-2 text-sm text-slate-500">{item.timing}</span>
+                    <div className="md:col-span-2 md:text-right pt-1 md:pt-0">
+                      <RequestLink />
                     </div>
-                  </div>
-                </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-500 font-medium">
-                    Session 2025–26
-                  </span>
-                  <span className="text-[11px] text-[#a22634] font-semibold bg-[#a22634]/5 px-2.5 py-1 rounded-md border border-[#a22634]/25 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#a22634]" />
-                    <span>Official Circular</span>
-                  </span>
-                </div>
-              </div>
-            ))}
+        {nothingFound && (
+          <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+            <Search className="w-8 h-8 mx-auto text-slate-300" />
+            <p className="mt-3 text-sm font-semibold text-slate-700">No documents match “{searchQuery}”.</p>
+            <button
+              onClick={() => {
+                setSearchQuery('');
+                setActiveTab('all');
+              }}
+              className="mt-3 text-sm font-bold text-[#a22634] hover:underline cursor-pointer"
+            >
+              Clear search
+            </button>
           </div>
-        </section>
-      )}
+        )}
+      </div>
 
-      {/* 5. Examination Helpline Callout */}
-      <section className="py-14 bg-gradient-to-r from-[#0b2a63] via-[#0b2a63] to-[#0b2a63] text-white text-center">
-        <div className="max-w-4xl mx-auto px-4">
+      {/* Helpline callout */}
+      <section className="py-14 bg-[#0b2a63] text-white text-center">
+        <div className="max-w-3xl mx-auto px-4">
           <h2 className="text-2xl sm:text-3xl font-black heading-serif mb-3">
-            Have Questions Regarding Syllabi or Datesheets?
+            Questions About Syllabi or Datesheets?
           </h2>
-          <p className="text-xs sm:text-sm text-slate-200 max-w-2xl mx-auto mb-6 font-medium">
-            Our academic coordinators and examination desk are available during school hours (8:00 AM – 3:00 PM) to assist parents and students.
+          <p className="text-sm text-slate-200 max-w-xl mx-auto mb-6">
+            Our academic coordinators and examination desk are available during school hours (8:00 AM – 3:00 PM).
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/contact"
-              className="font-bebas px-6 py-2.5 rounded-full bg-[#faba28] hover:bg-[#faba28] text-[#0b2a63] text-base sm:text-lg uppercase tracking-wider transition-all shadow-lg hover:scale-105 cursor-pointer"
+              className="font-bebas px-6 py-2.5 rounded-full bg-[#faba28] text-[#0b2a63] text-lg uppercase tracking-wider transition-all shadow-lg hover:scale-105 cursor-pointer"
             >
               Contact Examination Desk
             </Link>
             <button
               onClick={onOpenAdmission}
-              className="font-bebas px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-base sm:text-lg uppercase tracking-wider transition-all cursor-pointer"
+              className="font-bebas px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-lg uppercase tracking-wider transition-all cursor-pointer"
             >
               Apply for Admission 2026–27
             </button>
