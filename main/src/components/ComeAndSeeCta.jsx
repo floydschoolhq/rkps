@@ -87,7 +87,7 @@ export default function ComeAndSeeCta({ onOpenAdmission, onOpenVisit }) {
         >
           <div className="text-center mb-6">
             <h3 className="font-bebas text-2xl sm:text-3xl text-[#0b2a63] tracking-wide uppercase">
-              QUICK ADMISSION ENQUIRY (2026–27)
+              QUICK ADMISSION ENQUIRY (2027–28)
             </h3>
             <p className="text-xs text-slate-500">
               Send us your details and our admissions office will call you back within 24 hours.

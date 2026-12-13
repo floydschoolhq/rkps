@@ -29,7 +29,7 @@ export default function AdmissionModal({ isOpen, onClose }) {
     e.preventDefault();
     const subject = encodeURIComponent(`Online Admission Form: ${form.name} (${form.grade})`);
     const body = encodeURIComponent(
-      `ADMISSION APPLICATION 2026-27\n\n` +
+      `ADMISSION APPLICATION 2027-28\n\n` +
       `Student Name: ${form.name}\n` +
       `Grade/Class: ${form.grade}\n` +
       `Parent/Guardian Name: ${form.parent}\n` +
@@ -67,7 +67,7 @@ export default function AdmissionModal({ isOpen, onClose }) {
             <GraduationCap className="w-6 h-6" />
           </div>
           <h3 className="font-bebas text-3xl sm:text-4xl text-[#0b2a63] tracking-wider uppercase leading-none">
-            ADMISSION APPLICATION 2026–27
+            ADMISSION APPLICATION 2027–28
           </h3>
           <p className="mt-1 text-xs text-slate-500">
             Radha Krishna Public School • CBSE Affiliated #2132212

@@ -20,7 +20,7 @@ export default function WhatsNewDrawer({ isOpen, onClose, onNavigateAction }) {
   }, [isOpen, onClose]);
 
   const quickActions = [
-    { label: 'Admissions 2026–27', desc: 'Process, age criteria & seats', to: '/admissions', icon: GraduationCap },
+    { label: 'Admissions 2027–28', desc: 'Process, age criteria & seats', to: '/admissions', icon: GraduationCap },
     { label: 'Schedule a Campus Visit', desc: 'Book a guided campus tour', action: 'visit', icon: Calendar },
     { label: 'Fee Structure & Downloads', desc: 'CBSE syllabus, datesheets & PDFs', to: '/downloads', icon: FileText }
   ];
@@ -29,7 +29,7 @@ export default function WhatsNewDrawer({ isOpen, onClose, onNavigateAction }) {
     {
       date: 'Nov 2026',
       tag: 'Admissions',
-      title: 'Admissions Open for Session 2026–27 (Nursery to Class X)',
+      title: 'Admissions Open for Session 2027–28 (Nursery to Class X)',
       desc: 'Limited seats in Pre-Primary, Primary, Middle, and Secondary classes.',
       to: '/admissions'
     },
@@ -168,7 +168,7 @@ export default function WhatsNewDrawer({ isOpen, onClose, onNavigateAction }) {
             onClick={() => handleItemClick({ action: 'admission' })}
             className="w-full py-3.5 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white font-bebas text-lg uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 shadow-md cursor-pointer"
           >
-            <span>Apply for Admission 2026–27</span>
+            <span>Apply for Admission 2027–28</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

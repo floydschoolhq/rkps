@@ -288,7 +288,7 @@ export default function FacilitiesPage({ onOpenAdmission }) {
                 onClick={onOpenAdmission}
                 className="font-bebas px-8 py-3.5 rounded-full bg-[#faba28] hover:bg-[#faba28] text-[#0b2a63] text-base sm:text-lg uppercase tracking-wider transition-all shadow-[0_4px_20px_rgba(245,158,11,0.4)] hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
               >
-                <span>Apply for Admission 2026–27</span>
+                <span>Apply for Admission 2027–28</span>
                 <ArrowRight className="w-4 h-4 text-[#0b2a63]" />
               </button>
 

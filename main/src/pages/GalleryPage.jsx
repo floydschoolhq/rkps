@@ -368,7 +368,7 @@ export default function GalleryPage({ onOpenAdmission }) {
               onClick={onOpenAdmission}
               className="font-bebas px-6 py-2.5 rounded-full bg-[#faba28] hover:bg-[#faba28] text-[#0b2a63] text-base sm:text-lg uppercase tracking-wider transition-all shadow-lg hover:scale-105 cursor-pointer"
             >
-              Apply for Admission 2026–27
+              Apply for Admission 2027–28
             </button>
             <Link
               to="/contact"

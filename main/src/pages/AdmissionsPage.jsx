@@ -11,7 +11,7 @@ export default function AdmissionsPage({ onOpenAdmission }) {
     {
       num: '01',
       title: 'Online Registration',
-      desc: 'Fill in the online registration form, or collect the 2026–27 prospectus from the school admissions desk.'
+      desc: 'Fill in the online registration form, or collect the 2027–28 prospectus from the school admissions desk.'
     },
     {
       num: '02',
@@ -26,7 +26,7 @@ export default function AdmissionsPage({ onOpenAdmission }) {
     {
       num: '04',
       title: 'Admission Confirmation',
-      desc: 'Receive the admission letter and pay the fee to confirm your child’s seat for session 2026–27.'
+      desc: 'Receive the admission letter and pay the fee to confirm your child’s seat for session 2027–28.'
     }
   ];
 
@@ -71,7 +71,7 @@ export default function AdmissionsPage({ onOpenAdmission }) {
       {/* 1. Modern Architectural Page Hero (MIT/Ravensbourne Style) */}
       <PageHero
         crumbs={[{ label: 'Admissions' }, { label: 'Process & Guidelines' }]}
-        kicker="Academic Session 2026–27 • Admissions Open"
+        kicker="Academic Session 2027–28 • Admissions Open"
         title="Admissions"
         accent="Process & Criteria"
         subtitle="Admissions are open for Nursery to Class X. Here is everything you need to know: the process, age criteria, and documents."
@@ -121,7 +121,7 @@ export default function AdmissionsPage({ onOpenAdmission }) {
           <div className="text-center mb-10">
             <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">CBSE &amp; State Regulations</span>
             <h2 className="text-2xl sm:text-3xl font-black text-[#0b2a63] heading-serif mt-1">
-              Age Eligibility Criteria (2026–27)
+              Age Eligibility Criteria (2027–28)
             </h2>
             <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
           </div>

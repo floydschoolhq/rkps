@@ -42,31 +42,31 @@ const datesheetDownloads = [
     id: 'date-1',
     title: 'Board Examination Schedule (Class X)',
     category: 'CBSE Board',
-    session: '2025–26',
-    period: 'February – April 2026',
+    session: '2027–28',
+    period: 'February – April 2028',
     timing: '10:30 AM – 1:30 PM'
   },
   {
     id: 'date-2',
     title: 'Annual Final Term Examinations (Class IX)',
     category: 'Internal',
-    session: '2025–26',
-    period: 'February – March 2026',
+    session: '2027–28',
+    period: 'February – March 2028',
     timing: '9:00 AM – 12:15 PM'
   },
   {
     id: 'date-3',
     title: 'Periodic Test Schedule (Class I to VIII)',
     category: 'Periodic Test',
-    session: '2025–26',
-    period: 'Dec 2025 – Jan 2026',
+    session: '2027–28',
+    period: 'Dec 2027 – Jan 2028',
     timing: '8:30 AM – 11:30 AM'
   },
   {
     id: 'date-5',
     title: 'Academic Calendar & Holidays List',
     category: 'Calendar',
-    session: '2026–27',
+    session: '2027–28',
     period: 'Full academic session',
     timing: 'Term breaks, PTMs & vacations'
   }
@@ -119,7 +119,7 @@ export default function DownloadsPage({ onOpenAdmission }) {
 
   const filteredCurriculum = curriculumDownloads.filter((c) => matches(c.title, c.subjects, c.grade));
   const filteredDatesheets = datesheetDownloads.filter((d) => matches(d.title, d.category, d.period));
-  const feeMatches = matches('fee structure fees tuition payment 2026–27');
+  const feeMatches = matches('fee structure fees tuition payment 2027–28');
 
   const show = (tab) => activeTab === 'all' || activeTab === tab;
   const showFee = show('fee') && feeMatches;
@@ -196,14 +196,14 @@ export default function DownloadsPage({ onOpenAdmission }) {
         {/* Fee structure (featured, the one downloadable document) */}
         {showFee && (
           <section id="fee-structure" className="scroll-mt-28">
-            <SectionHeading icon={CreditCard} kicker="Session 2026–27" title="Fee Structure" />
+            <SectionHeading icon={CreditCard} kicker="Session 2027–28" title="Fee Structure" />
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
               <div className="w-14 h-14 shrink-0 rounded-xl bg-[#a22634]/10 text-[#a22634] flex items-center justify-center">
                 <FileText className="w-7 h-7" />
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="text-lg font-bold text-[#0b2a63] heading-serif">
-                  Fee Structure 2026–27 (Nursery to Class X)
+                  Fee Structure 2027–28 (Nursery to Class X)
                 </h3>
                 <p className="text-sm text-slate-600 mt-1">
                   Official fee schedule with payment timelines and admission charges.
@@ -222,7 +222,7 @@ export default function DownloadsPage({ onOpenAdmission }) {
                 </a>
                 <a
                   href={feeStructurePdf}
-                  download="RKPS_Fee_Structure_2026-27.pdf"
+                  download="RKPS_Fee_Structure_2027-28.pdf"
                   className="h-11 px-5 rounded-xl bg-[#faba28] hover:brightness-95 text-[#0b2a63] text-sm font-extrabold transition-all flex items-center gap-2 shadow-sm"
                 >
                   <Download className="w-4 h-4" />
@@ -238,7 +238,7 @@ export default function DownloadsPage({ onOpenAdmission }) {
           <section id="curriculum" className="scroll-mt-28">
             <SectionHeading
               icon={BookOpen}
-              kicker="CBSE · Session 2026–27"
+              kicker="CBSE · Session 2027–28"
               title="Curriculum & Syllabi"
               count={filteredCurriculum.length}
             />
@@ -342,7 +342,7 @@ export default function DownloadsPage({ onOpenAdmission }) {
               onClick={onOpenAdmission}
               className="font-bebas px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-lg uppercase tracking-wider transition-all cursor-pointer"
             >
-              Apply for Admission 2026–27
+              Apply for Admission 2027–28
             </button>
           </div>
         </div>

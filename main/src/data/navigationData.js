@@ -6,7 +6,7 @@
 export const MENU_TOP_BAR = [
   { label: 'School Information & Disclosures', to: '/mandatory-disclosure', icon: 'ShieldCheck' },
   { label: "What's New", action: 'whats-new', icon: 'Bell' },
-  { label: 'Apply Online 2026–27', action: 'admission', icon: 'Sparkles' }
+  { label: 'Apply Online 2027–28', action: 'admission', icon: 'Sparkles' }
 ];
 
 export const MAIN_MENU_CATEGORIES = [
@@ -28,10 +28,10 @@ export const MAIN_MENU_CATEGORIES = [
     label: 'Admissions',
     to: '/admissions',
     subLinks: [
-      { label: 'Admission Process 2026–27', to: '/admissions' },
+      { label: 'Admission Process 2027–28', to: '/admissions' },
       { label: 'Apply Online (Instant Form)', action: 'admission' },
       { label: 'Schedule a Campus Visit', action: 'visit' },
-      { label: 'Fee Structure 2026–27 (PDF)', href: '/fee-structure.pdf', external: true },
+      { label: 'Fee Structure 2027–28 (PDF)', href: '/fee-structure.pdf', external: true },
       { label: 'Quick Admission Enquiry', to: '/#enquiry' },
       { label: 'Contact Admissions Desk', to: '/contact' }
     ]
@@ -90,13 +90,13 @@ export const PORTAL_LINKS = [
 ];
 
 export const SEARCH_TOP_BAR = [
-  { label: 'Admissions 2026–27', to: '/admissions', icon: 'GraduationCap' },
+  { label: 'Admissions 2027–28', to: '/admissions', icon: 'GraduationCap' },
   { label: 'Schedule a Visit', action: 'visit', icon: 'Calendar' },
   { label: 'Apply Now', action: 'admission', icon: 'Sparkles' }
 ];
 
 export const POPULAR_SEARCHES = [
-  { label: 'What is the admission process for 2026–27?', to: '/admissions' },
+  { label: 'What is the admission process for 2027–28?', to: '/admissions' },
   { label: 'Where can I view or download the Fee Structure?', href: '/fee-structure.pdf', external: true },
   { label: 'How do I log in to the Parent / Student ERP Portal?', action: 'erp-parent' },
   { label: 'What science, AI & robotics labs does RKPS offer?', to: '/facilities#labs' },
@@ -120,10 +120,10 @@ export const SEARCH_QUICK_LINKS = [
  */
 export const SEARCH_INDEX = [
   { title: 'Home — Radha Krishna Public School', category: 'Page', keywords: 'home main landing rkps ghaziabad cbse', to: '/' },
-  { title: 'Admission Process 2026–27', category: 'Admissions', keywords: 'admission process apply age criteria eligibility seats registration', to: '/admissions' },
+  { title: 'Admission Process 2027–28', category: 'Admissions', keywords: 'admission process apply age criteria eligibility seats registration', to: '/admissions' },
   { title: 'Apply Online (Instant Admission Form)', category: 'Action', keywords: 'apply online form register admission 2026 2027', action: 'admission' },
   { title: 'Schedule a Campus Tour / Visit Us', category: 'Action', keywords: 'visit tour walkthrough campus appointment book', action: 'visit' },
-  { title: 'Fee Structure 2026–27 (PDF)', category: 'Download', keywords: 'fee fees structure tuition pdf charges', href: '/fee-structure.pdf', external: true },
+  { title: 'Fee Structure 2027–28 (PDF)', category: 'Download', keywords: 'fee fees structure tuition pdf charges', href: '/fee-structure.pdf', external: true },
   { title: 'Our History (Est. 2004)', category: 'About Us', keywords: 'legacy history founded 2004 silver jubilee milestones ethos', to: '/school-legacy' },
   { title: 'Vision & Mission', category: 'About Us', keywords: 'vision mission values nep 2020 philosophy', to: '/vision-mission' },
   { title: "Principal's Desk — Leadership Message", category: 'Leadership', keywords: 'principal message desk rupa rani tyagi monika sharma', to: '/principals-desk' },

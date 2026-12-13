@@ -249,20 +249,20 @@ export default function VisionMissionPage({ onOpenAdmission }) {
       <section className="py-16 bg-gradient-to-r from-[#071f4c] via-[#0b2a63] to-[#071f4c] text-white text-center border-t border-white/10">
         <div className="max-w-4xl mx-auto px-4">
           <span className="inline-block text-xs uppercase font-bold tracking-widest text-[#faba28] mb-2">
-            Admissions Open 2026–27
+            Admissions Open 2027–28
           </span>
           <h2 className="text-2xl sm:text-4xl font-black heading-serif mb-4">
             See It for Yourself
           </h2>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mb-8 font-normal">
-            Admissions are open for session 2026–27. Visit us and see how your child can learn and grow at RKPS.
+            Admissions are open for session 2027–28. Visit us and see how your child can learn and grow at RKPS.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={onOpenAdmission}
               className="font-bebas px-6 py-3 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white text-base sm:text-lg uppercase tracking-wider transition-all shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
             >
-              Apply for Admission 2026–27
+              Apply for Admission 2027–28
             </button>
             <Link
               to="/contact"
