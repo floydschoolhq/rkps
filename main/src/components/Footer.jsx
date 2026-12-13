@@ -155,7 +155,7 @@ export default function Footer({ onNavigateAction }) {
         {/* Bottom Legal Row */}
         <div className="pt-8 flex flex-col lg:flex-row items-center lg:items-start justify-between text-[11px] text-slate-500 gap-4 text-center lg:text-left">
           <span>
-            CBSE Affiliation No: <strong>2132212 / 2130572</strong> • School Code: <strong>60883</strong>
+            CBSE Affiliation No: <strong>2132212</strong> • School Code: <strong>60883</strong>
           </span>
           <div className="flex flex-col items-center lg:items-end gap-2">
             {/* Gaps instead of "•" separators: when the row wraps, bullets dangle at line ends. */}
