@@ -36,9 +36,7 @@ export const DOCUMENTS = [
 export const ACADEMIC_DOCUMENTS = [
   { label: 'Fee Structure of the School', file: '/imp%20docs/fee%20structure.jpeg' },
   { label: 'Annual Academic Calendar' },
-  { label: 'List of School Management Committee (SMC)', file: '/imp%20docs/list%20of%20managing%20comitee.jpeg' },
-  { label: 'List of Parents Teachers Association (PTA) Members' },
-  { label: 'Last Three-Year Result of the Board Examination as per Applicability' }
+  { label: 'List of School Management Committee (SMC)', file: '/imp%20docs/list%20of%20managing%20comitee.jpeg' }
 ];
 
 // Class X board results. Add one row per year, newest first.

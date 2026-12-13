@@ -69,7 +69,6 @@ export const MAIN_MENU_CATEGORIES = [
     subLinks: [
       { label: 'All Academic Downloads', to: '/downloads' },
       { label: 'CBSE Curriculum Syllabus', to: '/downloads#curriculum' },
-      { label: 'Examination Datesheets', to: '/downloads#datesheet' },
       { label: 'Transfer Certificates (2017–2025)', to: '/transfer-certificates' },
       { label: 'Fee Structure Document (PDF)', href: '/fee-structure.pdf', external: true }
     ]
@@ -86,7 +85,7 @@ export const PORTAL_LINKS = [
   { label: 'Parent ERP Login', desc: 'Attendance, fees & report cards', action: 'erp-parent' },
   { label: 'Student Login Portal', desc: 'Assignments, syllabus & exams', action: 'erp-student' },
   { label: 'Faculty & Staff Login', desc: 'Academic & SEVA dashboard', action: 'erp-staff' },
-  { label: 'Downloads & Disclosures', desc: 'CBSE syllabus, datesheets & PDFs', to: '/downloads' }
+  { label: 'Downloads & Disclosures', desc: 'Fee structure, CBSE syllabus & PDFs', to: '/downloads' }
 ];
 
 export const SEARCH_TOP_BAR = [
@@ -100,7 +99,7 @@ export const POPULAR_SEARCHES = [
   { label: 'Where can I view or download the Fee Structure?', href: '/fee-structure.pdf', external: true },
   { label: 'How do I log in to the Parent / Student ERP Portal?', action: 'erp-parent' },
   { label: 'What science, AI & robotics labs does RKPS offer?', to: '/facilities#labs' },
-  { label: 'Where can I download CBSE Curriculum & Exam Datesheets?', to: '/downloads#curriculum' },
+  { label: 'Where can I download the CBSE Curriculum?', to: '/downloads#curriculum' },
   { label: "Read the Director's and Principal's Messages", to: '/directors-desk' },
   { label: 'How do I book a campus visit or contact the school?', action: 'visit' }
 ];
@@ -133,11 +132,10 @@ export const SEARCH_INDEX = [
   { title: 'Science, AI & Robotics Tinkering Labs', category: 'Facilities', keywords: 'science physics chemistry biology ai robotics atal tinkering lab stem', to: '/facilities#labs' },
   { title: 'Grand Central Knowledge Library', category: 'Facilities', keywords: 'library books kindle reading periodicals volumes', to: '/facilities#library' },
   { title: 'Sports Grounds', category: 'Facilities', keywords: 'sports cricket basketball football taekwondo yoga ground athletics', to: '/facilities#ground' },
-  { title: 'Academic Downloads & Mandatory Disclosure', category: 'Downloads', keywords: 'downloads pdf syllabus curriculum datesheet mandatory disclosure cbse', to: '/downloads' },
+  { title: 'Academic Downloads & Mandatory Disclosure', category: 'Downloads', keywords: 'downloads pdf syllabus curriculum mandatory disclosure cbse', to: '/downloads' },
   { title: 'CBSE Curriculum & Syllabus', category: 'Downloads', keywords: 'cbse curriculum syllabus class x secondary middle primary', to: '/downloads#curriculum' },
   { title: 'School Information & Disclosures', category: 'About', keywords: 'school information disclosures mandatory public disclosure cbse affiliation appendix ix documents result staff infrastructure', to: '/mandatory-disclosure' },
   { title: 'Transfer Certificates 2017–2025', category: 'Downloads', keywords: 'tc transfer certificate leaving school record', to: '/transfer-certificates' },
-  { title: 'Examination Datesheets & Schedules', category: 'Downloads', keywords: 'exam datesheet schedule calendar timetable', to: '/downloads#datesheet' },
   { title: 'Campus Photo & Media Gallery', category: 'Gallery', keywords: 'gallery photos pictures events sports annual day', to: '/gallery' },
   { title: 'Parent ERP Portal Login', category: 'Portal', keywords: 'erp login parent portal attendance report card fee payment', action: 'erp-parent' },
   { title: 'Student Login Portal', category: 'Portal', keywords: 'student portal login homework syllabus', action: 'erp-student' },

@@ -22,7 +22,7 @@ export default function WhatsNewDrawer({ isOpen, onClose, onNavigateAction }) {
   const quickActions = [
     { label: 'Admissions 2027–28', desc: 'Process, age criteria & seats', to: '/admissions', icon: GraduationCap },
     { label: 'Schedule a Campus Visit', desc: 'Book a guided campus tour', action: 'visit', icon: Calendar },
-    { label: 'Fee Structure & Downloads', desc: 'CBSE syllabus, datesheets & PDFs', to: '/downloads', icon: FileText }
+    { label: 'Fee Structure & Downloads', desc: 'Fee structure, CBSE syllabus & PDFs', to: '/downloads', icon: FileText }
   ];
 
   const updates = [

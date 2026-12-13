@@ -1,16 +1,8 @@
 import React, { useState } from 'react';
-import { Award, TrendingUp, Trophy, GraduationCap, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { PARENT_TESTIMONIALS } from '../data/rkpsData';
 import { useInView } from '../hooks/useInView';
-import CountUp from './CountUp';
 import VideoModal from './ui/VideoModal';
-
-const BOARD_NUMBERS = [
-  { num: '100%', label: 'CBSE Board Pass Rate', note: 'Consistent Class X Result', icon: Award },
-  { num: '99.0%', label: 'Highest Class X Score', note: 'School Top Aggregate', icon: TrendingUp },
-  { num: '6', label: 'CBSE 2025 Class X Subject Toppers', note: 'Distinct Subjects', icon: Trophy },
-  { num: '13', label: 'Classes from Nursery to Class X', note: 'Complete School Journey', icon: GraduationCap },
-];
 
 export default function PreparedForFuture() {
   const [sectionRef, inView] = useInView();
@@ -40,45 +32,7 @@ export default function PreparedForFuture() {
           </p>
         </div>
 
-        {/* 1. Compact Board Result Strip — one unified band, hairline dividers between stats */}
-        <div style={{ transitionDelay: '120ms' }} className="sas-reveal-up mt-8 sm:mt-10 max-w-5xl mx-auto rounded-2xl bg-gradient-to-br from-[#0b2a63] via-[#071f4c] to-[#05183b] border-b-4 border-b-[#a22634] shadow-xl overflow-hidden">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/10">
-            {BOARD_NUMBERS.map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <div
-                  key={stat.label}
-                  className="group relative bg-[#071f4c] hover:bg-[#0b2a63] transition-colors duration-300 px-3.5 py-4 sm:px-5 sm:py-5 flex items-center gap-3 sm:gap-4"
-                >
-                  {/* Gold accent line that grows on hover */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 left-0 h-0.5 w-0 bg-[#faba28] group-hover:w-full transition-all duration-500 ease-sas"
-                  />
-
-                  <div className="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#faba28]/10 border border-[#faba28]/30 flex items-center justify-center text-[#faba28] group-hover:scale-110 transition-transform duration-300">
-                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </div>
-
-                  <div className="min-w-0 text-left">
-                    <CountUp
-                      value={stat.num}
-                      className="block font-bebas text-3xl sm:text-4xl text-[#faba28] tracking-wider leading-none tabular-nums"
-                    />
-                    <div className="mt-1 text-[11px] sm:text-xs text-white font-semibold leading-tight">
-                      {stat.label}
-                    </div>
-                    <div className="mt-0.5 text-[10px] sm:text-[11px] text-white/55 leading-tight hidden sm:block">
-                      {stat.note}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 2. Curated Parent Video Reviews */}
+        {/* Curated Parent Video Reviews */}
         <div style={{ transitionDelay: '220ms' }} className="sas-reveal-up mt-10 sm:mt-12">
           <div className="flex items-center justify-center gap-4 mb-7 sm:mb-8">
             <span className="h-px w-12 sm:w-20 bg-slate-300" />

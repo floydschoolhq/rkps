@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import {
-  Download, FileText, CalendarDays, BookOpen, Search, Eye, CreditCard, ArrowRight, X
+  Download, FileText, BookOpen, Search, Eye, CreditCard, ArrowRight, X
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import feeStructurePdf from '@assets/SCAN_20261009_082427092.pdf';
 import PageHero from '../components/ui/PageHero';
 
 const curriculumDownloads = [
@@ -37,46 +36,10 @@ const curriculumDownloads = [
   }
 ];
 
-const datesheetDownloads = [
-  {
-    id: 'date-1',
-    title: 'Board Examination Schedule (Class X)',
-    category: 'CBSE Board',
-    session: '2027–28',
-    period: 'February – April 2028',
-    timing: '10:30 AM – 1:30 PM'
-  },
-  {
-    id: 'date-2',
-    title: 'Annual Final Term Examinations (Class IX)',
-    category: 'Internal',
-    session: '2027–28',
-    period: 'February – March 2028',
-    timing: '9:00 AM – 12:15 PM'
-  },
-  {
-    id: 'date-3',
-    title: 'Periodic Test Schedule (Class I to VIII)',
-    category: 'Periodic Test',
-    session: '2027–28',
-    period: 'Dec 2027 – Jan 2028',
-    timing: '8:30 AM – 11:30 AM'
-  },
-  {
-    id: 'date-5',
-    title: 'Academic Calendar & Holidays List',
-    category: 'Calendar',
-    session: '2027–28',
-    period: 'Full academic session',
-    timing: 'Term breaks, PTMs & vacations'
-  }
-];
-
 const TABS = [
   { id: 'all', label: 'All', icon: FileText },
   { id: 'fee', label: 'Fee Structure', icon: CreditCard },
-  { id: 'curriculum', label: 'Curriculum', icon: BookOpen },
-  { id: 'datesheet', label: 'Datesheets', icon: CalendarDays }
+  { id: 'curriculum', label: 'Curriculum', icon: BookOpen }
 ];
 
 function SectionHeading({ icon: Icon, kicker, title, count }) {
@@ -118,30 +81,27 @@ export default function DownloadsPage({ onOpenAdmission }) {
   const matches = (...fields) => !q || fields.some((f) => f.toLowerCase().includes(q));
 
   const filteredCurriculum = curriculumDownloads.filter((c) => matches(c.title, c.subjects, c.grade));
-  const filteredDatesheets = datesheetDownloads.filter((d) => matches(d.title, d.category, d.period));
   const feeMatches = matches('fee structure fees tuition payment 2027–28');
 
   const show = (tab) => activeTab === 'all' || activeTab === tab;
   const showFee = show('fee') && feeMatches;
   const showCurriculum = show('curriculum') && filteredCurriculum.length > 0;
-  const showDatesheets = show('datesheet') && filteredDatesheets.length > 0;
-  const nothingFound = !showFee && !showCurriculum && !showDatesheets;
+  const nothingFound = !showFee && !showCurriculum;
 
   const counts = {
-    all: curriculumDownloads.length + datesheetDownloads.length + 1,
+    all: curriculumDownloads.length + 1,
     fee: 1,
-    curriculum: curriculumDownloads.length,
-    datesheet: datesheetDownloads.length
+    curriculum: curriculumDownloads.length
   };
 
   return (
     <div className="bg-slate-50 text-slate-800 min-h-screen">
       <PageHero
         crumbs={[{ label: 'Academics' }, { label: 'Downloads' }]}
-        kicker="Academic Guidelines & Schedules"
-        title="Curriculum &"
-        accent="Datesheets"
-        subtitle="Fee structure, CBSE syllabi, examination schedules and the academic calendar for Radha Krishna Public School."
+        kicker="Academic Guidelines"
+        title="Fee Structure &"
+        accent="Curriculum"
+        subtitle="Fee structure and CBSE syllabi for Radha Krishna Public School."
       />
 
       {/* Toolbar: category tabs + search */}
@@ -174,7 +134,7 @@ export default function DownloadsPage({ onOpenAdmission }) {
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
-              placeholder="Search class, subject or exam"
+              placeholder="Search class or subject"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full h-10 pl-10 pr-9 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1d4fa8] focus:bg-white transition-all"
@@ -206,13 +166,13 @@ export default function DownloadsPage({ onOpenAdmission }) {
                   Fee Structure 2027–28 (Nursery to Class X)
                 </h3>
                 <p className="text-sm text-slate-600 mt-1">
-                  Official fee schedule with payment timelines and admission charges.
+                  New admission, existing student and transport fees, with payment rules.
                 </p>
-                <p className="text-xs text-slate-400 mt-2 font-medium">PDF · 526 KB · Scanned circular</p>
+                <p className="text-xs text-slate-400 mt-2 font-medium">PDF · 75 KB · 1 page</p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <a
-                  href={feeStructurePdf}
+                  href="/fee-structure.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-11 px-4 rounded-xl border border-slate-200 text-[#0b2a63] text-sm font-bold hover:bg-slate-50 transition-colors flex items-center gap-2"
@@ -221,7 +181,7 @@ export default function DownloadsPage({ onOpenAdmission }) {
                   <span>Preview</span>
                 </a>
                 <a
-                  href={feeStructurePdf}
+                  href="/fee-structure.pdf"
                   download="RKPS_Fee_Structure_2027-28.pdf"
                   className="h-11 px-5 rounded-xl bg-[#faba28] hover:brightness-95 text-[#0b2a63] text-sm font-extrabold transition-all flex items-center gap-2 shadow-sm"
                 >
@@ -264,47 +224,6 @@ export default function DownloadsPage({ onOpenAdmission }) {
           </section>
         )}
 
-        {/* Datesheets */}
-        {showDatesheets && (
-          <section id="datesheet" className="scroll-mt-28">
-            <SectionHeading
-              icon={CalendarDays}
-              kicker="Examination Schedules"
-              title="Datesheets & Calendar"
-              count={filteredDatesheets.length}
-            />
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-              {/* Column headers (desktop) */}
-              <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-3 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                <span className="col-span-5">Schedule</span>
-                <span className="col-span-3">Period</span>
-                <span className="col-span-2">Timing</span>
-                <span className="col-span-2 text-right">Copy</span>
-              </div>
-              <ul className="divide-y divide-slate-100">
-                {filteredDatesheets.map((item) => (
-                  <li
-                    key={item.id}
-                    className="px-5 sm:px-6 py-4 grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-4 md:items-center hover:bg-slate-50/60 transition-colors"
-                  >
-                    <div className="md:col-span-5">
-                      <h3 className="text-sm sm:text-base font-bold text-[#0b2a63]">{item.title}</h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        {item.category} · Session {item.session}
-                      </p>
-                    </div>
-                    <span className="md:col-span-3 text-sm text-slate-700">{item.period}</span>
-                    <span className="md:col-span-2 text-sm text-slate-500">{item.timing}</span>
-                    <div className="md:col-span-2 md:text-right pt-1 md:pt-0">
-                      <RequestLink />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
-
         {nothingFound && (
           <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
             <Search className="w-8 h-8 mx-auto text-slate-300" />
@@ -326,7 +245,7 @@ export default function DownloadsPage({ onOpenAdmission }) {
       <section className="py-14 bg-[#0b2a63] text-white text-center">
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="text-2xl sm:text-3xl font-black heading-serif mb-3">
-            Questions About Syllabi or Datesheets?
+            Questions About Fees or Syllabi?
           </h2>
           <p className="text-sm text-slate-200 max-w-xl mx-auto mb-6">
             Our academic coordinators and examination desk are available during school hours (8:00 AM – 3:00 PM).

@@ -60,8 +60,11 @@ export default function Footer({ onNavigateAction }) {
               </div>
             </Link>
 
-            <p className="mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
-              Affiliated to the Central Board of Secondary Education (CBSE), New Delhi.
+            <p className="mt-4 text-xs sm:text-sm font-semibold text-[#0b2a63]">
+              Affiliated to CBSE, New Delhi (Vide Code: 2132212)
+            </p>
+
+            <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
               Good education, good values, and plenty of sports and activities for every child.
             </p>
 

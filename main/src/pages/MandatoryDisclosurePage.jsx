@@ -7,7 +7,6 @@ import {
   GENERAL_INFO,
   DOCUMENTS,
   ACADEMIC_DOCUMENTS,
-  RESULTS_CLASS_X,
   STAFF,
   INFRASTRUCTURE
 } from '../data/disclosureData';
@@ -161,21 +160,6 @@ export default function MandatoryDisclosurePage() {
           <div>
             <SectionHeading {...SECTIONS[2]} />
             <DocTable rows={ACADEMIC_DOCUMENTS} />
-          </div>
-
-          <div>
-            <h3 className="text-lg font-bold text-[#0b2a63] mb-3">Result — Class X</h3>
-            <Table head={['S.No.', 'Year', 'No. of Registered Students', 'No. of Students Passed', 'Pass Percentage']}>
-              {RESULTS_CLASS_X.map((r, i) => (
-                <tr key={r.year} className="hover:bg-slate-50">
-                  <td className={`${td} text-slate-500`}>{i + 1}</td>
-                  <td className={`${td} font-semibold text-[#0b2a63]`}>{r.year}</td>
-                  <td className={td}><Value value={r.registered} /></td>
-                  <td className={td}><Value value={r.passed} /></td>
-                  <td className={td}><Value value={r.percentage} /></td>
-                </tr>
-              ))}
-            </Table>
           </div>
         </section>
 
