@@ -23,13 +23,11 @@ export const GENERAL_INFO = [
 ];
 
 export const DOCUMENTS = [
-  { label: 'Copies of Affiliation / Upgradation Letter and Recent Extension of Affiliation, if any' },
   { label: 'Copies of Societies / Trust / Company Registration / Renewal Certificate, as applicable', file: '/imp%20docs/society.jpeg' },
   { label: 'Copy of No Objection Certificate (NOC) issued, if applicable, by the State Government / UT', file: '/imp%20docs/NOCOFRKPS-081026070534.pdf' },
   { label: 'Copies of Recognition Certificate under RTE Act, 2009, and its renewal if applicable', file: '/imp%20docs/RecognizationLetter-091026035944.pdf' },
   { label: 'Copy of Valid Building Safety Certificate as per the National Building Code', file: '/imp%20docs/Buildingsafetycertificate-081026033607.pdf' },
   { label: 'Copy of Valid Fire Safety Certificate issued by the Competent Authority', file: '/imp%20docs/branches.pdf' },
-  { label: 'Copy of the DEO Certificate submitted by the school for affiliation / upgradation / extension of affiliation, or self-certification by school' },
   { label: 'Copies of Valid Water, Health and Sanitation Certificates', file: '/imp%20docs/WaterTesting-081026033713.pdf' }
 ];
 
