@@ -89,14 +89,14 @@ export default function DirectorsDeskPage({ onOpenAdmission }) {
           <div className="lg:col-span-7 bg-[#f8f9fa] rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-xl space-y-6 relative overflow-hidden">
             {/* Subtle Watermark Seal */}
             <div className="absolute right-6 bottom-6 w-64 h-64 opacity-[0.03] pointer-events-none select-none">
-              <img src="/logo.jpg" alt="Watermark" className="w-full h-full object-contain grayscale" />
+              <img src="/photo/logo.jpg" alt="Watermark" className="w-full h-full object-contain grayscale" />
             </div>
 
             {/* Letterhead Header */}
             <div className="border-b border-slate-200 pb-5">
               <div className="flex items-center justify-between gap-4 mb-2">
                 <div className="flex items-center gap-3">
-                  <img src="/logo.jpg" alt="RKPS" className="w-10 h-10 rounded-full object-contain border border-slate-300" />
+                  <img src="/photo/logo.jpg" alt="RKPS" className="w-10 h-10 rounded-full object-contain border border-slate-300" />
                   <div>
                     <h3 className="text-xs font-black tracking-wider text-[#0b2a63] uppercase">Radha Krishna Public School</h3>
                     <p className="text-[10px] text-slate-500 font-medium">Affiliated to CBSE, New Delhi • Affiliation No. 2132212 / 2130572</p>

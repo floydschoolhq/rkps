@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -42,6 +42,9 @@ const iconMap = {
   Shield
 };
 
+// User gestures that let a browser play sound.
+const GESTURES = ['pointerdown', 'keydown', 'touchstart'];
+
 export default function WhyChooseRkps() {
   const [sectionRef, inView] = useInView();
   const [activeTabIdx, setActiveTabIdx] = useState(0);
@@ -55,7 +58,9 @@ export default function WhyChooseRkps() {
   };
 
   const active = WHY_CHOOSE_TABS[activeTabIdx];
-  const [videoMuted, setVideoMuted] = useState(true);
+  // Sound on by default. If the browser blocks autoplay with sound, the effect below falls back to
+  // muted and turns the sound back on at the visitor's first click, tap or key press.
+  const [videoMuted, setVideoMuted] = useState(false);
 
   // Auto-advance: photo slides move on after 3 seconds; video slides advance when the video ends
   // (see onEnded below).
@@ -64,6 +69,34 @@ export default function WhyChooseRkps() {
     const t = setTimeout(nextTab, IMAGE_SLIDE_MS);
     return () => clearTimeout(t);
   }, [activeTabIdx, inView, active.video]);
+
+  // Autoplay the principal's video whenever its slide is on screen, and pause it when scrolled away.
+  // Calling play() ourselves is more reliable than the autoplay attribute alone, since the src is only
+  // set once the section comes into view.
+  const videoRef = useRef(null);
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || !active.video) return;
+    if (inView) {
+      el.muted = videoMuted;
+      el.play().catch(() => {
+        // Browser blocked sound: play muted for now, then unmute on the first user gesture.
+        el.muted = true;
+        setVideoMuted(true);
+        el.play().catch(() => {});
+        const unmute = (e) => {
+          GESTURES.forEach((g) => document.removeEventListener(g, unmute, true));
+          // A press on the speaker button is handled by its own click toggle.
+          if (e.target.closest?.('[data-video-mute]')) return;
+          el.muted = false;
+          setVideoMuted(false);
+        };
+        GESTURES.forEach((g) => document.addEventListener(g, unmute, true));
+      });
+    } else {
+      el.pause();
+    }
+  }, [inView, activeTabIdx, active.video]);
 
   return (
     <section
@@ -121,6 +154,9 @@ export default function WhyChooseRkps() {
                 active.video
                   ? // Landscape (16:9) video: a plain rectangle at every size so the whole frame shows.
                     'aspect-video lg:-my-6 lg:w-[calc(100%+4rem)] xl:w-[calc(100%+5rem)] rounded-2xl bg-black'
+                  : active.wide
+                  ? // Landscape photo (4:3): whole picture shows, no side cropping.
+                    'max-w-xl aspect-[4/3] rounded-3xl'
                   : 'max-w-xl aspect-[4/5] sm:aspect-[1/1] lg:aspect-auto lg:h-[540px] xl:h-[600px] lg:-my-14 rounded-3xl lg:rounded-r-[120px]'
               }`}
             >
@@ -134,10 +170,11 @@ export default function WhyChooseRkps() {
                   onError={nextTab}
                   muted={videoMuted}
                   ref={(el) => {
+                    videoRef.current = el;
                     if (el) el.muted = videoMuted; // React's `muted` prop alone can block iOS autoplay
                   }}
                   playsInline
-                  preload="none"
+                  preload="auto"
                   aria-label={active.title}
                   className="w-full h-full object-contain"
                 />
@@ -146,13 +183,14 @@ export default function WhyChooseRkps() {
                   src={active.image}
                   alt={active.title}
                   style={{ objectPosition: active.imagePosition || '50% 50%' }}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-sas group-hover:scale-105"
+                  className={`w-full h-full object-cover transition-transform duration-700 ease-sas ${active.wide ? '' : 'group-hover:scale-105'}`}
                 />
               )}
 
               {active.video && (
                 <button
                   type="button"
+                  data-video-mute
                   onClick={() => setVideoMuted((m) => !m)}
                   aria-label={videoMuted ? 'Unmute video' : 'Mute video'}
                   className="absolute bottom-4 right-4 z-10 w-11 h-11 rounded-full bg-black/50 hover:bg-[#a22634] text-white flex items-center justify-center backdrop-blur-md border border-white/30 transition-colors duration-300 cursor-pointer"

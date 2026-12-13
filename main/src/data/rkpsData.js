@@ -139,6 +139,7 @@ export const WHY_CHOOSE_TABS = [
     title: "A SCHOOL FAMILIES TRUST",
     desc: "Since 2004, RKPS has served families in Lal Kuan, Pratap Vihar, and across Ghaziabad. Parents and teachers stay in close touch through regular meetings and school events.",
     image: admissionsStudentsImg,
+    wide: true, // landscape photo: shown in a landscape frame so nothing is cropped
     stats: [
       { num: "15,000+", label: "Alumni", icon: "GraduationCap" },
       { num: "2,000+", label: "Active Families", icon: "Users" },
@@ -362,7 +363,7 @@ export const STUDENT_VOICES = [
 ].map((stamp, i) => ({
   title: `Student Story ${String(i + 1).padStart(2, "0")}`,
   src: `/videos/lv_0_${stamp}.mp4`,
-  poster: `/videos/lv_0_${stamp}.jpg`
+  poster: `/photo/lv_0_${stamp}.jpg`
 }));
 
 // Student testimonials for the "What's your story?" video carousel, using the first
