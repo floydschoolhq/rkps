@@ -14,6 +14,9 @@ import topper_pranav_pratap_singh from '@assets/toppers/pranav-pratap-singh.webp
 import topper_himani_bhardwaj from '@assets/toppers/himani-bhardwaj.webp';
 import topper_aryan_yadav from '@assets/toppers/aryan-yadav.webp';
 import topper_ashu_sharma from '@assets/toppers/ashu-sharma.webp';
+import floydMentorImg from '@assets/floyd/mentor-lab.webp';
+import floydRoverImg from '@assets/floyd/project-rover.webp';
+import floydBuildImg from '@assets/floyd/step-build.webp';
 
 export const SCHOOL_INFO = {
   name: "Radha Krishna Public School",
@@ -38,8 +41,7 @@ export const SCHOOL_INFO = {
   socials: {
     facebook: "https://facebook.com/rkpsgzb",
     instagram: "https://instagram.com/rkpsgzb",
-    youtube: "https://youtube.com/@rkpsgzb",
-    linkedin: "https://linkedin.com/school/rkpsgzb"
+    youtube: "https://www.youtube.com/@radhakrishnapublicschool5796"
   }
 };
 
@@ -401,14 +403,22 @@ export const FLOYD_SCHOOL = {
     {
       title: "Learn from a mentor",
       body: "Expert Floyd School mentors teach every class here on the RKPS campus, in our own computer lab.",
+      image: floydMentorImg,
+      imageKind: "photo",
+      imagePosition: "78% 28%",
     },
     {
       title: "Plan a real project",
       body: "Lessons are project-based. Students choose something real to make and plan how they will build it.",
+      image: floydRoverImg,
+      imageKind: "cutout",
     },
     {
       title: "Build it, step by step",
       body: "Students build their project one step at a time, in a course aligned with NEP 2020 and CBSE.",
+      image: floydBuildImg,
+      imageKind: "photo",
+      imagePosition: "52% 40%",
     },
   ],
 };

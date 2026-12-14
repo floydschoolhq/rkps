@@ -4,10 +4,24 @@ import { ArrowUpRight, Users, Lightbulb, Rocket } from 'lucide-react';
 import { FLOYD_SCHOOL } from '../data/rkpsData';
 
 // Floyd School palette (floydschool.in): indigo -> violet -> magenta.
-const FLOYD_GRADIENT = 'linear-gradient(90deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%)';
-const FLOYD_GRADIENT_CARD = 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 100%)';
+// Active card: one deep indigo, with a soft same-hue sheen so it doesn't look flat.
+const FLOYD_CARD_COLOR = '#3f2fbf';
+const FLOYD_CARD_SHEEN = 'radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 55%)';
 const STEP_ICONS = [Users, Lightbulb, Rocket];
 const EASE = 'ease-[cubic-bezier(0.22,1,0.36,1)]';
+
+const STEP_MEDIA_STYLES = {
+  photo: {
+    wrap: 'block w-full max-w-[380px] aspect-[16/9] rounded-2xl overflow-hidden border-2 border-white/40 shadow-[0_20px_45px_rgba(20,12,70,0.5)] lg:bottom-7 lg:right-7 lg:w-[270px] xl:w-[340px] lg:h-[240px] xl:h-[290px] lg:aspect-auto',
+    img: 'w-full h-full object-cover',
+    glow: false,
+  },
+  cutout: {
+    wrap: 'w-80 h-60 flex items-center justify-center lg:bottom-5 lg:right-5 lg:w-[270px] xl:w-[360px] lg:h-[250px] xl:h-[320px] lg:items-end',
+    img: 'w-full h-full object-contain drop-shadow-[0_18px_28px_rgba(15,10,45,0.5)]',
+    glow: true,
+  },
+};
 
 /**
  * Floyd School partner section: header, then expanding step cards.
@@ -41,13 +55,9 @@ export default function FloydSchool() {
         {/* Header */}
         <div className="sas-reveal-up grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:items-end">
           <div>
-            <p className="flex items-center gap-3 text-[10px] sm:text-[11px] font-bold tracking-[0.28em] uppercase">
-              <span className="w-8 h-[2px] rounded-full" style={{ background: FLOYD_GRADIENT }} />
-              <span className="floyd-gradient-text">{FLOYD_SCHOOL.kicker}</span>
-            </p>
-            <h2 className="mt-4 font-bebas text-4xl sm:text-5xl lg:text-[3.4rem] tracking-wide uppercase leading-[0.95]">
-              <span className="text-[#1e1b4b]">FLOYD SCHOOL </span>
-              <span className="floyd-gradient-text">OF TECHNOLOGY</span>
+            <h2 className="font-bebas text-5xl sm:text-6xl lg:text-[4.25rem] tracking-[0.02em] uppercase leading-[0.9]">
+              <span className="block text-[#1e1b4b]">Floyd School</span>
+              <span className="block floyd-gradient-text">of Technology</span>
             </h2>
           </div>
 
@@ -60,21 +70,26 @@ export default function FloydSchool() {
                 href={FLOYD_SCHOOL.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#4f46e5] hover:text-[#db2777] transition-colors duration-300"
+                className="group mt-5 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-[#eef0ff] pl-4 pr-1.5 py-1.5 text-sm font-bold text-[#3f2fbf]
+                  transition-colors duration-300 hover:bg-[#3f2fbf] hover:border-[#3f2fbf] hover:text-white
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] focus-visible:ring-offset-2"
               >
                 Visit floydschool.in
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span className="w-7 h-7 rounded-full flex items-center justify-center bg-[#3f2fbf] text-white transition-colors duration-300 group-hover:bg-white group-hover:text-[#3f2fbf]">
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
               </a>
             )}
           </div>
         </div>
 
         {/* Expanding step cards */}
-        <div className="sas-reveal-up mt-10 flex flex-col gap-3 lg:flex-row lg:h-[360px]">
+        <div className="sas-reveal-up mt-10 flex flex-col gap-3 lg:flex-row lg:h-[400px] xl:h-[420px]">
           {steps.map((step, i) => {
             const isActive = i === active;
             const Icon = STEP_ICONS[i % STEP_ICONS.length];
             const num = String(i + 1).padStart(2, '0');
+            const media = STEP_MEDIA_STYLES[step.imageKind] || STEP_MEDIA_STYLES.photo;
 
             return (
               <button
@@ -84,31 +99,31 @@ export default function FloydSchool() {
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
-                style={{ flexGrow: isActive ? 3.4 : 1 }}
+                style={{ flexGrow: isActive ? 4 : 1 }}
                 className={`group relative text-left rounded-3xl overflow-hidden border lg:basis-0 lg:min-w-0
                   transition-[flex-grow,border-color,box-shadow] duration-700 ${EASE} motion-reduce:transition-none
                   focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] focus-visible:ring-offset-2
                   ${isActive
-                    ? 'border-transparent shadow-[0_24px_60px_-24px_rgba(79,70,229,0.55)]'
-                    : 'border-indigo-100 bg-indigo-50/60 hover:border-indigo-300'}`}
+                    ? 'border-transparent shadow-[0_28px_60px_-22px_rgba(63,47,191,0.6)]'
+                    : 'border-indigo-200 bg-[#eef0ff] hover:border-indigo-400 hover:bg-[#e6e8ff]'}`}
               >
-                {/* Gradient fill, faded in on the active card */}
+                {/* Solid fill, faded in on the active card */}
                 <span
                   aria-hidden="true"
                   className={`absolute inset-0 transition-opacity duration-700 ${EASE} motion-reduce:transition-none ${isActive ? 'opacity-100' : 'opacity-0'}`}
-                  style={{ background: FLOYD_GRADIENT_CARD }}
+                  style={{ backgroundColor: FLOYD_CARD_COLOR, backgroundImage: FLOYD_CARD_SHEEN }}
                 />
                 {/* Big faint number watermark on the active card */}
                 <span
                   aria-hidden="true"
-                  className={`hidden lg:block absolute -right-4 -bottom-10 font-bebas text-[13rem] leading-none text-white/10 select-none transition-opacity duration-700 ${isActive ? 'opacity-100 delay-200' : 'opacity-0'}`}
+                  className={`hidden lg:block absolute -right-4 -bottom-10 font-bebas text-[13rem] leading-none text-white/[0.08] select-none transition-opacity duration-700 ${isActive ? 'opacity-100 delay-200' : 'opacity-0'}`}
                 >
                   {num}
                 </span>
 
                 <span className="relative flex h-full flex-col p-6 lg:p-7">
                   {/* Number + icon */}
-                  <span className="flex items-center justify-between gap-3">
+                  <span className="relative z-10 flex items-center justify-between gap-3">
                     <span
                       className={`font-bebas text-4xl lg:text-5xl leading-none tracking-wide transition-colors duration-500 ${isActive ? 'text-white' : 'floyd-gradient-text'}`}
                     >
@@ -116,7 +131,7 @@ export default function FloydSchool() {
                     </span>
                     <span
                       className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors duration-500
-                        ${isActive ? 'bg-white/20 text-white' : 'bg-white text-[#7c3aed] shadow-sm'}`}
+                        ${isActive ? 'bg-white/15 text-white ring-1 ring-white/30' : 'bg-white text-[#7c3aed] shadow-sm'}`}
                     >
                       <Icon className="w-5 h-5" strokeWidth={2.2} />
                     </span>
@@ -146,14 +161,37 @@ export default function FloydSchool() {
                       className={`grid transition-[grid-template-rows] duration-500 ${EASE} motion-reduce:transition-none lg:grid-rows-[1fr]
                         ${isActive ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
                     >
-                      <span className="overflow-hidden">
+                      <span className="overflow-hidden lg:overflow-visible">
                         <span
-                          className={`block pt-3 text-sm sm:text-[15px] leading-relaxed text-white/90 lg:w-[26rem]
+                          className={`block pt-3 text-sm sm:text-[15px] leading-relaxed text-white lg:w-[18rem] xl:w-[20rem]
                             transition-[opacity,transform] duration-500 motion-reduce:transition-none
                             ${isActive ? 'opacity-100 translate-y-0 lg:delay-300' : 'opacity-0 translate-y-3'}`}
                         >
                           {step.body}
                         </span>
+                        {step.image && (
+                          <span
+                            aria-hidden="true"
+                            className={`relative mt-5 mx-auto pointer-events-none select-none lg:mt-0 lg:mx-0 lg:absolute
+                              transition-[opacity,transform] duration-500 ${EASE} motion-reduce:transition-none
+                              ${media.wrap}
+                              ${isActive ? 'opacity-100 scale-100 translate-y-0 lg:delay-200' : 'opacity-0 scale-95 translate-y-3'}`}
+                          >
+                            {media.glow && (
+                              <span
+                                className="absolute inset-4 rounded-full blur-2xl"
+                                style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 72%)' }}
+                              />
+                            )}
+                            <img
+                              src={step.image}
+                              alt=""
+                              loading="lazy"
+                              style={step.imagePosition ? { objectPosition: step.imagePosition } : undefined}
+                              className={`relative ${media.img}`}
+                            />
+                          </span>
+                        )}
                       </span>
                     </span>
                   </span>
