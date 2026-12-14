@@ -57,7 +57,7 @@ export default function LifeAtRkps() {
           </div>
 
           {/* Student video stories: centre reel plays, neighbours peek in on larger screens */}
-          <StudentTestimonials className="sas-reveal-up mt-12 sm:mt-16" />
+          <StudentTestimonials className="sas-reveal-up mt-12 sm:mt-16" volume={0.7} />
         </div>
 
         {/* 4-Column Staggered Vertical Parallax Campus Memories */}

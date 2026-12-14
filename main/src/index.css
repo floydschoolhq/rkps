@@ -223,6 +223,12 @@
     animation-play-state: paused;
   }
 
+  /* Same loop, opposite direction, slightly slower so two rows don't move in lockstep */
+  .animate-marquee-reverse {
+    animation-direction: reverse;
+    animation-duration: 40s;
+  }
+
   /* Modal & tab transition utilities */
   .animate-fadeIn {
     animation: sasFadeIn 0.35s var(--sas-ease) forwards;

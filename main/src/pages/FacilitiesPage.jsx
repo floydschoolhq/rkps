@@ -1,377 +1,462 @@
-import React, { useState } from 'react';
-import { 
-  Building2, BookOpen, Trophy, Music, ShieldCheck, CheckCircle2, 
-  ArrowRight, ArrowUpRight, X, ChevronRight
-} from 'lucide-react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, ChevronLeft, ChevronRight, Expand, Phone, X } from 'lucide-react';
 
 import exteriorImg from '@assets/Radha Krishna Public School Exterior.webp';
-import slide5Img from '@assets/slides/5.webp';
-import libraryImg from '@assets/photos/library.webp';
-import classroomImg from '@assets/photos/classroom-senior.webp';
+import schoolBuildingImg from '@assets/photos/school-building.webp';
+import playAreaImg from '@assets/photos/play-area.webp';
+import classroomSeniorImg from '@assets/photos/classroom-senior.webp';
 import smartClassImg from '@assets/photos/smart-classroom.webp';
-import sportsImg from '@assets/photos/sports-exercise.webp';
+import teacherGuidanceImg from '@assets/photos/teacher-guidance.webp';
+import libraryImg from '@assets/photos/library.webp';
+import sportsExerciseImg from '@assets/photos/sports-exercise.webp';
+import auditoriumImg from '@assets/photos/stage-performance.webp';
 import PageHero from '../components/ui/PageHero';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { gsap, prefersReducedMotion, splitWords, SAS_EASE } from '../lib/gsap';
 
-const facilityBentoItems = [
+/*
+ * One row per facility: a fixed-size photo block (one large photo + two small) and two lines of text.
+ * The ids are linked from the menu, search and What's New (classrooms, library, labs, ground).
+ * Photo `pos` keeps the subject in frame when a portrait photo is cropped into a landscape slot.
+ */
+const facilities = [
   {
     id: 'campus',
-    title: 'Main Campus',
-    subtitle: 'A green, secure campus with smart classrooms and safe spaces for young learners.',
-    tag: 'Main Campus',
-    category: 'academic',
-    tagColor: 'bg-[#faba28] text-[#0b2a63] font-black',
-    image: exteriorImg,
-    span: 'lg:col-span-2 lg:row-span-2 min-h-[380px] sm:min-h-[440px] lg:min-h-[500px]',
-    icon: Building2,
-    badgeFeatures: ['Green Campus', 'Estd. 2004', 'CCTV Secured'],
-    details: 'Our main campus in Ghaziabad has classroom blocks, sports grounds, smart classrooms, and labs for students from Nursery to Class X.'
+    name: 'Main Campus',
+    line: 'Nursery to Class X on one secure campus in Ghaziabad.',
+    tags: ['CCTV secured', 'Play area', 'Estd. 2004'],
+    photos: [
+      { src: exteriorImg, alt: 'Radha Krishna Public School building' },
+      { src: schoolBuildingImg, alt: 'Front of the school building', pos: 'object-top' },
+      { src: playAreaImg, alt: 'Children on the merry-go-round in the play area' }
+    ]
+  },
+  {
+    id: 'classrooms',
+    name: 'Smart Classrooms',
+    line: 'Smart boards in class, and focused board prep for IX–X.',
+    tags: ['Smart boards', 'Revision tests', 'Board prep'],
+    photos: [
+      { src: classroomSeniorImg, alt: 'Senior students writing in class' },
+      { src: smartClassImg, alt: 'Animated lesson on the classroom smart board', pos: 'object-top' },
+      { src: teacherGuidanceImg, alt: 'Teacher helping students at their desks', pos: 'object-[center_70%]' }
+    ]
   },
   {
     id: 'library',
-    anchorId: 'library',
-    title: 'Library',
-    subtitle: '20,000+ books, computers with internet, and a quiet reading area.',
-    tag: 'Library',
-    category: 'library',
-    tagColor: 'bg-[#0b2a63] text-white font-bold',
-    image: libraryImg,
-    span: 'lg:col-span-1 min-h-[230px] sm:min-h-[240px]',
-    icon: BookOpen,
-    badgeFeatures: ['20,000+ Books', 'Reading Area'],
-    details: 'Over 20,000 books, magazines, and reference materials, with computers and internet access for project work and reading.'
+    name: 'Library',
+    line: 'Over 20,000 books and a quiet place to read.',
+    tags: ['20,000+ books', 'Reading area', 'Internet access'],
+    photos: [
+      { src: '/photo/story-21.jpeg', alt: 'Students reading in the library' },
+      { src: libraryImg, alt: 'Library shelves and issue desk' },
+      { src: '/photo/story-23.jpeg', alt: 'Students at work in the library' }
+    ]
   },
   {
-    id: 'senior-wing',
-    anchorId: 'classrooms',
-    title: 'Secondary Wing (Classes IX–X)',
-    subtitle: 'Smart classrooms, board exam guidance, and science labs for Classes IX and X.',
-    tag: 'Academics',
-    category: 'academic',
-    tagColor: 'bg-[#a22634] text-white font-bold',
-    image: classroomImg,
-    span: 'lg:col-span-1 min-h-[230px] sm:min-h-[240px]',
-    icon: ShieldCheck,
-    isFeatured: true, // Signature amber border from reference design
-    badgeFeatures: ['Smart Classrooms', 'Board Exam Prep', 'Experienced Teachers'],
-    details: 'Smart classrooms for Classes IX and X with focused CBSE board preparation, regular revision tests, and subject mentoring by experienced faculty.'
+    id: 'labs',
+    name: 'Computer & Science Labs',
+    line: 'Hands-on computing, and science models students build themselves.',
+    tags: ['Computer lab', 'Science models', 'Exhibitions'],
+    photos: [
+      { src: '/photo/story-20.jpeg', alt: 'Students at work in the computer lab' },
+      { src: '/photo/story-15.jpeg', alt: 'Students presenting science models' },
+      { src: '/photo/story-32.jpeg', alt: 'Students explaining a project at the exhibition' }
+    ]
   },
   {
-    id: 'sports',
-    anchorId: 'ground',
-    title: 'Sports Grounds',
-    subtitle: 'Cricket, badminton, basketball, and athletics, with trained sports coaches.',
-    tag: 'Sports',
-    category: 'sports',
-    tagColor: 'bg-[#a22634] text-white font-bold',
-    image: sportsImg,
-    span: 'lg:col-span-2 min-h-[240px] sm:min-h-[260px]', // wide card fills the row the STEM lab used to share
-    icon: Trophy,
-    badgeFeatures: ['Cricket', 'Basketball', 'Trained Coaches'],
-    details: 'Cricket practice nets, a basketball court, badminton courts, and track and field training under trained physical education teachers.'
+    id: 'ground',
+    name: 'Sports Grounds',
+    line: 'Cricket, basketball, badminton and athletics, coached by PE teachers.',
+    tags: ['Cricket nets', 'Basketball', 'Athletics'],
+    photos: [
+      { src: '/photo/story-19.jpeg', alt: 'Young students playing outdoors' },
+      { src: sportsExerciseImg, alt: 'Warm-up exercises on the lawn' },
+      { src: '/photo/story-27.jpeg', alt: 'The school football team in kit' }
+    ]
   },
   {
-    id: 'arts',
-    title: 'Auditorium',
-    subtitle: 'A hall for assemblies, plays, and annual functions.',
-    tag: 'Performing Arts',
-    category: 'arts',
-    tagColor: 'bg-[#faba28] text-[#071f4c] font-bold',
-    image: slide5Img,
-    span: 'lg:col-span-1 min-h-[240px] sm:min-h-[260px]',
-    icon: Music,
-    badgeFeatures: ['Large Stage', 'Sound System', 'Annual Functions'],
-    details: 'A large hall with a stage and sound system, used for plays, classical dance, music performances, and school events.'
+    id: 'auditorium',
+    name: 'Auditorium',
+    line: 'A stage for assemblies, plays, dance and the annual function.',
+    tags: ['Stage', 'Sound system', 'Annual function'],
+    photos: [
+      { src: auditoriumImg, alt: 'Students in costume on stage' },
+      { src: '/photo/story-26.jpeg', alt: 'Costumed performance at a school event' },
+      { src: '/photo/story-11.jpeg', alt: 'Little ones in costume with their teachers' }
+    ]
   }
 ];
 
-export default function FacilitiesPage({ onOpenAdmission }) {
-  const [selectedFacility, setSelectedFacility] = useState(null);
-  const [activeCategory, setActiveCategory] = useState('all');
-  useBodyScrollLock(!!selectedFacility);
+// Two moving photo rows near the end of the page (photos not already used above).
+const ph = (n, label) => ({ src: `/photo/story-${n}.jpeg`, label });
+const stripTop = [
+  ph('01', 'Drawing competition'),
+  ph('17', 'Yellow Day in pre-primary'),
+  ph('03', 'Certificate day'),
+  ph('12', 'Nature exhibition'),
+  ph('18', 'Learning numbers'),
+  ph('07', 'Class activity'),
+  ph('13', 'Project display')
+];
+const stripBottom = [
+  ph('30', 'Investiture ceremony'),
+  ph('22', 'Traditional dress day'),
+  ph('09', 'Festival costumes'),
+  ph('29', 'Class outing'),
+  ph('24', 'Celebration in the courtyard'),
+  ph('25', 'Dress-up day'),
+  ph('06', 'Juniors with their certificates'),
+  ph('28', 'Decorated for a festival')
+];
 
-  const filteredItems = activeCategory === 'all' 
-    ? facilityBentoItems 
-    : facilityBentoItems.filter(item => item.category === activeCategory);
+const heroFacts = [
+  { value: '6', label: 'Facilities' },
+  { value: '20,000+', label: 'Library books' },
+  { value: '13', label: 'Classes, Nursery–X' },
+  { value: '2004', label: 'Established' }
+];
+
+/** Desktop header panel: three overlapping photos. Each tile is revealed by PageHero's photo animation. */
+function HeroCollage() {
+  const tile = 'absolute overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]';
+  return (
+    <div className="relative h-[470px] ml-auto max-w-[520px]">
+      <div data-hero="photo" className={`${tile} right-0 top-0 w-[80%] h-[76%] rounded-3xl rounded-tl-[100px] border-4 border-white/15`}>
+        <img src={exteriorImg} alt="" className="w-full h-full object-cover" />
+        <span className="absolute right-4 top-4 bg-[#faba28] text-[#0b2a63] font-bebas text-lg tracking-wider px-4 py-1 rounded-full shadow-lg">
+          Ghaziabad Campus
+        </span>
+      </div>
+      <div data-hero="photo" className={`${tile} left-0 bottom-4 w-[48%] aspect-[4/3] rounded-2xl border-4 border-[#071f4c]`}>
+        <img src="/photo/story-21.jpeg" alt="" className="w-full h-full object-cover" />
+      </div>
+      <div data-hero="photo" className={`${tile} right-4 bottom-0 w-[40%] aspect-square rounded-2xl rounded-br-[60px] border-4 border-[#071f4c]`}>
+        <img src={auditoriumImg} alt="" className="w-full h-full object-cover" />
+      </div>
+    </div>
+  );
+}
+
+/** One endlessly scrolling row; the list is doubled so the loop is seamless. Pauses on hover. */
+function PhotoRow({ photos, reverse = false }) {
+  return (
+    <div className={reverse ? 'animate-marquee animate-marquee-reverse' : 'animate-marquee'}>
+      {[...photos, ...photos].map((p, i) => (
+        <figure
+          key={i}
+          className={`group relative h-36 sm:h-48 mr-3 shrink-0 overflow-hidden rounded-xl bg-[#0b2a63] ${
+            i % 3 === 1 ? 'w-44 sm:w-56' : 'w-60 sm:w-80'
+          }`}
+        >
+          <img
+            src={p.src}
+            alt=""
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <figcaption className="absolute inset-x-0 bottom-0 px-3 py-2.5 bg-gradient-to-t from-[#040f26]/90 to-transparent text-xs font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            {p.label}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function Photo({ p, className = '', main = false, onOpen }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`Enlarge photo: ${p.alt}`}
+      data-photo={main ? 'main' : 'thumb'}
+      className={`relative overflow-hidden rounded-xl bg-slate-200 group cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-[#faba28] ${className}`}
+    >
+      <img
+        src={p.src}
+        alt={p.alt}
+        loading="lazy"
+        className={`absolute inset-0 w-full h-full object-cover ${p.pos || ''} transition-transform duration-700 ease-out group-hover:scale-105`}
+      />
+      {/* Caption + enlarge hint, shown on hover / keyboard focus */}
+      <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 sm:p-4 bg-gradient-to-t from-[#071f4c]/85 to-transparent text-left text-white opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-300">
+        <span className={`font-semibold leading-snug ${main ? 'text-sm' : 'text-xs'}`}>{p.alt}</span>
+        <Expand className="w-4 h-4 shrink-0 text-[#faba28]" />
+      </span>
+    </button>
+  );
+}
+
+/** Full-screen viewer for one facility's photos: arrows, keyboard and Esc. */
+function Lightbox({ facility, index, onClose, onStep }) {
+  useBodyScrollLock(true);
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight') onStep(1);
+      if (e.key === 'ArrowLeft') onStep(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose, onStep]);
+
+  const p = facility.photos[index];
+  const total = facility.photos.length;
+  const arrow =
+    'hidden sm:flex absolute top-1/2 -translate-y-1/2 w-12 h-12 items-center justify-center rounded-full bg-white/10 hover:bg-[#faba28] hover:text-[#0b2a63] text-white transition-colors cursor-pointer';
 
   return (
-    <div className="bg-[#f8f9fa] text-slate-800 min-h-screen relative overflow-hidden">
-      
-      {/* 1. Header Section (Clean Institutional Architecture - No Pill) */}
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${facility.name} photos`}
+      className="fixed inset-0 z-50 bg-[#040f26]/95 backdrop-blur-md flex flex-col animate-fadeIn"
+      onClick={onClose}
+    >
+      <div className="flex items-center justify-between px-4 sm:px-8 pt-4 sm:pt-6 text-white" onClick={(e) => e.stopPropagation()}>
+        <p className="font-bebas text-2xl tracking-wide">
+          {facility.name} <span className="text-white/40 text-xl">{index + 1} / {total}</span>
+        </p>
+        <button
+          onClick={onClose}
+          className="w-11 h-11 flex items-center justify-center rounded-full bg-white/10 hover:bg-[#a22634] text-white transition-colors cursor-pointer"
+          aria-label="Close photo"
+        >
+          <X className="w-5 h-5" />
+        </button>
+      </div>
+
+      <div className="relative flex-1 flex items-center justify-center px-4 sm:px-24 py-4 min-h-0">
+        <img
+          key={p.src}
+          src={p.src}
+          alt={p.alt}
+          onClick={(e) => { e.stopPropagation(); onStep(1); }}
+          className="max-h-full max-w-full object-contain rounded-xl shadow-2xl animate-fadeIn cursor-pointer"
+        />
+        <button onClick={(e) => { e.stopPropagation(); onStep(-1); }} className={`${arrow} left-6`} aria-label="Previous photo">
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button onClick={(e) => { e.stopPropagation(); onStep(1); }} className={`${arrow} right-6`} aria-label="Next photo">
+          <ChevronRight className="w-6 h-6" />
+        </button>
+      </div>
+
+      <p className="text-center text-sm text-white/80 px-4 pb-6">{p.alt}</p>
+    </div>
+  );
+}
+
+function FacilityRow({ f, index, onOpen }) {
+  const flip = index % 2 === 1;
+  const [main, a, b] = f.photos;
+  return (
+    <section
+      id={f.id}
+      data-fac={flip ? 'right' : 'left'}
+      className={`scroll-mt-28 py-14 sm:py-20 ${flip ? 'bg-white border-y border-slate-200' : ''}`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+        {/* Photo block: fixed height on desktop, fixed ratios on mobile, so every row is the same size. */}
+        <div className={`lg:col-span-8 grid grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 gap-2 sm:gap-3 lg:h-[440px] ${flip ? 'lg:order-2' : ''}`}>
+          <Photo p={main} main onOpen={() => onOpen(0)} className="col-span-2 lg:row-span-2 aspect-[16/10] lg:aspect-auto" />
+          <Photo p={a} onOpen={() => onOpen(1)} className="aspect-square lg:aspect-auto" />
+          <Photo p={b} onOpen={() => onOpen(2)} className="aspect-square lg:aspect-auto" />
+        </div>
+
+        <div className="lg:col-span-4">
+          <h2 data-fac-title className="font-bebas text-4xl sm:text-5xl tracking-wide leading-[0.95] text-[#0b2a63]">
+            {f.name}
+          </h2>
+          <span data-fac-rule className="block mt-4 h-[3px] w-14 bg-[#faba28]" />
+          <p data-fac-text className="mt-4 text-[15px] sm:text-base text-slate-600 leading-relaxed">{f.line}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {f.tags.map((t) => (
+              <li
+                key={t}
+                data-fac-tag
+                className="px-3 py-1.5 border border-slate-300 text-xs font-bold uppercase tracking-wider text-[#0b2a63]"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function FacilitiesPage({ onOpenAdmission, onOpenVisit }) {
+  const rowsRef = useRef(null);
+  const [viewer, setViewer] = useState(null); // { fi: facility index, pi: photo index }
+  const closeViewer = useCallback(() => setViewer(null), []);
+  const stepViewer = useCallback(
+    (d) => setViewer((v) => v && { ...v, pi: (v.pi + d + facilities[v.fi].photos.length) % facilities[v.fi].photos.length }),
+    []
+  );
+
+  // Scroll animation for each row: the big photo wipes open from its outer edge while
+  // zooming out, the small photos rise in, then the title, rule, line and tags follow.
+  useLayoutEffect(() => {
+    const root = rowsRef.current;
+    if (!root || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      root.querySelectorAll('[data-fac]').forEach((row) => {
+        const fromRight = row.dataset.fac === 'right';
+        const main = row.querySelector('[data-photo="main"]');
+        const split = splitWords(row.querySelector('[data-fac-title]'));
+
+        const tl = gsap.timeline({
+          defaults: { ease: SAS_EASE },
+          scrollTrigger: { trigger: row, start: 'top 72%', once: true }
+        });
+
+        tl.from(main, {
+          clipPath: fromRight ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)',
+          duration: 1.1,
+          ease: 'expo.inOut',
+          clearProps: 'clipPath'
+        })
+          .from(main.querySelector('img'), { scale: 1.3, duration: 1.5, ease: 'expo.out', clearProps: 'transform' }, 0)
+          .from(
+            row.querySelectorAll('[data-photo="thumb"]'),
+            { autoAlpha: 0, y: 60, duration: 0.9, stagger: 0.12, clearProps: 'all' },
+            0.35
+          )
+          .from(split.words, { yPercent: 110, duration: 0.8, ease: 'power4.out', stagger: 0.06 }, 0.4)
+          .from(row.querySelector('[data-fac-rule]'), { scaleX: 0, transformOrigin: 'left center', duration: 0.6 }, 0.6)
+          .from(row.querySelector('[data-fac-text]'), { autoAlpha: 0, y: 20, duration: 0.6 }, 0.7)
+          .from(row.querySelectorAll('[data-fac-tag]'), { autoAlpha: 0, y: 14, duration: 0.45, stagger: 0.07 }, 0.8);
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div className="bg-[#f8f9fa] text-slate-800 min-h-screen overflow-x-hidden">
       <PageHero
         crumbs={[{ label: 'Campus' }, { label: 'Facilities' }]}
         kicker="Campus & Infrastructure"
         title="Campus &"
         accent="Facilities"
-        subtitle="Take a look at our classrooms, labs, library, sports grounds, and auditorium."
+        subtitle="Everything your child uses in a school day, in pictures."
         image={exteriorImg}
+        media={<HeroCollage />}
       >
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          {['Green Campus', 'Smart Classrooms', 'Sports Grounds'].map((b) => (
-            <span key={b} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold uppercase tracking-wider text-white">
-              <span className="w-1.5 h-1.5 rotate-45 bg-[#faba28]" />
-              {b}
-            </span>
-          ))}
+        <div className="flex flex-wrap items-center gap-3">
+          <button onClick={onOpenVisit} className="btn-sas">
+            Book a Campus Visit <ArrowRight className="w-4 h-4" />
+          </button>
+          <a href="#campus" className="btn-sas-ghost">
+            Take the Tour
+          </a>
         </div>
+
+        {/* Key facts, all taken from the facility rows below */}
+        <dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 max-w-2xl border-t border-white/15">
+          {heroFacts.map((f) => (
+            <div key={f.label} className="pt-4 pr-4 sm:border-r border-white/15 last:border-r-0 sm:pl-4 sm:first:pl-0">
+              <dt className="sr-only">{f.label}</dt>
+              <dd className="font-bebas text-3xl sm:text-4xl leading-none text-[#faba28]">{f.value}</dd>
+              <dd className="mt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white/60">{f.label}</dd>
+            </div>
+          ))}
+        </dl>
       </PageHero>
 
-      {/* Category filter */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 relative z-10">
-        {/* Category Filter Chips */}
-        <div className="flex flex-wrap items-center gap-2 pt-6">
-          <button
-            onClick={() => setActiveCategory('all')}
-            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-              activeCategory === 'all'
-                ? 'bg-[#0b2a63] text-white shadow-md'
-                : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-xs'
-            }`}
-          >
-            All Facilities ({facilityBentoItems.length})
-          </button>
-          <button
-            onClick={() => setActiveCategory('academic')}
-            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-              activeCategory === 'academic'
-                ? 'bg-[#0b2a63] text-white shadow-md'
-                : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-xs'
-            }`}
-          >
-            Academic Wings
-          </button>
-          <button
-            onClick={() => setActiveCategory('sports')}
-            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-              activeCategory === 'sports'
-                ? 'bg-[#0b2a63] text-white shadow-md'
-                : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-xs'
-            }`}
-          >
-            Sports &amp; Athletics
-          </button>
-          <button
-            onClick={() => setActiveCategory('library')}
-            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-              activeCategory === 'library'
-                ? 'bg-[#0b2a63] text-white shadow-md'
-                : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-xs'
-            }`}
-          >
-            Central Library
-          </button>
-          <button
-            onClick={() => setActiveCategory('arts')}
-            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-              activeCategory === 'arts'
-                ? 'bg-[#0b2a63] text-white shadow-md'
-                : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-xs'
-            }`}
-          >
-            Auditorium
-          </button>
-        </div>
-      </section>
-
-      {/* 2. Facilities Bento Grid (Matching Homepage Layout) */}
-      <section className="pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {filteredItems.map((item) => {
-            return (
-              <div
-                key={item.id}
-                id={item.anchorId || item.id}
-                onClick={() => setSelectedFacility(item)}
-                className={`group relative rounded-3xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 border ${
-                  item.isFeatured ? 'border-[#faba28] ring-2 ring-[#faba28]/50' : 'border-slate-200/80 hover:border-slate-400'
-                } ${item.span}`}
+      {/* Contents: each entry jumps to its row. */}
+      <nav aria-label="Facilities on this page" className="bg-white border-b border-slate-200">
+        <ol className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto">
+          {facilities.map((f) => (
+            <li key={f.id} className="shrink-0">
+              <a
+                href={`#${f.id}`}
+                className="block px-4 first:pl-0 py-4 text-sm font-semibold text-slate-600 hover:text-[#a22634] transition-colors whitespace-nowrap border-b-2 border-transparent hover:border-[#a22634]"
               >
-                {/* Background Image */}
-                <img 
-                  src={item.image} 
-                  alt={item.title} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  loading="lazy"
-                />
-                
-                {/* Contrast Gradient Overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071f4c] via-[#071f4c]/40 to-transparent opacity-90 group-hover:opacity-85 transition-opacity" />
+                {f.name}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
-                {/* Top Badge Strip */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                  <span className={`text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm ${item.tagColor}`}>
-                    {item.tag}
-                  </span>
-                  <div className="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-white flex items-center justify-center group-hover:rotate-45 group-hover:bg-[#faba28] group-hover:text-[#0b2a63] transition-all duration-300">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </div>
-                </div>
-
-                {/* Bottom Content Card */}
-                <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-white z-10">
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <span className="w-1.5 h-4 bg-[#faba28] rounded-full" />
-                    <h3 className="text-lg sm:text-xl font-bold heading-serif text-white group-hover:text-[#faba28] transition-colors">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="text-xs text-slate-300 line-clamp-2 font-normal leading-relaxed">
-                    {item.subtitle}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ─── Architectural Section Divider Line & Badge ─── */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16 relative z-10">
-        <div className="relative flex items-center justify-center">
-          <div className="w-full h-[2px] bg-gradient-to-r from-transparent via-[#faba28]/80 to-transparent shadow-xs" />
-          <div className="absolute px-5 py-2 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-sm flex items-center gap-2.5 text-xs font-black uppercase tracking-wider text-slate-800 select-none">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#faba28] shadow-[0_0_8px_#faba28] animate-pulse" />
-            <span className="text-[#0b2a63] font-black">CAMPUS VISITS &amp; TOURS</span>
-            <span className="text-slate-300 font-light">|</span>
-            <span className="text-[#a22634] font-black flex items-center gap-1.5">
-              <span>EXPLORE TODAY</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </div>
-        </div>
+      {/* A plain div, not a section, so the hero's generic fade-in leaves these rows to their own animation. */}
+      <div ref={rowsRef}>
+        {facilities.map((f, i) => (
+          <FacilityRow key={f.id} f={f} index={i} onOpen={(pi) => setViewer({ fi: i, pi })} />
+        ))}
       </div>
 
-      {/* 3. Campus Walkthrough CTA Banner */}
-      <section className="pb-16 sm:pb-20 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-r from-[#071f4c] via-[#0b2a63] to-[#071f4c] text-white p-8 sm:p-12 lg:p-14 text-center relative overflow-hidden shadow-2xl border-t-2 border-t-[#faba28]/70 border-x border-b border-[#0b2a63]/40">
-            
-            <span className="inline-block text-xs uppercase font-black tracking-widest text-[#faba28] mb-2">
-              VISIT RADHA KRISHNA PUBLIC SCHOOL • ESTD. 2004
-            </span>
-
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black heading-serif mb-4 text-white">
-              Visit Our Campus
+      {/* Life on campus: two photo rows drifting in opposite directions, faded at the edges. */}
+      <section className="py-12 sm:py-14 bg-[#071f4c] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#faba28]">Around the campus</p>
+            <h2 className="font-bebas text-4xl sm:text-5xl tracking-wide leading-none mt-2 text-white">
+              A Normal Week at <span className="text-[#faba28]">RKPS</span>
             </h2>
+          </div>
+          <Link
+            to="/gallery"
+            className="inline-flex items-center gap-2 text-sm font-bold text-white/80 hover:text-[#faba28] transition-colors group"
+          >
+            See the full gallery <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+        <div
+          className="space-y-3"
+          style={{
+            maskImage: 'linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)'
+          }}
+        >
+          <PhotoRow photos={stripTop} />
+          <PhotoRow photos={stripBottom} reverse />
+        </div>
+      </section>
 
-            <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mb-8 font-normal leading-relaxed">
-              Book a guided tour with our admissions team to see our classrooms, labs, and sports grounds.
+      {/* Closing call to action, same band as the Admissions page */}
+      <section className="border-t-4 border-[#a22634] bg-[#0b2a63] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div>
+            <h2 className="font-bebas text-3xl sm:text-4xl tracking-wide leading-none">
+              See it for <span className="text-[#faba28]">yourself</span>
+            </h2>
+            <p className="mt-1.5 text-sm text-white/75 max-w-xl">
+              Visit Monday to Saturday and we’ll show you round.
             </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <button
-                onClick={onOpenAdmission}
-                className="font-bebas px-8 py-3.5 rounded-full bg-[#faba28] hover:bg-[#faba28] text-[#0b2a63] text-base sm:text-lg uppercase tracking-wider transition-all shadow-[0_4px_20px_rgba(245,158,11,0.4)] hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
-              >
-                <span>Apply for Admission 2027–28</span>
-                <ArrowRight className="w-4 h-4 text-[#0b2a63]" />
-              </button>
-
-              <Link
-                to="/contact"
-                className="font-bebas px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-base sm:text-lg uppercase tracking-wider transition-all cursor-pointer"
-              >
-                Schedule Guided Tour
-              </Link>
-            </div>
-
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              onClick={onOpenVisit}
+              className="inline-flex items-center gap-2 h-11 px-6 bg-[#faba28] hover:bg-white text-[#0b2a63] font-bebas text-xl tracking-wider transition-colors cursor-pointer"
+            >
+              Book a Visit <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={onOpenAdmission}
+              className="inline-flex items-center gap-2 h-11 px-5 border border-white/40 hover:border-white font-bebas text-xl tracking-wider transition-colors cursor-pointer"
+            >
+              Apply for 2027–28
+            </button>
+            <a
+              href="tel:9810624925"
+              className="inline-flex items-center gap-2 h-11 px-2 font-bebas text-xl tracking-wider text-white/80 hover:text-white transition-colors"
+            >
+              <Phone className="w-4 h-4" /> 98106 24925
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Interactive Facility Detail Lightbox Modal */}
-      {selectedFacility && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#071f4c]/80 backdrop-blur-sm animate-in fade-in duration-200"
-          onClick={() => setSelectedFacility(null)}
-        >
-          <div 
-            className="modal-panel relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 text-[#0b2a63]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Header Image */}
-            <div className="relative h-48 sm:h-72 w-full bg-[#071f4c]">
-              <img 
-                src={selectedFacility.image} 
-                alt={selectedFacility.title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071f4c] via-[#071f4c]/30 to-transparent" />
-              
-              <button 
-                onClick={() => setSelectedFacility(null)}
-                className="absolute top-3 right-3 w-11 h-11 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center backdrop-blur-md transition-transform hover:scale-110 active:scale-90 cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="absolute bottom-5 left-6 right-6 text-white">
-                <span className={`text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-2 shadow-sm ${selectedFacility.tagColor}`}>
-                  {selectedFacility.tag}
-                </span>
-                <h3 className="text-xl sm:text-2xl font-black heading-serif text-white">
-                  {selectedFacility.title}
-                </h3>
-              </div>
-            </div>
-
-            {/* Modal Body */}
-            <div className="p-6 sm:p-8 space-y-5 bg-slate-50/50">
-              <div>
-                <h4 className="text-xs font-bold text-[#a22634] uppercase tracking-widest mb-1.5">
-                  Facility Overview
-                </h4>
-                <p className="text-sm text-slate-700 leading-relaxed font-medium">
-                  {selectedFacility.details}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2.5">
-                  Key Infrastructure Highlights
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {selectedFacility.badgeFeatures.map((feat, idx) => (
-                    <div key={idx} className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-xs text-xs font-semibold text-slate-800">
-                      <CheckCircle2 className="w-4 h-4 text-[#a22634] shrink-0" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span className="text-xs text-slate-500 font-medium">
-                  Campus tours available Monday to Saturday.
-                </span>
-                <div className="flex items-center gap-3 w-full sm:w-auto">
-                  <button
-                    onClick={() => setSelectedFacility(null)}
-                    className="font-bebas w-full sm:w-auto px-5 py-2.5 rounded-full border border-slate-300 text-slate-700 hover:bg-slate-100 text-base sm:text-lg uppercase tracking-wider transition-colors cursor-pointer"
-                  >
-                    Close
-                  </button>
-                  <button
-                    onClick={() => {
-                      setSelectedFacility(null);
-                      if (onOpenAdmission) onOpenAdmission();
-                    }}
-                    className="font-bebas w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#0b2a63] hover:bg-[#faba28] hover:text-[#0b2a63] text-white text-base sm:text-lg uppercase tracking-wider text-center transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
-                  >
-                    <span>Schedule Campus Visit</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
+      {viewer && (
+        <Lightbox facility={facilities[viewer.fi]} index={viewer.pi} onClose={closeViewer} onStep={stepViewer} />
       )}
-
     </div>
   );
 }

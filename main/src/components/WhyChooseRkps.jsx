@@ -195,7 +195,10 @@ export default function WhyChooseRkps() {
                   muted={videoMuted}
                   ref={(el) => {
                     videoRef.current = el;
-                    if (el) el.muted = videoMuted; // React's `muted` prop alone can block iOS autoplay
+                    if (el) {
+                      el.muted = videoMuted; // React's `muted` prop alone can block iOS autoplay
+                      el.volume = 0.7; // principal's video plays at 70% volume
+                    }
                   }}
                   playsInline
                   preload="auto"

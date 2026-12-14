@@ -2,14 +2,15 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { STUDENT_TESTIMONIALS } from '../data/rkpsData';
 import { prefersReducedMotion } from '../lib/gsap';
+import { playWithSound } from '../lib/playWithSound';
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /**
- * One 9:16 reel. The active card plays (muted by default) with its own controls;
+ * One 9:16 reel. The active card plays (sound on by default) with its own controls;
  * side cards show the poster and become active when tapped.
  */
-function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, onTogglePlay, onToggleMute, onEnded, onSelect, noun = 'student story' }) {
+function VideoCard({ item, active, playing, muted, setMuted, volume = 1, time, shouldPlay, videoRef, onTogglePlay, onToggleMute, onEnded, onSelect, noun = 'student story' }) {
   const localRef = useRef(null);
   const [duration, setDuration] = useState(0);
 
@@ -17,12 +18,16 @@ function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, o
     if (localRef.current) localRef.current.muted = muted;
   }, [muted]);
 
+  useEffect(() => {
+    if (localRef.current) localRef.current.volume = volume;
+  }, [volume, item.video]);
+
   // Start the active reel from the top whenever it becomes active and is on screen; stop the others.
   useEffect(() => {
     const vid = localRef.current;
     if (!vid) return;
     if (active && shouldPlay) {
-      vid.play().catch(() => {});
+      playWithSound(vid, muted, setMuted);
     } else {
       vid.pause();
       if (!active) vid.currentTime = 0;
@@ -125,6 +130,7 @@ function VideoCard({ item, active, playing, muted, time, shouldPlay, videoRef, o
                 e.stopPropagation();
                 onToggleMute();
               }}
+              data-video-mute
               aria-label={muted ? 'Unmute video' : 'Mute video'}
               className="w-11 h-11 rounded-full flex items-center justify-center hover:text-[#faba28] cursor-pointer"
             >
@@ -158,12 +164,14 @@ export default function StudentTestimonials({
   eyebrow = 'Real Stories',
   label = 'Student video stories',
   noun = 'student story',
-  light = false // light page background (parent reviews): darker eyebrow, arrows and dots
+  light = false, // light page background (parent reviews): darker eyebrow, arrows and dots
+  volume = 1 // playback volume, 0–1
 }) {
   const len = items.length;
   const [activeIndex, setActiveIndex] = useState(Math.min(1, len - 1));
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
+  // Sound on by default (falls back to muted until the first click/tap if the browser blocks it).
+  const [muted, setMuted] = useState(false);
   const [time, setTime] = useState(0);
   const [inView, setInView] = useState(false);
 
@@ -242,7 +250,7 @@ export default function StudentTestimonials({
   const nextIndex = (activeIndex + 1) % len;
   const autoplay = inView && !prefersReducedMotion();
 
-  const shared = { muted, noun, time: 0, playing: false, shouldPlay: false, onToggleMute: () => setMuted((m) => !m) };
+  const shared = { muted, setMuted, volume, noun, time: 0, playing: false, shouldPlay: false, onToggleMute: () => setMuted((m) => !m) };
 
   return (
     <div ref={rootRef} className={className} role="region" aria-roledescription="carousel" aria-label={label}>

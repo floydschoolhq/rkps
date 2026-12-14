@@ -188,6 +188,7 @@ function AppShell() {
               <SubpageWrapper>
                 <FacilitiesPage
                   onOpenAdmission={() => setAdmissionOpen(true)}
+                  onOpenVisit={() => setVisitOpen(true)}
                 />
               </SubpageWrapper>
             }
@@ -196,7 +197,7 @@ function AppShell() {
             path="/admissions"
             element={
               <SubpageWrapper>
-                <AdmissionsPage onOpenAdmission={() => setAdmissionOpen(true)} />
+                <AdmissionsPage />
               </SubpageWrapper>
             }
           />

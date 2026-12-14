@@ -20,6 +20,8 @@ import logoImg from '@assets/logo.jpg';
  * @param {string} photoShape  Tailwind aspect/size classes for the photo panel; defaults to a 4:5
  *                             portrait frame. Pass e.g. 'aspect-[4/3]' for wide (landscape) photos.
  * @param {React.ReactNode} children  extra actions (buttons, filter chips) under the intro
+ * @param {React.ReactNode} media     optional custom desktop panel (e.g. a photo collage) instead of the
+ *                                    single photo; mark its tiles data-hero="photo" to get the reveal.
  */
 export default function PageHero({
   crumbs = [],
@@ -29,7 +31,8 @@ export default function PageHero({
   subtitle,
   image,
   photoShape = 'aspect-[4/5] max-h-[460px]',
-  children
+  children,
+  media
 }) {
   const heroRef = useRef(null);
 
@@ -78,7 +81,7 @@ export default function PageHero({
       <div aria-hidden="true" className="absolute -top-40 right-1/3 w-[30rem] h-[30rem] rounded-full bg-[#1d4fa8]/30 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-10 items-center py-16 sm:py-20 lg:py-24">
-        <div className={image ? 'lg:col-span-7' : 'lg:col-span-10'}>
+        <div className={image || media ? 'lg:col-span-7' : 'lg:col-span-10'}>
           <nav data-hero="crumb" aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-white/55 mb-6">
             <Link to="/" className="hover:text-[#faba28] transition-colors">Home</Link>
             {crumbs.map((c, i) => (
@@ -114,7 +117,9 @@ export default function PageHero({
           </div>
         </div>
 
-        {image && (
+        {media && <div className="hidden lg:block lg:col-span-5">{media}</div>}
+
+        {image && !media && (
           <div className="hidden lg:block lg:col-span-5">
             <div
               data-hero="photo"

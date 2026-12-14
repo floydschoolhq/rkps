@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Download, Minus, Phone, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageHero from '../components/ui/PageHero';
+import AdmissionApplicationForm from '../components/AdmissionApplicationForm';
 import admHeroImg from '@assets/photos/students-smiling.webp';
 
 const steps = [
@@ -55,7 +56,7 @@ const faqs = [
   },
   {
     q: 'Is school transport available?',
-    a: 'Yes. RKPS buses have GPS tracking, CCTV and a female attendant, and cover the main areas around the school. Transport fees are by route (₹2,100 – ₹2,800 per month); see the fee structure for the areas covered.'
+    a: 'Yes. Transport fees depend on the route (₹2,100 – ₹2,800 per month); see the fee structure for the areas covered. If you need it, choose “Yes” under School Transport in the application form.'
   },
   {
     q: 'Which classes does RKPS offer?',
@@ -80,7 +81,7 @@ function SectionHead({ label, title, light = false, aside }) {
   );
 }
 
-export default function AdmissionsPage({ onOpenAdmission }) {
+export default function AdmissionsPage() {
   const [openFaq, setOpenFaq] = useState(0);
 
   return (
@@ -94,9 +95,9 @@ export default function AdmissionsPage({ onOpenAdmission }) {
         image={admHeroImg}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <button onClick={onOpenAdmission} className="btn-sas">
+          <a href="#apply-online" className="btn-sas">
             Apply Online Now <ArrowRight className="w-4 h-4" />
-          </button>
+          </a>
           <Link to="/contact" className="btn-sas-ghost">Schedule a Campus Visit</Link>
         </div>
       </PageHero>
@@ -192,7 +193,17 @@ export default function AdmissionsPage({ onOpenAdmission }) {
         </div>
       </section>
 
-      {/* 4. FAQ: hairline list, plus / minus */}
+      {/* 4. Online application form, modelled on the school's printed form (parts A–G) */}
+      <section id="apply-online" className="scroll-mt-24 py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHead
+          label="Session 2027–28 • Nursery to Class X"
+          title="Online Application Form"
+          aside={<p className="text-sm text-slate-500 max-w-sm sm:text-right">Fields marked <span className="text-[#a22634] font-bold">*</span> are required. It takes about five minutes.</p>}
+        />
+        <AdmissionApplicationForm />
+      </section>
+
+      {/* 5. FAQ: hairline list, plus / minus */}
       <section className="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHead label="Questions" title="Frequently Asked" />
         <div className="border-b border-slate-300">
@@ -221,7 +232,7 @@ export default function AdmissionsPage({ onOpenAdmission }) {
         </div>
       </section>
 
-      {/* 5. Closing call to action */}
+      {/* 6. Closing call to action */}
       <section className="border-t-4 border-[#a22634] bg-[#0b2a63] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div>
@@ -229,16 +240,16 @@ export default function AdmissionsPage({ onOpenAdmission }) {
               Ready to join <span className="text-[#faba28]">RKPS?</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-white/75 max-w-xl">
-              Apply online in a few minutes, or call the admissions desk and we’ll guide you through every step.
+              Fill in the form above, or call the admissions desk and we’ll guide you through every step.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              onClick={onOpenAdmission}
-              className="inline-flex items-center gap-2 h-12 px-7 bg-[#faba28] hover:bg-white text-[#0b2a63] font-bebas text-xl tracking-wider transition-colors cursor-pointer"
+            <a
+              href="#apply-online"
+              className="inline-flex items-center gap-2 h-12 px-7 bg-[#faba28] hover:bg-white text-[#0b2a63] font-bebas text-xl tracking-wider transition-colors"
             >
               Apply Now <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
             <a
               href="tel:9810624925"
               className="inline-flex items-center gap-2 h-12 px-6 border border-white/40 hover:border-white font-bebas text-xl tracking-wider transition-colors"

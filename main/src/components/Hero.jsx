@@ -3,10 +3,12 @@ import { gsap, splitWords, prefersReducedMotion } from '../lib/gsap';
 import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { HERO_SLIDES } from '../data/rkpsData';
 import { useOnScreen } from '../hooks/useOnScreen';
+import { playWithSound } from '../lib/playWithSound';
 
 export default function Hero({ onNavigateAction, onScrollToStages }) {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isMuted, setIsMuted] = useState(true);
+  // Sound on by default (falls back to muted until the first click/tap if the browser blocks it).
+  const [isMuted, setIsMuted] = useState(false);
   const videoRef = useRef(null);
   const sectionRef = useRef(null);
   const mediaRef = useRef(null);
@@ -62,14 +64,20 @@ export default function Hero({ onNavigateAction, onScrollToStages }) {
 
   const active = HERO_SLIDES[currentSlide];
 
-  // Pause the background video when the hero is scrolled out of view; resume when it's back.
+  // Play the video (with sound) only while its slide is showing and the hero is on screen;
+  // pause it when the visitor scrolls away or the slide changes, resume when they come back.
   const heroOnScreen = useOnScreen(sectionRef, 0.15);
+  const videoShowing = heroOnScreen && active.type === 'video';
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
-    if (heroOnScreen) el.play().catch(() => {});
+    if (videoShowing) playWithSound(el, isMuted, setIsMuted);
     else el.pause();
-  }, [heroOnScreen]);
+  }, [videoShowing]);
+
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.muted = isMuted;
+  }, [isMuted]);
 
   // Load slide media only when it's showing or up next, so phones don't download every slide up front.
   const [loaded, setLoaded] = useState(() => new Set([0, 1 % HERO_SLIDES.length]));
@@ -102,7 +110,6 @@ export default function Hero({ onNavigateAction, onScrollToStages }) {
               <video
                 ref={videoRef}
                 src={slide.src}
-                autoPlay
                 loop
                 muted={isMuted}
                 playsInline
@@ -154,6 +161,7 @@ export default function Hero({ onNavigateAction, onScrollToStages }) {
         {active.type === 'video' && (
           <button
             onClick={() => setIsMuted(!isMuted)}
+            data-video-mute
             className="w-10 h-10 rounded-full bg-black/45 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-md border border-white/35 transition-all duration-300 mr-2 cursor-pointer"
             title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
             aria-label="Toggle Video Sound"
