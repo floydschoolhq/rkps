@@ -126,7 +126,7 @@ export default function WhyChooseRkps() {
   return (
     <section
       ref={sectionRef}
-      className={`pt-16 pb-8 sm:pt-24 sm:pb-12 lg:pt-24 lg:pb-16 bg-[#071f4c] text-white relative z-20 overflow-visible watermark-shield-dark ${inView ? 'sas-in-view' : ''
+      className={`pt-16 pb-8 sm:pt-24 sm:pb-12 lg:pt-24 lg:pb-16 bg-[#071f4c] text-white relative z-20 overflow-visible ${inView ? 'sas-in-view' : ''
         }`}
       id="why-choose"
     >
@@ -169,7 +169,6 @@ export default function WhyChooseRkps() {
                 <line key={i} x1={i * 40 - 80} y1="400" x2={i * 40 + 120} y2="0" stroke="currentColor" strokeWidth="1" />
               ))}
             </svg>
-            <div className="absolute inset-0 watermark-shield-dark opacity-70" />
           </div>
 
           {/* Left Column: Overlapping Photo Card Positioned Relative & Animated from Bottom */}
@@ -252,9 +251,9 @@ export default function WhyChooseRkps() {
               {/* Name plate for the Director / Principal tabs: no box, just a soft shade at the foot of the
                   video with a short gold rule, the role as a small gold eyebrow and the name in white. */}
               {active.person && (
-                <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none bg-gradient-to-t from-black/75 via-black/30 to-transparent pt-20 pb-5 sm:pb-6 pl-5 sm:pl-7 pr-20">
+                <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none bg-gradient-to-t from-black/75 via-black/30 to-transparent pt-10 sm:pt-20 pb-3 sm:pb-6 pl-4 sm:pl-7 pr-16 sm:pr-20">
                   <div className="animate-sas-slide-up">
-                    <span className="block w-8 h-[2px] bg-[#faba28] mb-2.5" />
+                    <span className="block w-8 h-[2px] bg-[#faba28] mb-1.5 sm:mb-2.5" />
                     <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.28em] text-[#faba28]">
                       {active.person.role}
                     </div>
@@ -289,7 +288,8 @@ export default function WhyChooseRkps() {
                 return (
                   <div
                     key={i}
-                    className="flex flex-col items-center sm:items-start text-center sm:text-left group"
+                    // Phones show only the first two stats so the card stays short and tidy.
+                    className={`${i >= 2 ? 'hidden sm:flex' : 'flex'} flex-col items-center sm:items-start text-center sm:text-left group`}
                   >
                     <div className="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center text-white/90 group-hover:border-[#faba28] group-hover:text-[#faba28] group-hover:scale-110 transition-all duration-400 ease-sas mb-3 bg-white/5">
                       <IconComponent className="w-5 h-5" />
@@ -301,7 +301,7 @@ export default function WhyChooseRkps() {
                       className="font-bebas text-3xl sm:text-4xl text-[#faba28] tracking-wider leading-none tabular-nums"
                     />
 
-                    <span className="mt-1 text-xs text-white/75 leading-snug">
+                    <span className="mt-1 text-xs text-white/75 leading-snug text-balance">
                       {st.label}
                     </span>
                   </div>

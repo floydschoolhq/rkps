@@ -32,7 +32,7 @@ export default function ComeAndSeeCta({ onOpenAdmission, onOpenVisit }) {
   return (
     <section
       ref={sectionRef}
-      className={`py-20 sm:py-28 bg-white relative overflow-hidden watermark-shield ${
+      className={`py-20 sm:py-28 bg-white relative overflow-hidden ${
         inView ? 'sas-in-view' : ''
       }`}
       id="enquiry"

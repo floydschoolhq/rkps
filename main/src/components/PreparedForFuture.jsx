@@ -12,7 +12,7 @@ export default function PreparedForFuture() {
   return (
     <section
       ref={sectionRef}
-      className={`py-16 sm:py-24 bg-[#f8f9fa] watermark-shield relative overflow-hidden border-t border-slate-200/70 ${
+      className={`py-16 sm:py-24 bg-[#f8f9fa] relative overflow-hidden border-t border-slate-200/70 ${
         inView ? 'sas-in-view' : ''
       }`}
       id="future"
@@ -36,11 +36,9 @@ export default function PreparedForFuture() {
         {/* Curated Parent Video Reviews */}
         <div style={{ transitionDelay: '220ms' }} className="sas-reveal-up mt-10 sm:mt-12">
           <div className="flex items-center justify-center gap-4 mb-7 sm:mb-8">
-            <span className="h-px w-12 sm:w-20 bg-slate-300" />
             <span className="text-[11px] sm:text-xs font-extrabold tracking-[0.22em] text-[#0b2a63] uppercase">
               PARENT VOICES
             </span>
-            <span className="h-px w-12 sm:w-20 bg-slate-300" />
           </div>
 
           {/* Same reel carousel as the student reviews: the centre video autoplays while on screen,

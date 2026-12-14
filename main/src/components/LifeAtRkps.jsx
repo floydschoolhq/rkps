@@ -14,7 +14,7 @@ export default function LifeAtRkps() {
       {/* 2. "WHAT'S YOUR STORY?" Photo Grid (SAS .panel-7 transitions) */}
       <section
         ref={sectionRef}
-        className={`pt-20 sm:pt-28 pb-0 bg-[#052051] text-white relative overflow-hidden watermark-shield-dark ${
+        className={`pt-20 sm:pt-28 pb-0 bg-[#052051] text-white relative overflow-hidden ${
           inView ? 'sas-in-view' : ''
         }`}
       >

@@ -5,7 +5,7 @@ import { gsap, ScrollTrigger, SAS_EASE, prefersReducedMotion, splitWords } from 
 import logoImg from '@assets/logo.jpg';
 
 /**
- * Shared subpage header in the homepage (SAS) language: deep navy band with the dot watermark,
+ * Shared subpage header in the homepage (SAS) language: deep navy band,
  * two-tone Bebas headline (white + gold), gold kicker, crimson rule and a curved photo panel.
  *
  * It also gives the rest of the page the homepage's scroll motion: every section headline and
@@ -69,7 +69,7 @@ export default function PageHero({
   return (
     <section
       ref={heroRef}
-      className="relative bg-[#071f4c] text-white overflow-hidden watermark-shield-dark"
+      className="relative bg-[#071f4c] text-white overflow-hidden"
     >
       {/* Mobile/tablet: photo as a soft backdrop */}
       {image && (

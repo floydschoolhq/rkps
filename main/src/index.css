@@ -186,25 +186,6 @@
 }
 
 @layer utilities {
-  .watermark-shield {
-    background-image: radial-gradient(circle, rgba(11, 42, 99, 0.05) 1.5px, transparent 1.5px);
-    background-size: 20px 20px;
-  }
-
-  .watermark-shield-dark {
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1.5px, transparent 1.5px);
-    background-size: 20px 20px;
-  }
-
-  /* Compatibility utilities for ported subpages */
-  .bg-ravensbourne-dots {
-    background-image:
-      radial-gradient(circle, rgba(155, 35, 53, 0.16) 2px, transparent 2.1px),
-      radial-gradient(circle, rgba(11, 42, 99, 0.12) 2px, transparent 2.1px);
-    background-size: 26px 26px;
-    background-position: 0 0, 13px 13px;
-  }
-
   .glass-card {
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(14px);

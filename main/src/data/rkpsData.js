@@ -311,17 +311,17 @@ export const ALUMNI_TOPPERS = [
 export const PARENT_TESTIMONIALS = [
   {
     title: "Dr. Azad Alam Siddiqui",
-    role: "Father of Tabiyah (VIII A) & Ayesha (II B)",
+    role: "Father • Classes VIII A & II B",
     src: "/videos/parent-review-1.mp4"
   },
   {
     title: "Mrs. Kanika Pandey",
-    role: "Mother of Manika (VI A)",
+    role: "Mother • Class VI A",
     src: "/videos/parent-review-2.mp4"
   },
   {
     title: "Mr. Ratan Pal Singh",
-    role: "Father of Paarth (VIII B)",
+    role: "Father • Class VIII B",
     src: "/videos/parent-review-3.mp4"
   }
 ];

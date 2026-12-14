@@ -10,8 +10,6 @@ const PILLAR_ROUTES = ['/downloads#curriculum', '/vision-mission', '/gallery'];
 export default function CorePillars() {
   const [sectionRef, inView] = useInView();
   const crestRef = useRef(null);
-  const ruleLeftRef = useRef(null);
-  const ruleRightRef = useRef(null);
   const watermarkRef = useRef(null);
   const watermarkDriftRef = useRef(null);
 
@@ -66,12 +64,6 @@ export default function CorePillars() {
           crest,
           { x: offscreenX, rotation: -540, autoAlpha: 0 },
           { x: 0, rotation: 0, autoAlpha: 1, duration: 1.6, ease: 'power3.out', immediateRender: true }
-        )
-        .fromTo(
-          [ruleLeftRef.current, ruleRightRef.current],
-          { scaleX: 0 },
-          { scaleX: 1, duration: 0.6, ease: 'power2.out' },
-          '-=0.45'
         );
 
       ScrollTrigger.create({
@@ -88,7 +80,7 @@ export default function CorePillars() {
   return (
     <section
       ref={sectionRef}
-      className={`py-20 sm:py-28 bg-white relative overflow-hidden watermark-shield ${
+      className={`py-20 sm:py-28 bg-white relative overflow-hidden ${
         inView ? 'sas-in-view' : ''
       }`}
       id="pillars"
@@ -109,14 +101,12 @@ export default function CorePillars() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         {/* Top Center Crest Shield with Horizontal Rule (Exact match of SAS Page 2) */}
         <div className="flex items-center justify-center gap-5 mb-5">
-          <span ref={ruleLeftRef} className="h-px w-16 sm:w-28 bg-slate-200 origin-right" />
           <div
             ref={crestRef}
             className="w-14 h-14 rounded-full border-2 border-[#a22634] p-1 bg-white shadow-md flex items-center justify-center will-change-transform"
           >
             <img src={logoImg} alt="RKPS Crest" className="w-full h-full rounded-full object-cover" />
           </div>
-          <span ref={ruleRightRef} className="h-px w-16 sm:w-28 bg-slate-200 origin-left" />
         </div>
 
         {/* Section Headline in Crimson + Navy Bebas Neue (Matching SAS Page 2) */}
