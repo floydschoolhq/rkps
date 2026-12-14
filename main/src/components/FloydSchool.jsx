@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useInView } from '../hooks/useInView';
+import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsap';
 import { ArrowUpRight } from 'lucide-react';
 import { FLOYD_SCHOOL } from '../data/rkpsData';
 
@@ -31,6 +32,43 @@ export default function FloydSchool() {
   const [sectionRef, inView] = useInView();
   const [active, setActive] = useState(0);
   const steps = FLOYD_SCHOOL.steps;
+  const watermarkRef = useRef(null);
+  const watermarkDriftRef = useRef(null);
+
+  // Background logo watermark, same motion as the RKPS crest in CorePillars: slides in from the left
+  // and eases to a stop, then drifts gently up while the section scrolls past.
+  useEffect(() => {
+    const mark = watermarkRef.current;
+    const drift = watermarkDriftRef.current;
+    if (!mark || !drift || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ paused: true }).fromTo(
+        mark,
+        { xPercent: -120, autoAlpha: 0 },
+        { xPercent: 0, autoAlpha: 1, duration: 1.6, ease: 'power3.out', immediateRender: true }
+      );
+
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 75%',
+        onEnter: () => tl.restart(),
+        onLeaveBack: () => tl.reverse()
+      });
+
+      gsap.fromTo(
+        drift,
+        { y: 60 },
+        {
+          y: -60,
+          ease: 'none',
+          scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: 1 }
+        }
+      );
+    });
+
+    return () => ctx.revert();
+  }, [sectionRef]);
 
   return (
     <section
@@ -49,6 +87,37 @@ export default function FloydSchool() {
           style={{ background: 'radial-gradient(circle, rgba(219,39,119,0.13) 0%, transparent 70%)' }}
         />
       </div>
+
+      {/* Floyd logo watermark in the left background. The logo file is white, so it is used as a mask
+          and filled with a soft dusty blue that stays visible without drawing the eye. */}
+      {FLOYD_SCHOOL.logo && (
+        <div className="absolute left-4 sm:left-16 top-[22%] -translate-y-1/2 w-[640px] sm:w-[900px] opacity-[0.22] pointer-events-none">
+          <div ref={watermarkDriftRef} className="w-full will-change-transform">
+            <div ref={watermarkRef} aria-hidden="true" className="relative w-full aspect-[12/1] will-change-transform">
+              {/* Whole wordmark in dusty blue, then a black copy clipped to just "FLOYD" (left ~44%) */}
+              {[
+                { color: '#7d93ad', clip: undefined },
+                { color: '#000000', clip: 'inset(0 56% 0 0)' },
+              ].map(({ color, clip }) => (
+                <div
+                  key={color}
+                  className="absolute inset-0"
+                  style={{
+                    backgroundColor: color,
+                    clipPath: clip,
+                    WebkitMaskImage: `url(${FLOYD_SCHOOL.logo})`,
+                    maskImage: `url(${FLOYD_SCHOOL.logo})`,
+                    WebkitMaskSize: 'contain',
+                    maskSize: 'contain',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}

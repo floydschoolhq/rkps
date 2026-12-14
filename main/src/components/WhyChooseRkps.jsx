@@ -240,9 +240,9 @@ export default function WhyChooseRkps() {
                   data-video-mute
                   onClick={() => setVideoMuted((m) => !m)}
                   aria-label={videoMuted ? 'Unmute video' : 'Mute video'}
-                  className="absolute bottom-4 right-4 z-10 w-11 h-11 rounded-full bg-black/50 hover:bg-[#a22634] text-white flex items-center justify-center backdrop-blur-md border border-white/30 transition-colors duration-300 cursor-pointer"
+                  className="absolute top-3 right-3 sm:top-auto sm:bottom-4 sm:right-4 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/50 hover:bg-[#a22634] text-white flex items-center justify-center backdrop-blur-md border border-white/30 transition-colors duration-300 cursor-pointer"
                 >
-                  {videoMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5 text-[#faba28]" />}
+                  {videoMuted ? <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" /> : <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#faba28]" />}
                 </button>
               )}
 
@@ -251,7 +251,7 @@ export default function WhyChooseRkps() {
               {/* Name plate for the Director / Principal tabs: no box, just a soft shade at the foot of the
                   video with a short gold rule, the role as a small gold eyebrow and the name in white. */}
               {active.person && (
-                <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none bg-gradient-to-t from-black/75 via-black/30 to-transparent pt-10 sm:pt-20 pb-3 sm:pb-6 pl-4 sm:pl-7 pr-16 sm:pr-20">
+                <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none bg-gradient-to-t from-black/75 via-black/30 to-transparent pt-10 sm:pt-20 pb-3 sm:pb-6 pl-4 sm:pl-7 pr-4 sm:pr-20">
                   <div className="animate-sas-slide-up">
                     <span className="block w-8 h-[2px] bg-[#faba28] mb-1.5 sm:mb-2.5" />
                     <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.28em] text-[#faba28]">

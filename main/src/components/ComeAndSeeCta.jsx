@@ -86,7 +86,7 @@ export default function ComeAndSeeCta({ onOpenAdmission, onOpenVisit }) {
           className="sas-reveal-up mt-14 max-w-2xl mx-auto bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 text-left shadow-lg"
         >
           <div className="text-center mb-6">
-            <h3 className="font-bebas text-2xl sm:text-3xl text-[#0b2a63] tracking-wide uppercase">
+            <h3 className="font-bebas text-lg min-[400px]:text-xl sm:text-3xl text-[#0b2a63] tracking-wide uppercase leading-tight">
               QUICK ADMISSION ENQUIRY (2027–28)
             </h3>
             <p className="text-xs text-slate-500">

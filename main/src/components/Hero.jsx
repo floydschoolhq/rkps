@@ -131,7 +131,7 @@ export default function Hero({ onNavigateAction, onScrollToStages }) {
       </div>
 
       {/* Foreground Hero Content with Keyed SAS Slide-Up Transition */}
-      <div ref={contentRef} className="relative z-20 w-full h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-16 sm:pb-20 md:pb-24 short:pb-14 short:pt-20 text-center items-center">
+      <div ref={contentRef} className="relative z-20 w-full h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-28 sm:pb-20 md:pb-24 short:pb-14 short:pt-20 text-center items-center">
         <div key={currentSlide} className="animate-sas-slide-up flex flex-col items-center">
           <h1 ref={titleRef} className="font-bebas text-5xl sm:text-7xl md:text-8xl lg:text-9xl short:text-5xl text-white tracking-wider leading-[0.9] drop-shadow-lg max-w-5xl uppercase">
             {active.title}
