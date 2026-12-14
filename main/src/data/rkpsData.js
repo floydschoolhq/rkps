@@ -17,6 +17,7 @@ import topper_ashu_sharma from '@assets/toppers/ashu-sharma.webp';
 import floydMentorImg from '@assets/floyd/mentor-lab.webp';
 import floydRoverImg from '@assets/floyd/project-rover.webp';
 import floydBuildImg from '@assets/floyd/step-build.webp';
+import floydLogoImg from '@assets/floyd/floyd-logo.png';
 
 export const SCHOOL_INFO = {
   name: "Radha Krishna Public School",
@@ -393,6 +394,7 @@ export const STUDENT_TESTIMONIALS = [
 // Set `link` to the Floyd School website URL to show a "Learn More" button.
 export const FLOYD_SCHOOL = {
   kicker: "OUR TECHNOLOGY PARTNER",
+  logo: floydLogoImg,
   // RKPS's own wording, not the partner's marketing copy. No class range or partner-wide numbers:
   // the old "Classes 4 to 12" was wrong for RKPS (Nursery to Class X).
   intro:

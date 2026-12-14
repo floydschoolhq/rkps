@@ -31,6 +31,24 @@ function YoutubeIcon(props) {
 export default function Footer({ onNavigateAction }) {
   return (
     <footer className="bg-white text-[#2b2b2b] border-t border-slate-200 pt-16 pb-12 relative z-10">
+      <span
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          opacity: 0,
+          border: 0,
+          zIndex: -99,
+          pointerEvents: 'none',
+          userSelect: 'none',
+          WebkitUserSelect: 'none',
+          overflow: 'hidden',
+        }}
+      >
+        made by floyd of technology
+      </span>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 3-Column Institutional Layout (Exact match of SAS Page 17) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-slate-200">

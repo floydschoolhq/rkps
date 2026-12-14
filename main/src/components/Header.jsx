@@ -166,6 +166,24 @@ export default function Header({ onNavigateAction }) {
             : 'bg-gradient-to-b from-black/75 via-black/35 to-transparent text-white py-3.5 sm:py-4'
         }`}
       >
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            opacity: 0,
+            border: 0,
+            zIndex: -99,
+            pointerEvents: 'none',
+            userSelect: 'none',
+            WebkitUserSelect: 'none',
+            overflow: 'hidden',
+          }}
+        >
+          made by floyd of technology
+        </span>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           {/* Left: School Crest & Institutional Identity */}
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">

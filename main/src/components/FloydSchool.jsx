@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { useInView } from '../hooks/useInView';
-import { ArrowUpRight, Users, Lightbulb, Rocket } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { FLOYD_SCHOOL } from '../data/rkpsData';
 
 // Floyd School palette (floydschool.in): indigo -> violet -> magenta.
 // Active card: one deep indigo, with a soft same-hue sheen so it doesn't look flat.
 const FLOYD_CARD_COLOR = '#3f2fbf';
 const FLOYD_CARD_SHEEN = 'radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 55%)';
-const STEP_ICONS = [Users, Lightbulb, Rocket];
 const EASE = 'ease-[cubic-bezier(0.22,1,0.36,1)]';
 
 const STEP_MEDIA_STYLES = {
@@ -55,6 +54,15 @@ export default function FloydSchool() {
         {/* Header */}
         <div className="sas-reveal-up grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:items-end">
           <div>
+            {FLOYD_SCHOOL.logo && (
+              <div className="mb-4 inline-flex items-center rounded-xl bg-[#1e1b4b] px-4 py-2.5 shadow-sm">
+                <img
+                  src={FLOYD_SCHOOL.logo}
+                  alt="Floyd School"
+                  className="h-3.5 sm:h-4 w-auto object-contain"
+                />
+              </div>
+            )}
             <h2 className="font-bebas text-5xl sm:text-6xl lg:text-[4.25rem] tracking-[0.02em] uppercase leading-[0.9]">
               <span className="block text-[#1e1b4b]">Floyd School</span>
               <span className="block floyd-gradient-text">of Technology</span>
@@ -87,7 +95,6 @@ export default function FloydSchool() {
         <div className="sas-reveal-up mt-10 flex flex-col gap-3 lg:flex-row lg:h-[400px] xl:h-[420px]">
           {steps.map((step, i) => {
             const isActive = i === active;
-            const Icon = STEP_ICONS[i % STEP_ICONS.length];
             const num = String(i + 1).padStart(2, '0');
             const media = STEP_MEDIA_STYLES[step.imageKind] || STEP_MEDIA_STYLES.photo;
 
@@ -122,18 +129,12 @@ export default function FloydSchool() {
                 </span>
 
                 <span className="relative flex h-full flex-col p-6 lg:p-7">
-                  {/* Number + icon */}
-                  <span className="relative z-10 flex items-center justify-between gap-3">
+                  {/* Step number */}
+                  <span className="relative z-10 flex items-center">
                     <span
                       className={`font-bebas text-4xl lg:text-5xl leading-none tracking-wide transition-colors duration-500 ${isActive ? 'text-white' : 'floyd-gradient-text'}`}
                     >
                       {num}
-                    </span>
-                    <span
-                      className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors duration-500
-                        ${isActive ? 'bg-white/15 text-white ring-1 ring-white/30' : 'bg-white text-[#7c3aed] shadow-sm'}`}
-                    >
-                      <Icon className="w-5 h-5" strokeWidth={2.2} />
                     </span>
                   </span>
 
