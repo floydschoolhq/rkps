@@ -396,6 +396,19 @@ export const FLOYD_SCHOOL = {
   intro:
     "Floyd School of Technology runs mentor-led technology classes on the RKPS campus, in our own computer lab. Students learn by planning and building real projects, step by step.",
   link: "https://floydschool.in/school-partnerships",
-  highlights: ["Expert mentors on campus", "Project-based learning", "NEP 2020 & CBSE aligned"],
-  photo: { img: "/photo/story-20.jpeg", caption: "In our computer lab" },
+  // Expanding step cards: how a Floyd class works, in order. Built only from the facts above.
+  steps: [
+    {
+      title: "Learn from a mentor",
+      body: "Expert Floyd School mentors teach every class here on the RKPS campus, in our own computer lab.",
+    },
+    {
+      title: "Plan a real project",
+      body: "Lessons are project-based. Students choose something real to make and plan how they will build it.",
+    },
+    {
+      title: "Build it, step by step",
+      body: "Students build their project one step at a time, in a course aligned with NEP 2020 and CBSE.",
+    },
+  ],
 };

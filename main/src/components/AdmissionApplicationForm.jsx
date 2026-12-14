@@ -20,13 +20,14 @@ const AGE_NOTE = {
 };
 
 const EMPTY = {
-  cls: '', childName: '', aadhaar: '', dob: '', gender: '', firstBorn: '',
+  cls: '', childName: '', aadhaar: '', childPhoto: '', dob: '', gender: '', firstBorn: '',
+  motherPhoto: '', fatherPhoto: '',
   motherName: '', motherQual: '', motherJob: '', motherOffice: '', motherOfficeTel: '', motherMobile: '', motherEmail: '',
   fatherName: '', fatherQual: '', fatherJob: '', fatherOffice: '', fatherOfficeTel: '', fatherMobile: '', fatherEmail: '',
   address: '', distance: '',
   sibling: '', siblingName: '', siblingAdmNo: '', siblingClass: '',
-  alumni: '', fatherAlumni: false, fatherFrom: '', fatherTo: '', fatherAdmNo: '',
-  motherAlumni: false, motherFrom: '', motherTo: '', motherAdmNo: '',
+  alumni: '', fatherAlumni: '', fatherFrom: '', fatherTo: '', fatherAdmNo: '',
+  motherAlumni: '', motherFrom: '', motherTo: '', motherAdmNo: '',
   transport: ''
 };
 
@@ -74,6 +75,21 @@ function Choice({ name, value, onChange, options, legend, required }) {
   );
 }
 
+/** Passport-size photo picker. The file itself is attached to the email by the parent. */
+function PhotoField({ label, name, f, set, className = '' }) {
+  return (
+    <Field label={label} required className={className} hint={f[name] ? `Selected: ${f[name]}` : 'Recent passport-size photo (JPG / PNG)'}>
+      <input
+        type="file"
+        accept="image/*"
+        required
+        onChange={set(name)}
+        className="block w-full text-sm text-slate-600 file:mr-4 file:h-11 file:px-4 file:border-0 file:bg-[#0b2a63] file:text-white file:text-sm file:font-semibold hover:file:bg-[#a22634] file:cursor-pointer cursor-pointer border border-slate-300 bg-white"
+      />
+    </Field>
+  );
+}
+
 /** One lettered part of the form. */
 function Part({ letter, title, note, children }) {
   return (
@@ -98,6 +114,7 @@ function ParentFields({ who, f, set, required }) {
       <Field label={`${W}'s Name`} required={required} className="sm:col-span-2">
         <input className={inputCls} value={f[k('Name')]} onChange={set(k('Name'))} required={required} />
       </Field>
+      <PhotoField label={`${W}'s Photograph`} name={k('Photo')} f={f} set={set} className="sm:col-span-2" />
       <Field label="Qualification">
         <input className={inputCls} value={f[k('Qual')]} onChange={set(k('Qual'))} />
       </Field>
@@ -131,26 +148,27 @@ function ParentFields({ who, f, set, required }) {
 
 function buildEmail(f) {
   const line = (label, v) => (v ? `${label}: ${v}\n` : '');
-  const yes = (v) => (v ? 'Yes' : 'No');
   let b = 'ONLINE ADMISSION APPLICATION — SESSION 2027–28\n\n';
   b += 'A. STUDENT\n' + line('Class applied for', f.cls) + line('Name of the child', f.childName) +
     line('Aadhaar number', f.aadhaar) + line('Date of birth', f.dob) + line('Gender', f.gender) +
     line('First born', f.firstBorn);
+  b += '\nPHOTOGRAPHS (attached to this email)\n' + line('Child', f.childPhoto) +
+    line('Mother', f.motherPhoto) + line('Father', f.fatherPhoto);
   b += '\nB. MOTHER\n' + line('Name', f.motherName) + line('Qualification', f.motherQual) +
     line('Occupation', f.motherJob) + line('Office address', f.motherOffice) +
     line('Office tel.', f.motherOfficeTel) + line('Mobile', f.motherMobile) + line('Email', f.motherEmail);
   b += '\nC. FATHER\n' + line('Name', f.fatherName) + line('Qualification', f.fatherQual) +
     line('Occupation', f.fatherJob) + line('Office address', f.fatherOffice) +
     line('Office tel.', f.fatherOfficeTel) + line('Mobile', f.fatherMobile) + line('Email', f.fatherEmail);
-  b += '\nD. RESIDENCE\n' + line('Address', f.address) + line('Distance from school', f.distance);
+  b += '\nD. RESIDENCE\n' + line('Address', f.address) + line('Distance from school (km)', f.distance);
   b += '\nE. SIBLING IN RKPS: ' + (f.sibling || 'No') + '\n';
   if (f.sibling === 'Yes') {
     b += line('Name', f.siblingName) + line('Admission no.', f.siblingAdmNo) + line('Class', f.siblingClass);
   }
   b += '\nF. PARENT ALUMNI: ' + (f.alumni || 'No') + '\n';
   if (f.alumni === 'Yes') {
-    b += `Father: ${yes(f.fatherAlumni)}` + (f.fatherAlumni ? ` (${f.fatherFrom}–${f.fatherTo}, Adm. no. ${f.fatherAdmNo})` : '') + '\n';
-    b += `Mother: ${yes(f.motherAlumni)}` + (f.motherAlumni ? ` (${f.motherFrom}–${f.motherTo}, Adm. no. ${f.motherAdmNo})` : '') + '\n';
+    b += `Father: ${f.fatherAlumni || 'No'}` + (f.fatherAlumni === 'Yes' ? ` (${f.fatherFrom}–${f.fatherTo}, Adm. no. ${f.fatherAdmNo})` : '') + '\n';
+    b += `Mother: ${f.motherAlumni || 'No'}` + (f.motherAlumni === 'Yes' ? ` (${f.motherFrom}–${f.motherTo}, Adm. no. ${f.motherAdmNo})` : '') + '\n';
   }
   b += '\nG. SCHOOL TRANSPORT REQUIRED: ' + (f.transport || 'Not stated') + '\n';
   return b;
@@ -161,7 +179,11 @@ export default function AdmissionApplicationForm() {
   const [sent, setSent] = useState(false);
 
   const set = (key) => (e) => {
-    const v = e && e.target ? (e.target.type === 'checkbox' ? e.target.checked : e.target.value) : e;
+    let v = e;
+    if (e && e.target) {
+      if (e.target.type === 'file') v = e.target.files[0]?.name || '';
+      else v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    }
     setF((prev) => ({ ...prev, [key]: v }));
   };
 
@@ -176,16 +198,21 @@ export default function AdmissionApplicationForm() {
   if (sent) {
     return (
       <div className="border-l-4 border-[#a22634] bg-white px-6 sm:px-8 py-8 max-w-2xl">
-        <h3 className="font-bebas text-3xl tracking-wide text-[#0b2a63]">One more step: press Send</h3>
+        <h3 className="font-bebas text-3xl tracking-wide text-[#0b2a63]">One more step: attach photos and press Send</h3>
         <p className="mt-3 text-[15px] text-slate-600 leading-relaxed">
           Your email app should now be open with the application filled in, addressed to{' '}
-          <span className="font-semibold text-slate-800">{SCHOOL_INFO.email}</span>. The application reaches the
-          school only after you send that email. If nothing opened, call the admissions desk on{' '}
+          <span className="font-semibold text-slate-800">{SCHOOL_INFO.email}</span>. Attach the three photographs
+          you chose (child, mother and father) to that email, then send it. The application reaches the school only
+          after you send that email. If nothing opened, call the admissions desk on{' '}
           <a href="tel:9810624925" className="font-semibold text-[#a22634] underline underline-offset-4">98106 24925</a>.
         </p>
         <button
           type="button"
-          onClick={() => setSent(false)}
+          onClick={() => {
+            // File pickers come back empty, so clear the remembered photo names too.
+            setF((prev) => ({ ...prev, childPhoto: '', motherPhoto: '', fatherPhoto: '' }));
+            setSent(false);
+          }}
           className="mt-6 text-sm font-bold text-[#0b2a63] underline underline-offset-4 hover:text-[#a22634]"
         >
           Back to the form
@@ -219,6 +246,7 @@ export default function AdmissionApplicationForm() {
             required
           />
         </Field>
+        <PhotoField label="Child's Photograph" name="childPhoto" f={f} set={set} />
         <Field
           label="Date of Birth"
           required
@@ -230,24 +258,32 @@ export default function AdmissionApplicationForm() {
         <Choice legend="Whether First Born" name="firstBorn" value={f.firstBorn} onChange={set('firstBorn')} options={['Yes', 'No']} />
       </Part>
 
-      <Part letter="B" title="Mother's Information">
+      <Part letter="B" title="Mother Information">
         <ParentFields who="mother" f={f} set={set} />
       </Part>
 
-      <Part letter="C" title="Father's Information">
+      <Part letter="C" title="Father Information">
         <ParentFields who="father" f={f} set={set} required />
       </Part>
 
-      <Part letter="D" title="Residence">
+      <Part letter="D" title="Other Information">
         <Field label="Residential Address" className="sm:col-span-2">
           <textarea rows={3} className={`${inputCls} h-auto py-2.5 resize-y`} value={f.address} onChange={set('address')} />
         </Field>
-        <Field label="Distance from the School" hint="Approximate, in km">
-          <input className={inputCls} value={f.distance} onChange={set('distance')} />
+        <Field label="Distance from the School" hint="In km (numbers only)">
+          <input
+            className={inputCls}
+            inputMode="decimal"
+            pattern="[0-9]+(\.[0-9]+)?"
+            title="Distance in km, numbers only"
+            placeholder="e.g. 3.5"
+            value={f.distance}
+            onChange={set('distance')}
+          />
         </Field>
       </Part>
 
-      <Part letter="E" title="Sibling in RKPS" note="Real brother or sister now studying at Radha Krishna Public School, Ghaziabad.">
+      <Part letter="E" title="Sibling Details" note="Real brother or sister now studying at Radha Krishna Public School, Ghaziabad.">
         <div className="sm:col-span-2">
           <Choice legend="Does the child have a sibling here?" name="sibling" value={f.sibling} onChange={set('sibling')} options={['Yes', 'No']} />
         </div>
@@ -266,18 +302,21 @@ export default function AdmissionApplicationForm() {
         )}
       </Part>
 
-      <Part letter="F" title="Parent Alumni">
+      <Part letter="F" title="Parent Alumni Details" note="If yes, please give the following details.">
         <div className="sm:col-span-2">
           <Choice legend="Is either parent an alumnus of this school?" name="alumni" value={f.alumni} onChange={set('alumni')} options={['Yes', 'No']} />
         </div>
         {f.alumni === 'Yes' &&
           ['father', 'mother'].map((p) => (
             <div key={p} className="sm:col-span-2 border-t border-slate-200 pt-5">
-              <label className="inline-flex items-center gap-2 text-[15px] font-semibold text-slate-800 cursor-pointer">
-                <input type="checkbox" className="w-4 h-4 accent-[#a22634]" checked={f[`${p}Alumni`]} onChange={set(`${p}Alumni`)} />
-                {p === 'father' ? 'Father' : 'Mother'} studied at RKPS
-              </label>
-              {f[`${p}Alumni`] && (
+              <Choice
+                legend={`${p === 'father' ? 'Father' : 'Mother'}: studied at RKPS?`}
+                name={`${p}Alumni`}
+                value={f[`${p}Alumni`]}
+                onChange={set(`${p}Alumni`)}
+                options={['Yes', 'No']}
+              />
+              {f[`${p}Alumni`] === 'Yes' && (
                 <div className="mt-4 grid grid-cols-3 gap-4">
                   <Field label="From (year)">
                     <input className={inputCls} inputMode="numeric" maxLength={4} value={f[`${p}From`]} onChange={set(`${p}From`)} />
@@ -294,7 +333,7 @@ export default function AdmissionApplicationForm() {
           ))}
       </Part>
 
-      <Part letter="G" title="School Transport">
+      <Part letter="G" title="School Transport Details">
         <div className="sm:col-span-2">
           <Choice legend="Is school transport required?" name="transport" value={f.transport} onChange={set('transport')} options={['Yes', 'No']} />
         </div>
@@ -302,8 +341,8 @@ export default function AdmissionApplicationForm() {
 
       <div className="pt-8 border-t border-slate-300 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <p className="text-sm text-slate-500 leading-relaxed max-w-xl">
-          Shortlisted candidates will be asked to bring all the documents listed above, with the child's and
-          parents' photographs. All information is kept confidential and is not shared without your consent.
+          The shortlisted candidates shall be required to bring all the relevant documents listed above.
+          (Note: all information will be kept confidential and shall not be shared without the applicant’s consent.)
         </p>
         <button
           type="submit"

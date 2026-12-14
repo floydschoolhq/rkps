@@ -3,32 +3,29 @@ import { ArrowRight, Download, Minus, Phone, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageHero from '../components/ui/PageHero';
 import AdmissionApplicationForm from '../components/AdmissionApplicationForm';
-import admHeroImg from '@assets/photos/students-smiling.webp';
+import admHeroImg from '@assets/photos/trophy-winners.webp';
 
-const steps = [
-  {
-    title: 'Registration',
-    desc: 'Fill in the online registration form, or collect the 2027–28 prospectus from the school admissions desk.'
-  },
-  {
-    title: 'Interaction & Assessment',
-    desc: 'A friendly interaction for Nursery to UKG, and a simple assessment for Classes I to X.'
-  },
-  {
-    title: 'Document Verification',
-    desc: 'Submit the birth certificate, previous report cards, transfer certificate and photographs for checking.'
-  },
-  {
-    title: 'Confirmation',
-    desc: 'Receive the admission letter and pay the fee to confirm your child’s seat for session 2027–28.'
-  }
+// Age is counted as on 31st March 2027 (shown once in the table header).
+const eligibility = [
+  { grade: 'Nursery', age: '3 – 4 years', basis: 'Informal interaction' },
+  { grade: 'LKG / UKG', age: '4 – 5 years', basis: 'Informal interaction' },
+  { grade: 'Class I', age: '5 – 6 years', basis: 'Simple assessment' },
+  { grade: 'Classes II – X', age: 'As per previous class TC & CBSE norms', basis: 'Entrance assessment (merit)' }
 ];
 
-const eligibility = [
-  { grade: 'Nursery', age: '3 to 4 years', cutoff: 'As on 31st March 2027' },
-  { grade: 'LKG / UKG', age: '4 to 5 years', cutoff: 'As on 31st March 2027' },
-  { grade: 'Class I', age: '5 to 6 years', cutoff: 'As on 31st March 2027' },
-  { grade: 'Classes II – X', age: 'As per previous class TC & CBSE norms', cutoff: 'Merit in entrance assessment' }
+const quickFacts = [
+  { label: 'Session', value: '2027–28' },
+  { label: 'Classes', value: 'Nursery – X' },
+  { label: 'Board', value: 'CBSE' },
+  { label: 'Registration', value: '₹1,000' }
+];
+
+const jumpLinks = [
+  { label: 'Apply Online', href: '#apply-online' },
+  { label: 'Age Criteria', href: '#eligibility' },
+  { label: 'Fees', href: '#fees' },
+  { label: 'Documents', href: '#documents' },
+  { label: 'FAQ', href: '#faq' }
 ];
 
 // Monthly composite tuition fee, from the 2027–28 fee structure (fee-structure.pdf).
@@ -41,12 +38,19 @@ const tuition = [
 ];
 
 const documents = [
-  'Original birth certificate issued by the Municipal Corporation (Nursery to Class I)',
-  'Transfer Certificate (TC) countersigned by the education authority (Class II onwards)',
-  'Previous year’s final report card / mark sheet from a recognised school',
-  '4 passport-size photographs of the student and 2 of each parent / guardian',
-  'Aadhaar card copies of the child and parents',
-  'Category certificate (SC / ST / OBC), if applicable'
+  { title: 'Birth Certificate', detail: 'Original, issued by the Municipal Corporation.', applies: 'Nursery – Class I' },
+  { title: 'Transfer Certificate (TC)', detail: 'Countersigned by the education authority.', applies: 'Class II onwards' },
+  { title: 'Previous Report Card', detail: 'Last year’s final report card / mark sheet from a recognised school.', applies: 'Transferring students' },
+  { title: 'Photographs', detail: '4 passport-size photos of the student and 2 of each parent / guardian.', applies: 'All applicants' },
+  { title: 'Aadhaar Cards', detail: 'Copies for the child and both parents.', applies: 'All applicants' },
+  { title: 'Category Certificate', detail: 'SC / ST / OBC certificate.', applies: 'If applicable' }
+];
+
+const feeNotes = [
+  'One-time registration fee of ₹1,000, plus admission charges.',
+  '5% discount when the whole year’s fee is paid at once.',
+  '50% tuition concession for the third (youngest) sibling.',
+  'School transport is optional: ₹2,100 – ₹2,800 per month by route.'
 ];
 
 const faqs = [
@@ -93,6 +97,9 @@ export default function AdmissionsPage() {
         accent="2027–28"
         subtitle="Admissions are open from Nursery to Class X. Here is everything you need: the process, age criteria, fees and documents."
         image={admHeroImg}
+        widePhoto
+        photoShape="aspect-[4/3] w-full"
+        photoPosition="object-[50%_45%]"
       >
         <div className="flex flex-wrap items-center gap-3">
           <a href="#apply-online" className="btn-sas">
@@ -102,22 +109,40 @@ export default function AdmissionsPage() {
         </div>
       </PageHero>
 
-      {/* 1. Process: four columns split by hairlines, large numerals, no cards */}
-      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHead label="How to Apply" title="Four Steps to Admission" />
-        {/* Each step hangs off a thin left rule, like a printed prospectus. */}
-        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-8">
-          {steps.map((st, i) => (
-            <li
-              key={st.title}
-              className="pl-5 sm:pl-6 border-l-2 border-slate-200 hover:border-[#a22634] transition-colors duration-300"
-            >
-              <span className="font-bebas text-6xl leading-none text-[#a22634]">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="mt-3 font-bebas text-2xl tracking-wide text-[#0b2a63] leading-tight">{st.title}</h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed max-w-xs">{st.desc}</p>
-            </li>
-          ))}
-        </ol>
+      {/* At a glance: key facts + in-page jump links */}
+      <nav aria-label="Admissions page sections" className="bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-3">
+            {quickFacts.map((f) => (
+              <div key={f.label} className="sm:border-l sm:first:border-l-0 sm:pl-8 sm:first:pl-0 border-slate-200">
+                <dt className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">{f.label}</dt>
+                <dd className="font-bebas text-2xl tracking-wide text-[#0b2a63] leading-none mt-1">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="flex flex-wrap gap-2">
+            {jumpLinks.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  className="inline-block px-3.5 py-1.5 rounded-full border border-slate-300 text-xs font-semibold text-slate-700 hover:border-[#a22634] hover:text-[#a22634] transition-colors"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+
+      {/* Online application form first, as on the school's live online-admission page (parts A–G) */}
+      <section id="apply-online" className="scroll-mt-24 py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHead
+          label="Session 2027–28 • Nursery to Class X"
+          title="Online Application Form"
+          aside={<p className="text-sm text-slate-500 max-w-sm sm:text-right">Fields marked <span className="text-[#a22634] font-bold">*</span> are required. It takes about five minutes.</p>}
+        />
+        <AdmissionApplicationForm />
       </section>
 
       {/* 2. Age criteria + fees. The home page's stage buttons land on #eligibility. */}
@@ -126,41 +151,53 @@ export default function AdmissionsPage() {
           <div className="lg:col-span-7">
             <SectionHead label="Eligibility" title="Age Criteria" />
             <table className="w-full text-left">
+              <caption className="sr-only">Age criteria and admission basis for each class, session 2027–28</caption>
               <thead>
                 <tr className="text-[11px] uppercase tracking-[0.16em] text-slate-500">
-                  <th className="pb-3 font-bold">Class</th>
-                  <th className="pb-3 font-bold">Age</th>
-                  <th className="pb-3 font-bold hidden sm:table-cell">Cut-off</th>
+                  <th scope="col" className="pb-3 pr-4 font-bold">Class</th>
+                  <th scope="col" className="pb-3 pr-4 font-bold">
+                    Age <span className="normal-case tracking-normal font-medium text-slate-400">(as on 31 Mar 2027)</span>
+                  </th>
+                  <th scope="col" className="pb-3 font-bold hidden sm:table-cell">Admission Basis</th>
                 </tr>
               </thead>
               <tbody>
                 {eligibility.map((row) => (
-                  <tr key={row.grade} className="border-t border-slate-200 align-top">
-                    <td className="py-4 pr-4 font-bold text-[#0b2a63] whitespace-nowrap">{row.grade}</td>
-                    <td className="py-4 pr-4 text-sm text-slate-800">
+                  <tr key={row.grade} className="border-t border-slate-200 align-top hover:bg-slate-50 transition-colors">
+                    <th scope="row" className="py-4 pr-4 font-bold text-[#0b2a63] whitespace-nowrap">{row.grade}</th>
+                    <td className="py-4 pr-4 text-[15px] text-slate-800">
                       {row.age}
-                      <span className="block sm:hidden mt-1 text-xs text-slate-500">{row.cutoff}</span>
+                      <span className="block sm:hidden mt-1 text-xs text-slate-500">{row.basis}</span>
                     </td>
-                    <td className="py-4 text-sm text-slate-500 hidden sm:table-cell">{row.cutoff}</td>
+                    <td className="py-4 text-sm text-slate-600 hidden sm:table-cell">{row.basis}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <div className="lg:col-span-5">
+          <div id="fees" className="lg:col-span-5 scroll-mt-28">
             <SectionHead label="Fees 2027–28" title="Monthly Tuition" />
             <dl>
+              <div className="flex justify-between gap-4 pb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                <dt>Class</dt>
+                <dd>Per month</dd>
+              </div>
               {tuition.map((t) => (
-                <div key={t.label} className="flex items-baseline justify-between gap-4 py-3.5 border-t border-slate-200 first:border-t-0">
-                  <dt className="text-sm text-slate-700">{t.label}</dt>
+                <div key={t.label} className="flex items-baseline justify-between gap-4 py-3.5 border-t border-slate-200">
+                  <dt className="text-[15px] font-semibold text-slate-800">{t.label}</dt>
                   <dd className="font-bebas text-2xl tracking-wide text-[#0b2a63] tabular-nums">{t.fee}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-5 pt-5 border-t border-slate-300 text-sm text-slate-600 leading-relaxed">
-              Plus one-time registration (₹1,000) and admission charges. 5% off when the whole year is paid at once.
-            </p>
+            <ul className="mt-5 pt-5 border-t border-slate-300 space-y-2">
+              {feeNotes.map((note) => (
+                <li key={note} className="flex gap-3 text-sm text-slate-600 leading-relaxed">
+                  <span aria-hidden="true" className="mt-2 w-1.5 h-1.5 rounded-full bg-[#a22634] shrink-0" />
+                  {note}
+                </li>
+              ))}
+            </ul>
             <a
               href="/fee-structure.pdf"
               target="_blank"
@@ -174,7 +211,7 @@ export default function AdmissionsPage() {
       </section>
 
       {/* 3. Documents: plain numbered checklist on navy */}
-      <section className="bg-[#071f4c] text-white">
+      <section id="documents" className="scroll-mt-28 bg-[#071f4c] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <SectionHead
             light
@@ -184,27 +221,25 @@ export default function AdmissionsPage() {
           />
           <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-14">
             {documents.map((doc, i) => (
-              <li key={doc} className="flex gap-5 py-4 border-b border-white/15">
-                <span className="font-bebas text-xl text-[#faba28] leading-6 w-6 shrink-0">{String(i + 1).padStart(2, '0')}</span>
-                <span className="text-sm sm:text-[15px] text-white/90 leading-6">{doc}</span>
+              <li key={doc.title} className="flex gap-5 py-5 border-b border-white/15">
+                <span className="font-bebas text-2xl text-[#faba28] leading-6 w-7 shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <h3 className="text-base font-bold text-white leading-6">{doc.title}</h3>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded-full bg-white/10 text-[#faba28]">
+                      {doc.applies}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm text-white/70 leading-relaxed">{doc.detail}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* 4. Online application form, modelled on the school's printed form (parts A–G) */}
-      <section id="apply-online" className="scroll-mt-24 py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHead
-          label="Session 2027–28 • Nursery to Class X"
-          title="Online Application Form"
-          aside={<p className="text-sm text-slate-500 max-w-sm sm:text-right">Fields marked <span className="text-[#a22634] font-bold">*</span> are required. It takes about five minutes.</p>}
-        />
-        <AdmissionApplicationForm />
-      </section>
-
       {/* 5. FAQ: hairline list, plus / minus */}
-      <section className="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="faq" className="scroll-mt-28 py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHead label="Questions" title="Frequently Asked" />
         <div className="border-b border-slate-300">
           {faqs.map((faq, i) => {
@@ -240,7 +275,7 @@ export default function AdmissionsPage() {
               Ready to join <span className="text-[#faba28]">RKPS?</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-white/75 max-w-xl">
-              Fill in the form above, or call the admissions desk and we’ll guide you through every step.
+              Fill in the online form, or call the admissions desk and we’ll guide you through every step.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">

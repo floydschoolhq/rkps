@@ -1,211 +1,146 @@
 import React from 'react';
-import { Award, Calendar, CheckCircle2, Milestone, ShieldCheck, Sparkles, Building2, GraduationCap, Users, ArrowRight, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import schoolExteriorImg from '@assets/Radha Krishna Public School Exterior.webp';
+import schoolBuildingImg from '@assets/photos/school-building.webp';
+import classroomImg from '@assets/photos/classroom-study.webp';
+import sportsImg from '@assets/photos/sports-exercise.webp';
+import smartClassImg from '@assets/photos/smart-classroom.webp';
+import trophyImg from '@assets/photos/trophy-winners.webp';
 import PageHero from '../components/ui/PageHero';
 
+const MILESTONES = [
+  {
+    year: '2004',
+    title: 'The school opens',
+    desc: 'Radha Krishna Public School opened in Ghaziabad with its first batch of students and a clear aim: good education built on good values.',
+    img: schoolExteriorImg,
+    alt: 'The Radha Krishna Public School building in Pratap Vihar'
+  },
+  {
+    year: '2005',
+    title: 'CBSE affiliation',
+    desc: 'The school received CBSE affiliation (No. 2132212) for classes up to Class X, along with its science and computer labs.',
+    img: classroomImg,
+    alt: 'Students working at their desks in a classroom'
+  },
+  {
+    year: '2012',
+    title: 'New sports facilities',
+    desc: 'New sports courts and a cricket practice area were added, with trained physical education teachers.',
+    img: sportsImg,
+    alt: 'Students doing exercises on the sports ground'
+  },
+  {
+    year: '2018',
+    title: 'Smart classrooms and STEM',
+    desc: 'Smart boards in every classroom, campus-wide internet, and a robotics and tinkering lab.',
+    img: smartClassImg,
+    alt: 'Students watching a lesson on a classroom smart board'
+  },
+  {
+    year: '2024',
+    title: 'Growing further',
+    desc: 'Over twenty years of strong board results, with new facilities and AI and IT subjects added for students.',
+    img: trophyImg,
+    alt: 'Students holding their trophies with their teacher'
+  }
+];
+
 export default function SchoolLegacyPage({ onOpenAdmission }) {
-  const milestones = [
-    {
-      year: '2004',
-      title: 'The School Opens',
-      desc: 'Radha Krishna Public School opened in Ghaziabad with its first batch of students and a clear aim: good education built on good values.'
-    },
-    {
-      year: '2005',
-      title: 'CBSE Affiliation',
-      desc: 'The school received CBSE affiliation (No. 2132212) for classes up to Class X, along with its science and computer labs.'
-    },
-    {
-      year: '2012',
-      title: 'New Sports Facilities',
-      desc: 'New sports courts and a cricket practice area were added, with trained physical education teachers.'
-    },
-    {
-      year: '2018',
-      title: 'Smart Classrooms & STEM',
-      desc: 'Smart boards in every classroom, campus-wide internet, and a robotics and tinkering lab.'
-    },
-    {
-      year: '2024 & Beyond',
-      title: 'Growing Further',
-      desc: 'Over twenty years of strong board results, with new facilities and AI and IT subjects added for students.'
-    }
-  ];
-
-  const pillars = [
-    {
-      num: '01',
-      title: 'Run by Educators',
-      desc: 'The school is managed by experienced educationists who put students and values first.'
-    },
-    {
-      num: '02',
-      title: 'Caring Teachers',
-      desc: 'Over 100 teachers with an average of 8+ years of experience, who give each child personal attention.'
-    },
-    {
-      num: '03',
-      title: 'Our Alumni',
-      desc: 'Thousands of former students who have gone on to good colleges and careers in India and abroad.'
-    }
-  ];
-
   return (
-    <div className="bg-slate-50 text-slate-800 min-h-screen">
-      
-      {/* 1. Page header (shared homepage-style hero) */}
+    <div className="bg-white text-slate-800 min-h-screen">
       <PageHero
         crumbs={[{ label: 'About RKPS' }, { label: 'School Legacy' }]}
         kicker="Serving Ghaziabad Since 2004"
         title="Our School"
         accent="History"
         subtitle="Over twenty years of good teaching, strong values, and students who make their families and school proud."
+        image={schoolBuildingImg}
       />
 
-      {/* 2. Large Hero School Exterior Showcase */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
-        <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-[#0b2a63] group">
-          <img
-            src={schoolExteriorImg}
-            alt="Radha Krishna Public School Campus Exterior"
-            className="w-full h-[380px] sm:h-[480px] lg:h-[540px] object-cover object-center group-hover:scale-102 transition-transform duration-700"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071f4c]/90 via-[#071f4c]/30 to-transparent pointer-events-none" />
+      {/* The story in one paragraph: the numbers live in the sentence, not in a stat grid. */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-4">
+        <p className="text-xl sm:text-2xl lg:text-[1.75rem] font-semibold text-[#0b2a63] leading-snug tracking-tight">
+          In 2004, Radha Krishna Public School opened in Pratap Vihar with its first batch of students and one
+          aim: good education built on good values. Twenty years on, it has more than{' '}
+          <span className="text-[#a22634]">2,500 students</span>, over{' '}
+          <span className="text-[#a22634]">100 teachers</span> and more than{' '}
+          <span className="text-[#a22634]">10,000 alumni</span>.
+        </p>
+      </section>
 
-          {/* Floating Caption on Large Image */}
-          <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 right-6 text-white max-w-2xl">
-            <span className="px-3 py-1 rounded-full bg-[#faba28] text-[#0b2a63] text-xs font-bold uppercase tracking-wider inline-block mb-2">
-              Pratap Vihar, Sector 12, Ghaziabad
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold heading-serif text-white drop-shadow">
-              A Green, Safe Campus
+      {/* Photo timeline: each year set huge, overlapping the edge of its photo, alternating sides. */}
+      <section aria-labelledby="milestones-heading" className="py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="milestones-heading" className="sr-only">Our milestones</h2>
+          <ol className="space-y-20 sm:space-y-28">
+            {MILESTONES.map((m, i) => {
+              const flip = i % 2 === 1;
+              return (
+                <li key={m.year} data-reveal className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-0">
+                  <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
+                    <img
+                      src={m.img}
+                      alt={m.alt}
+                      loading="lazy"
+                      className="w-full aspect-[4/3] object-cover rounded-lg"
+                    />
+                  </div>
+                  <div
+                    className={`lg:col-span-5 relative ${
+                      flip ? 'lg:order-1 lg:pr-12 lg:text-right' : 'lg:pl-12'
+                    }`}
+                  >
+                    <p
+                      aria-hidden="true"
+                      className={`flex items-center gap-3 font-bebas text-5xl sm:text-6xl leading-none tracking-wide text-[#071f4c] ${flip ? 'lg:justify-end' : ''}`}
+                    >
+                      <span className="h-1 w-10 rounded-full bg-[#faba28]" />
+                      {m.year}
+                    </p>
+                    <h3 className={`mt-4 text-xl sm:text-2xl font-bold text-[#a22634] ${flip ? 'lg:ml-auto' : ''}`}>
+                      <span className="sr-only">{m.year}: </span>
+                      {m.title}
+                    </h3>
+                    <p className={`mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-md ${flip ? 'lg:ml-auto' : ''}`}>
+                      {m.desc}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
+      {/* Admissions: closing navy band with a crimson top rule, matching the other pages. */}
+      <section className="border-t-4 border-[#a22634] bg-[#0b2a63] text-white py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+          <div className="max-w-2xl">
+            <h2 className="font-bebas text-5xl sm:text-7xl uppercase tracking-wider leading-[0.9]">
+              Admissions for 2027–28 are open
             </h2>
-            <p className="text-xs sm:text-sm text-slate-200 mt-2 font-normal leading-relaxed">
-              A safe, green campus with well-equipped labs, open spaces, and sports grounds.
+            <p className="mt-4 text-base sm:text-lg text-white/80 leading-relaxed">
+              Give your child a strong start in studies and values at Radha Krishna Public School.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* 3. Heritage Metrics Strip (MIT Style) */}
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
-            <span className="text-3xl sm:text-4xl font-black text-[#071f4c] heading-serif">20+</span>
-            <p className="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Years Since 2004</p>
-          </div>
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
-            <span className="text-3xl sm:text-4xl font-black text-[#a22634] heading-serif">2,500+</span>
-            <p className="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Students</p>
-          </div>
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
-            <span className="text-3xl sm:text-4xl font-black text-[#0b2a63] heading-serif">100+</span>
-            <p className="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Teachers</p>
-          </div>
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
-            <span className="text-3xl sm:text-4xl font-black text-[#a22634] heading-serif">10,000+</span>
-            <p className="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Distinguished Alumni</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. The Founding Journey Timeline */}
-      <section className="py-16 sm:py-20 bg-white border-y border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 sm:mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">Chronicle of Growth</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0b2a63] heading-serif mt-1">
-              Our Milestones
-            </h2>
-            <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
-          </div>
-
-          <div className="relative border-l-2 border-[#0b2a63]/20 ml-4 sm:ml-32 space-y-10">
-            {milestones.map((m, idx) => (
-              <div key={idx} className="relative pl-6 sm:pl-10 group">
-                {/* Year Marker Badge */}
-                <div className="absolute -left-4 top-0 w-8 h-8 rounded-full bg-[#071f4c] text-[#faba28] font-bold text-xs flex items-center justify-center border-2 border-white shadow group-hover:scale-110 transition-transform">
-                  ★
-                </div>
-
-                <div className="sm:absolute sm:-left-32 sm:top-1 sm:w-24 text-left sm:text-right">
-                  <span className="text-lg sm:text-xl font-black text-[#a22634]">
-                    {m.year}
-                  </span>
-                </div>
-
-                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
-                  <h3 className="text-lg sm:text-xl font-bold text-[#0b2a63] heading-serif mb-2">
-                    {m.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                    {m.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* 5. Institutional Pillars */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">What We Stand For</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0b2a63] heading-serif mt-1">
-            Why Families Choose RKPS
-          </h2>
-          <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {pillars.map((pillar, idx) => (
-            <div key={idx} className="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-xs hover:shadow-xl transition-all">
-              <div className="w-12 h-12 rounded-xl bg-[#a22634]/10 border border-[#faba28] text-[#a22634] flex items-center justify-center font-bold text-lg mb-4">
-                {pillar.num}
-              </div>
-              <h3 className="text-xl font-bold text-[#0b2a63] heading-serif mb-3">
-                {pillar.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                {pillar.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 6. Bottom Admissions Invitation */}
-      <section className="py-16 bg-gradient-to-r from-[#071f4c] via-[#0b2a63] to-[#071f4c] text-white text-center border-t border-white/10">
-        <div className="max-w-4xl mx-auto px-4">
-          <span className="inline-block text-xs uppercase font-bold tracking-widest text-[#faba28] mb-2">
-            Admissions Open 2027–28
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-black heading-serif mb-4">
-            Join the RKPS Family
-          </h2>
-          <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mb-8 font-normal">
-            Give your child a strong start in studies and values at Radha Krishna Public School.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <button
+              type="button"
               onClick={onOpenAdmission}
-              className="font-bebas px-6 py-3 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white text-base sm:text-lg uppercase tracking-wider transition-all shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
+              className="font-bebas px-8 py-3.5 rounded-full bg-[#faba28] hover:bg-white text-[#071f4c] text-lg sm:text-xl uppercase tracking-wider transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Enroll for 2027–28
+              Apply for 2027–28
             </button>
             <Link
               to="/vision-mission"
-              className="font-bebas px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-base sm:text-lg uppercase tracking-wider transition-all"
+              className="font-semibold text-white underline underline-offset-4 decoration-2 hover:text-[#faba28] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Explore Vision &amp; Mission
+              Read our vision and mission
             </Link>
           </div>
         </div>
       </section>
-
     </div>
   );
 }

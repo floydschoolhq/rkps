@@ -1,49 +1,67 @@
 import React from 'react';
-import { Target, Compass, Sparkles, Award, Heart, BookOpen, ShieldCheck, Globe, Users, ArrowRight, Quote, ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import directorImg from '@assets/photos/director.webp';
 import principalImg from '@assets/photos/principal-rupa-tyagi.webp';
 import PageHero from '../components/ui/PageHero';
 import visionHeroImg from '@assets/photos/teacher-guidance.webp';
 
-export default function VisionMissionPage({ onOpenAdmission }) {
-  const values = [
-    {
-      icon: Compass,
-      title: 'Inquiry & Critical Thinking',
-      desc: 'Encouraging students to ask questions, try things out, and understand rather than memorise.'
-    },
-    {
-      icon: ShieldCheck,
-      title: 'Honesty & Good Values',
-      desc: 'Teaching honesty, humility, and doing the right thing, at school and in life.'
-    },
-    {
-      icon: Globe,
-      title: 'Global Outlook, Indian Roots',
-      desc: 'Pride in Indian culture and values, with the skills children need for today’s world.'
-    },
-    {
-      icon: Heart,
-      title: 'Empathy & Inclusivity',
-      desc: 'A caring school where every child is respected and feels they belong.'
-    },
-    {
-      icon: Award,
-      title: 'Doing Our Best',
-      desc: 'Encouraging every child to do their best in studies, arts, sports, and competitions.'
-    },
-    {
-      icon: Users,
-      title: 'Teamwork & Leadership',
-      desc: 'Building teamwork, confidence in speaking, and the habit of helping others.'
-    }
-  ];
+const STATEMENTS = [
+  {
+    label: 'Our Vision',
+    text: 'To be a school where every child discovers their strengths and grows into a confident, honest, and caring citizen.',
+    points: [
+      'Clear understanding of concepts through CBSE teaching',
+      'A lifelong habit of learning and curiosity',
+      'Pride in our culture, with modern skills',
+    ],
+  },
+  {
+    label: 'Our Mission',
+    text: 'To give every child good, caring education through dedicated teachers, well-equipped labs, good sports facilities, and a school culture where every child is respected.',
+    points: [
+      'Personal attention for every student',
+      'Modern STEM, robotics, and computer labs',
+      'Good character and love for the nation',
+    ],
+  },
+];
 
+const LEADERS = [
+  {
+    name: 'Mr. Satish Yadav',
+    role: 'Founder & Managing Director',
+    img: directorImg,
+    imgPos: 'object-top',
+    quote: 'Good education turns curiosity into purpose. At RKPS, we prepare children for life, not just for exams.',
+    to: '/directors-desk',
+    cta: "Read the Director's message",
+  },
+  {
+    name: 'Dr. Rupa Rani Tyagi',
+    role: 'Principal & Academic Head',
+    img: principalImg,
+    imgPos: 'object-[50%_70%]',
+    quote: 'Real learning lasts long after exams. We help every child believe in themselves.',
+    to: '/principals-desk',
+    cta: "Read the Principal's message",
+  },
+];
+
+const VALUES = [
+  { title: 'Inquiry & Critical Thinking', desc: 'Encouraging students to ask questions, try things out, and understand rather than memorise.' },
+  { title: 'Honesty & Good Values', desc: 'Teaching honesty, humility, and doing the right thing, at school and in life.' },
+  { title: 'Global Outlook, Indian Roots', desc: 'Pride in Indian culture and values, with the skills children need for today’s world.' },
+  { title: 'Empathy & Inclusivity', desc: 'A caring school where every child is respected and feels they belong.' },
+  { title: 'Doing Our Best', desc: 'Encouraging every child to do their best in studies, arts, sports, and competitions.' },
+  { title: 'Teamwork & Leadership', desc: 'Building teamwork, confidence in speaking, and the habit of helping others.' },
+];
+
+const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#071f4c]';
+
+export default function VisionMissionPage({ onOpenAdmission }) {
   return (
-    <div className="bg-slate-50 text-slate-800 min-h-screen">
-      
-      {/* 1. Page header (shared homepage-style hero) */}
+    <div className="bg-white text-slate-800 min-h-screen">
       <PageHero
         crumbs={[{ label: 'About RKPS' }, { label: 'Vision & Mission' }]}
         kicker="Our Values"
@@ -51,229 +69,131 @@ export default function VisionMissionPage({ onOpenAdmission }) {
         accent="Mission"
         subtitle="“विद्या ददाति विनयं” — Knowledge brings humility. Building strong minds and good character since 2004."
         image={visionHeroImg}
+        photoShape="aspect-[4/3] max-h-[340px]"
       />
 
-      {/* 2. Vision & Mission Cards */}
-      <section className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          
-          {/* Vision Card */}
-          <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80 hover:shadow-2xl transition-all duration-300 relative overflow-hidden group">
-            <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#0b2a63] to-[#1d4fa8]" />
-            <div className="w-14 h-14 rounded-2xl bg-[#0b2a63]/5 border border-[#0b2a63]/60 flex items-center justify-center text-[#0b2a63] mb-6 group-hover:scale-110 transition-transform">
-              <Compass className="w-7 h-7 text-[#0b2a63]" />
-            </div>
-
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0b2a63]">Our Strategic Horizon</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2a63] heading-serif mt-1 mb-4">
-              Our Vision
-            </h2>
-
-            <p className="text-slate-600 leading-relaxed text-sm sm:text-base font-normal">
-              To be a school where every child discovers their strengths and grows into a confident, honest, and caring citizen.
-            </p>
-
-            <ul className="mt-6 space-y-2.5 text-xs sm:text-sm text-slate-700 font-semibold border-t border-slate-100 pt-6">
-              <li className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>Clear understanding of concepts through CBSE teaching</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>A lifelong habit of learning and curiosity</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>Pride in our culture, with modern skills</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Mission Card */}
-          <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80 hover:shadow-2xl transition-all duration-300 relative overflow-hidden group">
-            <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#a22634] to-[#faba28]" />
-            <div className="w-14 h-14 rounded-2xl bg-[#a22634]/5 border border-[#a22634]/60 flex items-center justify-center text-[#a22634] mb-6 group-hover:scale-110 transition-transform">
-              <Target className="w-7 h-7 text-[#a22634]" />
-            </div>
-
-            <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">Our Everyday Action</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2a63] heading-serif mt-1 mb-4">
-              Our Mission
-            </h2>
-
-            <p className="text-slate-600 leading-relaxed text-sm sm:text-base font-normal">
-              To give every child good, caring education through dedicated teachers, well-equipped labs, good sports facilities, and a school culture where every child is respected.
-            </p>
-
-            <ul className="mt-6 space-y-2.5 text-xs sm:text-sm text-slate-700 font-semibold border-t border-slate-100 pt-6">
-              <li className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>Personal attention for every student</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>Modern STEM, robotics, and computer labs</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#a22634]" />
-                <span>Good character and love for the nation</span>
-              </li>
-            </ul>
-          </div>
-
+      {/* Vision and Mission: two plain statements side by side, divided by a rule. */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-0 lg:divide-x lg:divide-slate-200">
+          {STATEMENTS.map((s, i) => (
+            <article key={s.label} className={i === 0 ? 'lg:pr-16' : 'lg:pl-16'}>
+              <h2 className="flex items-center gap-3 font-bebas text-4xl sm:text-5xl uppercase tracking-wider text-[#071f4c] leading-none">
+                <span aria-hidden="true" className="h-1 w-10 rounded-full bg-[#faba28]" />
+                {s.label}
+              </h2>
+              <p className="mt-6 text-xl sm:text-2xl font-semibold text-[#0b2a63] leading-snug">
+                {s.text}
+              </p>
+              <ul className="mt-6 space-y-2.5 text-base text-slate-700">
+                {s.points.map((pt) => (
+                  <li key={pt} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#a22634]" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* 3. Leadership Spotlight: Director & Principal */}
-      <section className="py-16 sm:py-20 bg-white border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">Our Leadership</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0b2a63] heading-serif mt-1">
-              Meet Our Director and Principal
-            </h2>
-            <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
-            <p className="text-slate-600 text-sm sm:text-base mt-3 font-normal">
-              The people who lead Radha Krishna Public School.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            
-            {/* Director Spotlight */}
-            <div className="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow flex flex-col md:flex-row gap-6 items-center">
-              <div className="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shrink-0 border-4 border-white shadow-lg bg-[#0b2a63] relative">
-                <img
-                  src={directorImg}
-                  alt="Mr. Satish Yadav"
-                  className="w-full h-full object-cover object-top"
-                />
-                <span className="absolute bottom-2 left-2 right-2 bg-black/75 backdrop-blur-xs text-white text-[10px] font-bold text-center py-0.5 rounded uppercase">
-                  Director
-                </span>
-              </div>
-              <div className="space-y-3 flex-1 text-center md:text-left">
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-black text-[#0b2a63] heading-serif">
-                    Mr. Satish Yadav
-                  </h3>
-                  <p className="text-xs font-bold text-[#a22634] tracking-wider uppercase">
-                    Founder &amp; Managing Director
-                  </p>
-                </div>
-                <div className="relative text-xs sm:text-sm text-slate-600 italic border-l-2 border-[#faba28] pl-3">
-                  “Good education turns curiosity into purpose. At RKPS, we prepare children for life, not just for exams.”
-                </div>
-                <Link
-                  to="/directors-desk"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0b2a63] hover:text-[#a22634] transition-colors pt-1"
-                >
-                  <span>Read the Director's Message</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Principal Spotlight */}
-            <div className="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow flex flex-col md:flex-row gap-6 items-center">
-              <div className="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shrink-0 border-4 border-white shadow-lg bg-[#0b2a63] relative">
-                <img
-                  src={principalImg}
-                  alt="Dr. Rupa Rani Tyagi"
-                  className="w-full h-full object-cover object-[50%_70%]"
-                />
-                <span className="absolute bottom-2 left-2 right-2 bg-black/75 backdrop-blur-xs text-white text-[10px] font-bold text-center py-0.5 rounded uppercase">
-                  Principal
-                </span>
-              </div>
-              <div className="space-y-3 flex-1 text-center md:text-left">
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-black text-[#0b2a63] heading-serif">
-                    Dr. Rupa Rani Tyagi
-                  </h3>
-                  <p className="text-xs font-bold text-[#0b2a63] tracking-wider uppercase">
-                    Principal &amp; Academic Head
-                  </p>
-                </div>
-                <div className="relative text-xs sm:text-sm text-slate-600 italic border-l-2 border-[#1d4fa8] pl-3">
-                  “Real learning lasts long after exams. We help every child believe in themselves.”
-                </div>
-                <Link
-                  to="/principals-desk"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0b2a63] hover:text-[#a22634] transition-colors pt-1"
-                >
-                  <span>Read the Principal's Message</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Core Institutional Values */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#a22634]">What We Believe</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0b2a63] heading-serif mt-1">
-            Our 6 Core Values
+      {/* Core values: minimal numbered list on a soft background, hairline rules between rows. */}
+      <section aria-labelledby="values-heading" className="bg-slate-50 border-y border-slate-200 py-10 sm:py-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2
+            id="values-heading"
+            className="flex items-center gap-3 font-bebas text-4xl sm:text-5xl uppercase tracking-wider text-[#071f4c] leading-none"
+          >
+            <span aria-hidden="true" className="h-1 w-10 rounded-full bg-[#faba28]" />
+            Our 6 core values
           </h2>
-          <div className="w-16 h-1 bg-[#a22634] mx-auto mt-3 rounded-full" />
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {values.map((val, i) => {
-            const Icon = val.icon;
-            return (
-              <div 
-                key={i} 
-                className="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow group"
+          <ol className="mt-6 border-b border-slate-200">
+            {VALUES.map((v, i) => (
+              <li
+                key={v.title}
+                className="grid grid-cols-[3rem_1fr] md:grid-cols-[4rem_minmax(0,5fr)_minmax(0,7fr)] gap-x-4 md:gap-x-8 gap-y-1 border-t border-slate-200 py-3.5 sm:py-4"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#0b2a63]/5 text-[#0b2a63] flex items-center justify-center mb-4 group-hover:bg-[#faba28] group-hover:text-[#0b2a63] transition-colors">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-[#0b2a63] heading-serif mb-2">
-                  {val.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                  {val.desc}
+                <span aria-hidden="true" className="font-bebas text-2xl leading-7 text-[#a22634]">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="text-lg sm:text-xl font-semibold leading-7 text-[#071f4c]">{v.title}</h3>
+                <p className="col-start-2 md:col-start-auto text-base text-slate-600 leading-relaxed md:leading-7">
+                  {v.desc}
                 </p>
-              </div>
-            );
-          })}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* 5. Bottom Call to Action */}
-      <section className="py-16 bg-gradient-to-r from-[#071f4c] via-[#0b2a63] to-[#071f4c] text-white text-center border-t border-white/10">
-        <div className="max-w-4xl mx-auto px-4">
-          <span className="inline-block text-xs uppercase font-bold tracking-widest text-[#faba28] mb-2">
-            Admissions Open 2027–28
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-black heading-serif mb-4">
-            See It for Yourself
-          </h2>
-          <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mb-8 font-normal">
-            Admissions are open for session 2027–28. Visit us and see how your child can learn and grow at RKPS.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
+      {/* Leadership: photo, name, one quote, link to the full message. */}
+      <section aria-labelledby="leaders-heading" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <h2
+          id="leaders-heading"
+          className="flex items-center gap-3 font-bebas text-4xl sm:text-5xl uppercase tracking-wider text-[#071f4c] leading-none"
+        >
+          <span aria-hidden="true" className="h-1 w-10 rounded-full bg-[#faba28]" />
+          The people who lead RKPS
+        </h2>
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
+          {LEADERS.map((l) => (
+            <figure key={l.name} className="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-6 items-center">
+              <img
+                src={l.img}
+                alt={l.name}
+                loading="lazy"
+                className={`w-52 h-60 sm:w-full sm:h-64 object-cover rounded-lg ${l.imgPos}`}
+              />
+              <div>
+                <blockquote className="text-lg sm:text-xl text-[#0b2a63] leading-snug font-medium">
+                  “{l.quote}”
+                </blockquote>
+                <figcaption className="mt-5">
+                  <span className="block text-lg font-bold text-[#071f4c]">{l.name}</span>
+                  <span className="block text-sm font-semibold uppercase tracking-wider text-[#a22634]">{l.role}</span>
+                </figcaption>
+                <Link
+                  to={l.to}
+                  className={`mt-4 inline-flex items-center gap-1.5 font-semibold text-[#0b2a63] underline underline-offset-4 decoration-2 decoration-[#faba28] hover:text-[#a22634] ${focusRing}`}
+                >
+                  {l.cta}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* Closing call to action: same blue band as the Facilities and Admissions pages. */}
+      <section className="border-t-4 border-[#a22634] bg-[#0b2a63] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div>
+            <h2 className="font-bebas text-3xl sm:text-4xl tracking-wide leading-none">
+              See it for <span className="text-[#faba28]">yourself</span>
+            </h2>
+            <p className="mt-1.5 text-sm text-white/75 max-w-xl">
+              Admissions are open for session 2027–28. Visit us and see how your child can learn and grow at RKPS.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
+              type="button"
               onClick={onOpenAdmission}
-              className="font-bebas px-6 py-3 rounded-full bg-[#a22634] hover:bg-[#7a1f2b] text-white text-base sm:text-lg uppercase tracking-wider transition-all shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-2 h-11 px-6 bg-[#faba28] hover:bg-white text-[#0b2a63] font-bebas text-xl tracking-wider transition-colors cursor-pointer"
             >
-              Apply for Admission 2027–28
+              Apply for 2027–28 <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
             <Link
               to="/contact"
-              className="font-bebas px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-base sm:text-lg uppercase tracking-wider transition-all"
+              className="inline-flex items-center gap-2 h-11 px-5 border border-white/40 hover:border-white font-bebas text-xl tracking-wider transition-colors"
             >
-              Schedule Campus Visit
+              Schedule a Campus Visit
             </Link>
           </div>
         </div>
       </section>
-
     </div>
   );
 }

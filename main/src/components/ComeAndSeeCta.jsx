@@ -187,9 +187,15 @@ export default function ComeAndSeeCta({ onOpenAdmission, onOpenVisit }) {
                 </label>
                 <input
                   type="tel"
+                  inputMode="numeric"
+                  pattern="[0-9]{10}"
+                  maxLength={10}
+                  title="Enter a 10-digit mobile number (digits only)"
                   required
                   value={formData.p}
-                  onChange={(e) => setFormData({ ...formData, p: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, p: e.target.value.replace(/\D/g, '').slice(0, 10) })
+                  }
                   placeholder="10-digit mobile number"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0b2a63] outline-none bg-white"
                 />
