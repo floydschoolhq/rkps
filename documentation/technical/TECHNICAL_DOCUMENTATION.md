@@ -47,7 +47,7 @@
 | **Website Category** | K–10 Educational Institution / School Marketing & Informational Website |
 | **Frontend-Only Status** | Confirmed 100% client-side Single-Page Application (SPA) with static data modules (`main/src/data/*`) and static media/document assets (`main/public/*`, `main/src/assets/*`). No backend server, database, CMS, or authentication API exists in the repository. |
 | **Target Audience** | Prospective parents and guardians, current students and families, CBSE/regulatory compliance reviewers, and visiting school community members in Ghaziabad (Lal Kuan, Pratap Vihar, and surrounding areas). |
-| **Website URL** | No production custom domain URL is configured inside `main/` source or `main/vercel.json`. Legacy reference URLs `http://www.rkpsgzb.co/datesheet.html` and `http://www.rkpsgzb.co/tc2017-2025.html` appear only in root planning notes (`guide.txt`). Partner link points to `https://floydschool.in` / `https://floydschool.in/school-partnerships`. |
+| **Website URL** | No production custom domain URL is configured inside `main/` source or `main/vercel.json`. Partner link points to `https://floydschool.in` / `https://floydschool.in/school-partnerships`. |
 | **Project Status** | Active development / pre-handover static frontend build. Core pages and UI are built and compile cleanly (`vite build` succeeds), while several data items remain placeholder/pending (`TC_SESSIONS` empty, curriculum PDFs missing, ERP login simulated, Contact form UI-only). |
 | **Development Environment** | Verified on Node.js `v24.13.0`, npm `11.6.2`, Vite `8.3.8` (`dev` server configured on port `5175`), React `19.3.1`, Tailwind CSS `3.4.19`. |
 
@@ -240,8 +240,6 @@ flowchart TD
 rkps/                                  # Git repository root (https://github.com/floydschoolhq/rkps.git)
 ├── .git/                              # Git metadata
 ├── README.md                          # Brief repo notes / checklist
-├── guide.txt                          # Internal developer notes & legacy reference URLs
-├── compare.txt                        # Competitive audit notes (7 Indian schools vs RKPS, 6 Dec 2026)
 ├── documentation/
 │   └── technical/                     # Generated technical documentation suite
 └── main/                              # Active Vite + React frontend application root
@@ -265,7 +263,7 @@ rkps/                                  # Git repository root (https://github.com
         ├── index.css                  # Tailwind layers, CSS vars, SAS animations, reduced-motion, utilities
         ├── assets/                    # Vite-processed media assets (~19.96 MB)
         │   ├── floyd/                 # Floyd School logo & 3 step images
-        │   ├── photos/                # 19 pre-optimized campus/leadership WebPs
+        │   ├── photos/                # 19 campus/leadership WebPs (13 used, 6 unused)
         │   ├── slides/                # Hero video (1.mp4) and 2 unreferenced PNGs (2.png, 4.png)
         │   ├── toppers/               # 6 Class X 2025 topper WebPs (imported in rkpsData.js)
         │   └── *.png / *.webp / *.jpg / *.pdf
@@ -460,7 +458,7 @@ rkps/                                  # Git repository root (https://github.com
 | `PreparedForFuture` | `src/components/PreparedForFuture.jsx` | CBSE Class X readiness header + `StudentTestimonials` configured for `PARENT_VIDEOS` | None | `useInView` |
 | `LifeAtRkps` | `src/components/LifeAtRkps.jsx` | "What's Your Story?" header, social pills, `StudentTestimonials`, and `MemoriesParallaxGallery` | None | `useInView` |
 | `ComeAndSeeCta` | `src/components/ComeAndSeeCta.jsx` | Closing homepage CTA with Visit/Apply buttons and Quick Admission Enquiry form (`mailto:`) | `onOpenAdmission`, `onOpenVisit` | `formData`, `submitted`, `useInView` |
-| `AdmissionApplicationForm` | `src/components/AdmissionApplicationForm.jsx` | Comprehensive 7-section (A–G) admission form matching printed school layout (`mailto:`) | None | `f` (32 fields), `sent` |
+| `AdmissionApplicationForm` | `src/components/AdmissionApplicationForm.jsx` | Comprehensive 7-section (A–G) admission form matching printed school layout (`mailto:`) | None | `f` (39 fields), `sent` |
 
 ---
 
@@ -486,7 +484,7 @@ rkps/                                  # Git repository root (https://github.com
 | **Campus Visit Scheduler** | **Externally Dependent (`mailto:`)** | `VisitModal.jsx` | Opens `mailto:rkps.gzb@gmail.com` with selected campus, date, and time. |
 | **Contact Page Enquiry Form** | **UI-Only (Simulated)** | `ContactPage.jsx` | Fires `canvas-confetti` and displays `"Enquiry Submitted Successfully!"` without sending any network request, API call, or `mailto:`. |
 | **WhatsApp & Direct Call Links** | **Externally Dependent** | `ContactPage.jsx`, `Footer.jsx`, `AdmissionsPage.jsx`, `FacilitiesPage.jsx` | `https://wa.me/919310300600` and `tel:` links. |
-| **Google Maps Campus Embed** | **Externally Dependent** | `ContactPage.jsx` | Embedded Google Maps `<iframe>` centered on Pratap Vihar, Ghaziabad. *(Note: `compare.txt` flags the embed place ID `0x390cf19b99999999:0x6a12b6f123456789` as placeholder-looking).* |
+| **Google Maps Campus Embed** | **Externally Dependent** | `ContactPage.jsx` | Embedded Google Maps `<iframe>` centered on Pratap Vihar, Ghaziabad. *(Note: the embed place ID `0x390cf19b99999999:0x6a12b6f123456789` looks like a placeholder.)* |
 | **Institutional ERP Login Modal** | **UI-Only (Simulated)** | `ErpLoginModal.jsx` | Accepts any non-empty ID and password, displays `"Authentication Successful!"`, and closes after `1500ms`. No backend authentication exists. |
 | **Downloads & Curriculum Hub** | **Partially Implemented** | `DownloadsPage.jsx` | Fee Structure PDF (`/fee-structure.pdf`) previews/downloads cleanly; the 4 CBSE Curriculum cards have no attached PDFs and instead link to `/contact` ("Request a copy"). |
 | **Transfer Certificates Directory** | **Partially Implemented (No Data)** | `TransferCertificatesPage.jsx`, `tcData.js` | Search and session filter UI are fully built, but all 8 sessions (`2017-18` to `2024-25`) have `records: []`. |
@@ -584,8 +582,8 @@ The visual system is explicitly modeled on an institutional "SAS" (Singapore Ame
 ## SECTION 12: Asset Management
 
 - **Total Asset Footprint:**
-  - `main/src/assets/`: `19.96 MB` across 41 files (`photos/`, `toppers/`, `floyd/`, `slides/`, root portraits/logo/PDF).
-  - `main/public/`: `152.61 MB` across 58 files (`imp docs/`, `photo/`, `videos/`, PDFs).
+  - `main/src/assets/`: `19.96 MB` across 39 files (`photos/`, `toppers/`, `floyd/`, `slides/`, root portraits/logo/PDF).
+  - `main/public/`: `152.61 MB` across 67 files (`imp docs/`, `photo/`, `videos/`, PDFs).
 - **Logos & Favicon:**
   - Favicon: `<link rel="icon" type="image/jpeg" href="/photo/logo.jpg" />` in `main/index.html` (also unused `public/photo/favicon.svg`).
   - School crest: `src/assets/logo.jpg` (`41.6 KB`) and `/photo/logo.jpg` (`41.6 KB`).
@@ -741,7 +739,7 @@ npm run preview
 - **Requiring Manual Verification:**
   - Cross-browser layout and video autoplay behavior (Chrome, Safari/iOS, Firefox, Edge).
   - Responsive testing across mobile portrait, mobile landscape (`short` query), tablet, and desktop.
-  - Manual verification of `mailto:` URI length/handling across desktop and mobile email clients (especially for the 32-field `AdmissionApplicationForm`).
+  - Manual verification of `mailto:` URI length/handling across desktop and mobile email clients (especially for the 39-field `AdmissionApplicationForm`).
   - Screen-reader and keyboard-only modal navigation audit.
 
 ---
@@ -778,10 +776,10 @@ All data verified from `main/package.json` and `main/node_modules/*/package.json
    - `TC_SESSIONS` in `tcData.js` has 0 records across all 8 sessions (`2017-18` to `2024-25`).
    - `DownloadsPage` curriculum items have no PDFs attached (`"Request a copy"` links to `/contact`).
    - `MandatoryDisclosurePage` Annual Academic Calendar shows `"To be uploaded"`; `RESULTS_CLASS_X` in `disclosureData.js` has `PENDING` (`"To be updated"`) entries and is not rendered.
-   - `STUDENT_VOICES` uses placeholder titles (`"Student Story 01"`–`"03"`) with empty `quote` strings; `ALUMNI_TOPPERS` is defined but never displayed.
-5. **Internal Data Inconsistencies (Also Documented in `compare.txt`):**
+   - `STUDENT_VOICES` defines 5 student reels with placeholder titles `"Student Story 01"`–`"05"`. Only the first 3 are used, through `STUDENT_TESTIMONIALS`, which does not carry the titles over and whose 3 `quote` strings are all empty, so no student name or quote is shown on the site. Reels 4 and 5 are not used anywhere. `ALUMNI_TOPPERS` is defined but never displayed.
+5. **Internal Data Inconsistencies:**
    - Email mismatch: `rkps.gzb@gmail.com` (`rkpsData.js`, `Footer.jsx`) vs `rkpshelpdesk@gmail.com` (`ContactPage.jsx`).
-   - Address variation: `"NH-9, Lal Kuan"` + `"Sector-11, Pratap Vihar"` (`rkpsData.js`, `Footer.jsx`) vs `"Pratap Vihar, Sector 12"` (`ContactPage.jsx`).
+   - Address variation: `rkpsData.js`, `Footer.jsx`, and `VisitModal.jsx` list two campuses, Main Campus `"NH-9, Lal Kuan"` and City Wing `"Sector-11, Pratap Vihar"`, whereas `ContactPage.jsx` lists a single address, `"Pratap Vihar, Sector 12"` (Sector 12 instead of Sector-11, and no Main Campus).
    - Phone count: `SCHOOL_INFO.phones` has 4 numbers while `Footer.jsx` displays 3.
    - Hours mismatch: `8:00 AM – 3:30 PM` (`ContactPage.jsx`) vs `8:00 AM – 3:00 PM` (`DownloadsPage.jsx`).
    - Alumni/Facilities counts: `15,000+` alumni / `11` facility areas / `5` labs (`rkpsData.js`) vs `10,000+` alumni (`SchoolLegacyPage.jsx`) / `6` facilities (`FacilitiesPage.jsx`) / `4` labs (`disclosureData.js`).

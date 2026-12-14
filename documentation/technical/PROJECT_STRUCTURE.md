@@ -11,8 +11,6 @@
 ```text
 rkps/                                                # Git repository root
 ├── README.md                                        # Brief project checklist
-├── guide.txt                                        # Internal notes & legacy URLs
-├── compare.txt                                      # Competitive audit notes (Dec 6, 2026)
 ├── documentation/
 │   └── technical/                                   # Technical documentation suite
 └── main/                                            # Active Vite + React application root
@@ -36,7 +34,7 @@ rkps/                                                # Git repository root
         ├── index.css                                # Tailwind layers, CSS vars, animations, reduced motion
         ├── assets/                                  # Vite-processed assets (19.96 MB)
         │   ├── floyd/                               # floyd-logo.png, mentor-lab.webp, project-rover.webp, step-build.webp
-        │   ├── photos/                              # 19 pre-optimized campus/leadership WebP images
+        │   ├── photos/                              # 19 campus/leadership WebP images (13 used, 6 unused)
         │   ├── slides/                              # 1.mp4 (used), 2.png & 4.png (unreferenced)
         │   ├── toppers/                             # 6 Class X 2025 topper WebPs (used by ALUMNI_TOPPERS)
         │   └── admissions_students.png*, director.png*, principal.png*, logo.jpg,

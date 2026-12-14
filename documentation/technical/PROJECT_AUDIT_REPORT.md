@@ -8,7 +8,7 @@
 
 ## 1. Executive Audit Summary
 
-The RKPS website (`rkps-main`) is a **frontend-only React + Vite Single-Page Application** with 12 routes, strong visual polish, GSAP scroll choreography, and responsive support. However, an audit of the complete repository (`main/src/`, `main/public/`, `compare.txt`, `guide.txt`) identifies critical functional gaps, simulated UI workflows, data contradictions, unused assets/code, and SEO/accessibility items that should be resolved before full institutional sign-off.
+The RKPS website (`rkps-main`) is a **frontend-only React + Vite Single-Page Application** with 12 routes, strong visual polish, GSAP scroll choreography, and responsive support. However, an audit of the complete repository (`main/src/`, `main/public/`) identifies critical functional gaps, simulated UI workflows, data contradictions, unused assets/code, and SEO/accessibility items that should be resolved before full institutional sign-off.
 
 ---
 
@@ -28,17 +28,17 @@ The RKPS website (`rkps-main`) is a **frontend-only React + Vite Single-Page App
 | **Curriculum Downloads** | `src/pages/DownloadsPage.jsx` | Only `/fee-structure.pdf` is downloadable; all 4 curriculum items link to `/contact` ("Request a copy") with no PDFs attached. |
 | **Mandatory Disclosure** | `src/data/disclosureData.js`, `MandatoryDisclosurePage.jsx` | `Annual Academic Calendar` has no `file` (`"To be uploaded"`). `RESULTS_CLASS_X` contains `"To be updated"` (`PENDING`) rows for 2023–2025 and is not rendered on the page. |
 | **Toppers Data Unused** | `src/data/rkpsData.js` | `ALUMNI_TOPPERS` (6 CBSE Class X 2025 subject toppers) is exported with imported WebPs but never rendered anywhere. |
-| **Student Testimonials** | `src/data/rkpsData.js` | `STUDENT_VOICES` uses placeholder titles `"Student Story 01"`–`"05"` and empty `quote` strings; only the first 3 are used in `STUDENT_TESTIMONIALS`. |
+| **Student Testimonials** | `src/data/rkpsData.js` | `STUDENT_VOICES` defines 5 student reels with placeholder titles `"Student Story 01"`–`"05"`. Only the first 3 are used, through `STUDENT_TESTIMONIALS`, which does not carry the titles over and whose 3 `quote` strings are all empty, so no student name or quote is shown on the site. Reels 4 and 5 are not used anywhere. |
 | **404 Page Missing** | `src/App.jsx` | Catch-all route `*` renders `HomePage` instead of a dedicated 404 Not Found page. |
 
 ### 2.3 Data & Copy Contradictions Across Files
 1. **Contact Email:** `rkps.gzb@gmail.com` (`rkpsData.js`, `Footer.jsx`, `disclosureData.js`) vs `rkpshelpdesk@gmail.com` (`ContactPage.jsx`).
-2. **Campus Address:** `"NH-9, Lal Kuan"` + `"Sector-11, Pratap Vihar"` (`rkpsData.js`, `Footer.jsx`) vs `"Pratap Vihar, Sector 12"` (`ContactPage.jsx`, `SchoolLegacyPage.jsx`).
+2. **Campus Address:** `rkpsData.js`, `Footer.jsx`, and `VisitModal.jsx` list two campuses, Main Campus `"NH-9, Lal Kuan"` and City Wing `"Sector-11, Pratap Vihar"`, whereas `ContactPage.jsx` lists a single address, `"Pratap Vihar, Sector 12"` (Sector 12 instead of Sector-11, and no Main Campus).
 3. **Office Hours:** `8:00 AM – 3:30 PM` (`ContactPage.jsx`) vs `8:00 AM – 3:00 PM` (`DownloadsPage.jsx`).
 4. **Telephone Numbers:** `SCHOOL_INFO.phones` lists 4 numbers; `Footer.jsx` displays 3; `ContactPage.jsx` lists `+91 9310300600`.
 5. **Alumni & Facility Counts:** `15,000+` alumni, `11` facility areas, `5` STEM labs (`rkpsData.js`) vs `10,000+` alumni (`SchoolLegacyPage.jsx`), `6` facilities (`FacilitiesPage.jsx`), `4` laboratories (`disclosureData.js`).
 6. **CBSE Affiliation Display:** `Header.jsx` and `Footer.jsx` show `2132212`, whereas `rkpsData.js` and `disclosureData.js` show `2132212 / 2130572`.
-7. **Google Maps Embed (`ContactPage.jsx`):** Uses placeholder-style coordinates/place ID (`0x390cf19b99999999:0x6a12b6f123456789`) previously flagged in `compare.txt`.
+7. **Google Maps Embed (`ContactPage.jsx`):** Uses placeholder-style coordinates/place ID (`0x390cf19b99999999:0x6a12b6f123456789`).
 
 ---
 
