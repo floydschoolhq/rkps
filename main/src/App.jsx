@@ -19,6 +19,7 @@ const TransferCertificatesPage = lazy(() => import('./pages/TransferCertificates
 const MandatoryDisclosurePage = lazy(() => import('./pages/MandatoryDisclosurePage'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 // Global Interactive Modals
 import AdmissionModal from './components/modals/AdmissionModal';
@@ -241,15 +242,13 @@ function AppShell() {
               </SubpageWrapper>
             }
           />
-          {/* Catch-all fallback to Home */}
+          {/* Catch-all: unknown URLs get a 404 page */}
           <Route
             path="*"
             element={
-              <HomePage
-                onNavigateAction={handleNavigateAction}
-                onOpenAdmission={() => setAdmissionOpen(true)}
-                onOpenVisit={() => setVisitOpen(true)}
-              />
+              <SubpageWrapper>
+                <NotFoundPage />
+              </SubpageWrapper>
             }
           />
         </Routes>

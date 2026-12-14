@@ -48,13 +48,13 @@
 | **Frontend-Only Status** | Confirmed 100% client-side Single-Page Application (SPA) with static data modules (`main/src/data/*`) and static media/document assets (`main/public/*`, `main/src/assets/*`). No backend server, database, CMS, or authentication API exists in the repository. |
 | **Target Audience** | Prospective parents and guardians, current students and families, CBSE/regulatory compliance reviewers, and visiting school community members in Ghaziabad (Lal Kuan, Pratap Vihar, and surrounding areas). |
 | **Website URL** | No production custom domain URL is configured inside `main/` source or `main/vercel.json`. Partner link points to `https://floydschool.in` / `https://floydschool.in/school-partnerships`. |
-| **Project Status** | Active development / pre-handover static frontend build. Core pages and UI are built and compile cleanly (`vite build` succeeds), while several data items remain placeholder/pending (`TC_SESSIONS` empty, curriculum PDFs missing, ERP login simulated, Contact form UI-only). |
+| **Project Status** | Active development / pre-handover static frontend build. Core pages and UI are built and compile cleanly (`vite build` succeeds), while several data items remain placeholder/pending (`TC_SESSIONS` empty, curriculum PDFs missing, ERP login simulated). |
 | **Development Environment** | Verified on Node.js `v24.13.0`, npm `11.6.2`, Vite `8.3.8` (`dev` server configured on port `5175`), React `19.3.1`, Tailwind CSS `3.4.19`. |
 
 ### Project Objectives & Purpose
 1. Present RKPS's institutional identity, history (since 2004), leadership messages (Founder & Managing Director Mr. Satish Yadav, Principal Dr. Rupa Rani Tyagi), and CBSE affiliation credentials (`2132212 / 2130572`, School Code `60883`).
 2. Communicate the Nursery–Class X academic pathway, campus facilities, technology partnership (Floyd School of Technology), and student/parent testimonials.
-3. Provide admissions guidelines, fee structure PDF access, age criteria, online admission/enquiry workflows (`mailto:`-backed and UI-only), and campus visit scheduling.
+3. Provide admissions guidelines, fee structure PDF access, age criteria, online admission/enquiry workflows (`mailto:`-backed), and campus visit scheduling.
 4. Publish CBSE Mandatory Public Disclosure (Appendix IX) tables and scanned compliance documents, alongside a searchable Transfer Certificates directory structure.
 
 ### Project Scope & Main Features
@@ -226,7 +226,7 @@ flowchart TD
     UI -->|"AdmissionsPage Form / AdmissionModal / VisitModal / ComeAndSeeCta"| Mailto["Build mailto:rkps.gzb@gmail.com URI"]
     Mailto -->|"window.location.href"| EmailClient["Visitor's Local Email App"]
 
-    UI -->|"ContactPage Form"| LocalState["React State + canvas-confetti (UI-only, no network send)"]
+    UI -->|"ContactPage Form"| ContactMail["mailto: SCHOOL_INFO.email (rkps.gzb@gmail.com) + canvas-confetti"]
     UI -->|"ErpLoginModal"| FakeAuth["React State Simulated Auth (1.5s timeout close)"]
 ```
 
@@ -415,8 +415,8 @@ rkps/                                  # Git repository root (https://github.com
 
 12. **Contact (`/contact`)** — `main/src/pages/ContactPage.jsx`
     - **Purpose:** Display campus address, telephone, email, office hours, WhatsApp/Call actions, enquiry form, and Google Maps embed.
-    - **Components Used:** `PageHero`, `confetti` from `canvas-confetti`.
-    - **Interactive Functionality:** Form validation (`parentName` and `phone` required), celebratory confetti + confirmation screen (UI-only: does not transmit data over HTTP or `mailto:`); WhatsApp (`https://wa.me/919310300600`), `tel:+919310300600`, `mailto:rkpshelpdesk@gmail.com`; interactive Google Maps `<iframe>`.
+    - **Components Used:** `PageHero`, `confetti` from `canvas-confetti`, `SCHOOL_INFO` from `rkpsData.js`.
+    - **Interactive Functionality:** Form validation (`parentName` and `phone` required), on submit opens a pre-filled `mailto:${SCHOOL_INFO.email}` (`rkps.gzb@gmail.com`) email with all six form fields, fires celebratory confetti, and shows a "One more step: press Send" screen explaining that the enquiry reaches the school only after the visitor sends that email; WhatsApp (`https://wa.me/919310300600`), `tel:+919310300600`, `mailto:rkpshelpdesk@gmail.com`; interactive Google Maps `<iframe>`.
     - **Responsive Behavior:** 1-column stack `<lg`, 5/7 split `lg+`.
 
 ---
@@ -482,7 +482,7 @@ rkps/                                  # Git repository root (https://github.com
 | **Facilities Showcase & Lightbox** | **Fully Implemented** | `FacilitiesPage.jsx` | 6 anchor-linked facility sections, dual opposing CSS marquee strips, modal photo lightbox. |
 | **Online Admission Forms (`mailto:`-backed)** | **Externally Dependent (`mailto:`)** | `AdmissionApplicationForm.jsx`, `AdmissionModal.jsx`, `ComeAndSeeCta.jsx` | Formats entered fields into `mailto:rkps.gzb@gmail.com?subject=...&body=...`. Relies on visitor having a configured email client; file pickers in `AdmissionApplicationForm` only include filenames and instruct the parent to manually attach the 3 photos. |
 | **Campus Visit Scheduler** | **Externally Dependent (`mailto:`)** | `VisitModal.jsx` | Opens `mailto:rkps.gzb@gmail.com` with selected campus, date, and time. |
-| **Contact Page Enquiry Form** | **UI-Only (Simulated)** | `ContactPage.jsx` | Fires `canvas-confetti` and displays `"Enquiry Submitted Successfully!"` without sending any network request, API call, or `mailto:`. |
+| **Contact Page Enquiry Form** | **Externally Dependent (`mailto:`)** | `ContactPage.jsx` | Opens `mailto:rkps.gzb@gmail.com` (`SCHOOL_INFO.email`) with the enquiry pre-filled, fires `canvas-confetti`, and asks the visitor to press Send. Relies on the visitor having a configured email client. |
 | **WhatsApp & Direct Call Links** | **Externally Dependent** | `ContactPage.jsx`, `Footer.jsx`, `AdmissionsPage.jsx`, `FacilitiesPage.jsx` | `https://wa.me/919310300600` and `tel:` links. |
 | **Google Maps Campus Embed** | **Externally Dependent** | `ContactPage.jsx` | Embedded Google Maps `<iframe>` centered on Pratap Vihar, Ghaziabad. *(Note: the embed place ID `0x390cf19b99999999:0x6a12b6f123456789` looks like a placeholder.)* |
 | **Institutional ERP Login Modal** | **UI-Only (Simulated)** | `ErpLoginModal.jsx` | Accepts any non-empty ID and password, displays `"Authentication Successful!"`, and closes after `1500ms`. No backend authentication exists. |
@@ -571,7 +571,7 @@ The visual system is explicitly modeled on an institutional "SAS" (Singapore Ame
 | **Google Fonts** | Font CDN | `main/index.html` | Loads `Bebas Neue` and `DM Sans` stylesheets with `preconnect` hints. |
 | **Google Maps** | Embedded `<iframe>` | `main/src/pages/ContactPage.jsx` | Displays Pratap Vihar, Ghaziabad map (`loading="lazy"`, `referrerPolicy="no-referrer-when-downgrade"`). |
 | **WhatsApp (`wa.me`)** | Outbound URL | `main/src/pages/ContactPage.jsx` | `"WhatsApp Chat"` button links to `https://wa.me/919310300600`. |
-| **Visitor Email Client (`mailto:`)** | Protocol URI | `AdmissionApplicationForm.jsx`, `AdmissionModal.jsx`, `VisitModal.jsx`, `ComeAndSeeCta.jsx`, `Footer.jsx`, `ContactPage.jsx`, `disclosureData.js` | Pre-populates email subject/body to `rkps.gzb@gmail.com` (or `rkpshelpdesk@gmail.com` on `ContactPage`). |
+| **Visitor Email Client (`mailto:`)** | Protocol URI | `AdmissionApplicationForm.jsx`, `AdmissionModal.jsx`, `VisitModal.jsx`, `ComeAndSeeCta.jsx`, `Footer.jsx`, `ContactPage.jsx`, `disclosureData.js` | Pre-populates email subject/body to `rkps.gzb@gmail.com`; `ContactPage` also shows a plain `mailto:rkpshelpdesk@gmail.com` contact link. |
 | **Telephone (`tel:`)** | Protocol URI | `AdmissionsPage.jsx`, `FacilitiesPage.jsx`, `Footer.jsx`, `ContactPage.jsx`, `AdmissionApplicationForm.jsx` | Direct dial links to school numbers. |
 | **Social Media & Partner Links** | Outbound URLs | `rkpsData.js`, `Footer.jsx`, `LifeAtRkps.jsx`, `FloydSchool.jsx`, `disclosureData.js` | Links to Facebook, Instagram, YouTube, and Floyd School (`floydschool.in`). |
 
@@ -768,8 +768,7 @@ All data verified from `main/package.json` and `main/node_modules/*/package.json
 
 1. **No Backend, Database, CMS, or Admin Panel:** All content, news, disclosures, and TC lists are hardcoded in `main/src/data/*.js` and JSX pages; non-technical staff cannot update content without a developer commit and rebuild.
 2. **No Server-Side Form Processing:**
-   - `ContactPage` form is UI-only (shows confetti + fake confirmation without sending anything).
-   - Admission & Visit forms depend on `mailto:`, failing silently or poorly on devices without a configured email client, and cannot transmit uploaded photo files automatically.
+   - Contact, Admission & Visit forms depend on `mailto:`, failing silently or poorly on devices without a configured email client, and cannot transmit uploaded photo files automatically.
    - `AdmissionApplicationForm` prompts for Aadhaar numbers without secure HTTPS API storage.
 3. **Simulated ERP Portal (`ErpLoginModal.jsx`):** Displays `"Authentication Successful!"` for any input; no real student/parent/staff portal exists.
 4. **Incomplete Data / Placeholder Content:**
@@ -778,7 +777,7 @@ All data verified from `main/package.json` and `main/node_modules/*/package.json
    - `MandatoryDisclosurePage` Annual Academic Calendar shows `"To be uploaded"`; `RESULTS_CLASS_X` in `disclosureData.js` has `PENDING` (`"To be updated"`) entries and is not rendered.
    - `STUDENT_VOICES` defines 5 student reels with placeholder titles `"Student Story 01"`–`"05"`. Only the first 3 are used, through `STUDENT_TESTIMONIALS`, which does not carry the titles over and whose 3 `quote` strings are all empty, so no student name or quote is shown on the site. Reels 4 and 5 are not used anywhere. `ALUMNI_TOPPERS` is defined but never displayed.
 5. **Internal Data Inconsistencies:**
-   - Email mismatch: `rkps.gzb@gmail.com` (`rkpsData.js`, `Footer.jsx`) vs `rkpshelpdesk@gmail.com` (`ContactPage.jsx`).
+   - Email mismatch: `rkps.gzb@gmail.com` (`rkpsData.js`, `Footer.jsx`) vs `rkpshelpdesk@gmail.com` (shown in the `ContactPage.jsx` contact details; the page's enquiry form sends to `rkps.gzb@gmail.com`).
    - Address variation: `rkpsData.js`, `Footer.jsx`, and `VisitModal.jsx` list two campuses, Main Campus `"NH-9, Lal Kuan"` and City Wing `"Sector-11, Pratap Vihar"`, whereas `ContactPage.jsx` lists a single address, `"Pratap Vihar, Sector 12"` (Sector 12 instead of Sector-11, and no Main Campus).
    - Phone count: `SCHOOL_INFO.phones` has 4 numbers while `Footer.jsx` displays 3.
    - Hours mismatch: `8:00 AM – 3:30 PM` (`ContactPage.jsx`) vs `8:00 AM – 3:00 PM` (`DownloadsPage.jsx`).
@@ -809,7 +808,7 @@ All data verified from `main/package.json` and `main/node_modules/*/package.json
 - **Styling:** Tailwind classes in `main/tailwind.config.js` (`sas.*` colors, `font-bebas`, `font-sans`, `short` screen) + custom CSS keyframes and reveal classes in `main/src/index.css`.
 - **Assets:** Put bundled assets in `main/src/assets/` (imported via `@assets/...`) and raw static files/PDFs/videos in `main/public/` (referenced via `/...`).
 - **Deployment:** Push to `main` on GitHub (`floydschoolhq/rkps`). Ensure Vercel Root Directory is `main` so `main/vercel.json` applies SPA rewrites.
-- **Known Gotchas:** Look out for `package-lock.json` uncommitted modifications in `main/` if present; remember `ContactPage` form and `ErpLoginModal` are simulated UIs.
+- **Known Gotchas:** Look out for `package-lock.json` uncommitted modifications in `main/` if present; remember `ErpLoginModal` is a simulated UI and the forms rely on `mailto:`.
 
 ---
 
@@ -827,6 +826,6 @@ All data verified from `main/package.json` and `main/node_modules/*/package.json
 | **SEO** | Basic `<title>` and viewport meta only; missing meta description, OG tags, canonical URLs, `robots.txt`, `sitemap.xml`, and JSON-LD. |
 | **Performance** | `npm run build` succeeds in `4.02s` (`dist/` = `160.17 MB`). Entry JS is `523.09 kB` (`170.22 kB` gzip, >500 kB warning); `public/` holds large unoptimized MP4s (`50.12 MB` max). |
 | **Accessibility** | Good ARIA, semantic tags, keyboard escape/arrow handling, and `prefers-reduced-motion` support; lacks modal focus trapping and video captions. |
-| **Security** | Zero exposed secrets; safe `noopener,noreferrer` external links; however `ErpLoginModal` is fake, `ContactPage` submits nowhere, and Aadhaar is collected via `mailto:`. |
+| **Security** | Zero exposed secrets; safe `noopener,noreferrer` external links; however `ErpLoginModal` is fake, all forms rely on `mailto:`, and Aadhaar is collected via `mailto:`. |
 | **Testing** | Zero automated test suites or linters configured; production build verified (`exit code 0`). |
 | **Handover Readiness** | Visually polished, build-ready static marketing site; requires backend/form wiring, data reconciliation, missing PDF/TC population, and asset cleanup before full institutional production sign-off. |

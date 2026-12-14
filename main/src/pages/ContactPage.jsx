@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import confetti from 'canvas-confetti';
 import PageHero from '../components/ui/PageHero';
 import contactHeroImg from '@assets/photos/school-building.webp';
+import { SCHOOL_INFO } from '../data/rkpsData';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -19,6 +20,19 @@ export default function ContactPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.parentName || !formData.phone) return;
+
+    // Open the visitor's email app with the enquiry filled in, addressed to the school.
+    const subject = encodeURIComponent(`Website Enquiry: ${formData.parentName}`);
+    const body = encodeURIComponent(
+      `WEBSITE ENQUIRY\n\n` +
+      `Parent/Guardian Name: ${formData.parentName}\n` +
+      `Student Name: ${formData.studentName}\n` +
+      `Grade Applying For: ${formData.grade}\n` +
+      `Contact Phone: ${formData.phone}\n` +
+      `Email: ${formData.email}\n` +
+      `Message: ${formData.message}\n`
+    );
+    window.location.href = `mailto:${SCHOOL_INFO.email}?subject=${subject}&body=${body}`;
 
     // Fire celebratory confetti on form submission
     confetti({
@@ -151,10 +165,10 @@ export default function ContactPage() {
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="text-xl font-bold text-emerald-950 heading-serif">
-                  Enquiry Submitted Successfully!
+                  One more step: press Send
                 </h3>
                 <p className="text-sm text-emerald-800 max-w-md mx-auto">
-                  Thank you, <span className="font-bold">{formData.parentName}</span>. Our admissions coordinator has received your enquiry and will connect with you on <span className="font-bold">{formData.phone}</span> shortly.
+                  Thank you, <span className="font-bold">{formData.parentName}</span>. Your email app should now be open with your enquiry filled in, addressed to <span className="font-bold">{SCHOOL_INFO.email}</span>. The enquiry reaches the school only after you send that email. If nothing opened, call us on <span className="font-bold">+91 9310300600</span>.
                 </p>
                 <button
                   onClick={() => {

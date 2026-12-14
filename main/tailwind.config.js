@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -6,10 +8,6 @@ export default {
   ],
   theme: {
     extend: {
-      screens: {
-        // Phones held sideways: wide enough for sm/md, but very little height.
-        short: { raw: '(orientation: landscape) and (max-height: 500px)' },
-      },
       colors: {
         sas: {
           navy: '#0b2a63',
@@ -39,5 +37,13 @@ export default {
       }
     },
   },
-  plugins: [],
+  plugins: [
+    // `short:` = phones held sideways: wide enough for sm/md, but very little height.
+    // Defined as a variant (not an object in `screens`) so Tailwind's min-[..]/max-[..] variants keep working.
+    // Plugin variants are emitted before the sm/md/lg screen rules, so `:root &` raises specificity
+    // to let short: still override them, as it did when it was the last screen.
+    plugin(({ addVariant }) => {
+      addVariant('short', '@media (orientation: landscape) and (max-height: 500px) { :root & }');
+    }),
+  ],
 }

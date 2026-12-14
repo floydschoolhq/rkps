@@ -45,8 +45,8 @@ All application data is stored statically in `main/src/data/`:
 2. **Global Navigation Shell:** Smart sticky header (solidifies on scroll, hides on scroll-down, reveals on scroll-up), 2-column split Mega-Menu (desktop) / accordion (mobile), live client-side Search Overlay, left-docked "What's New?" announcement drawer, and fixed left-edge "Apply Now" tab.
 3. **Interactive Multimedia Home Page:** Full-viewport video/image hero slider with sound fallback, GSAP `ScrollTrigger` & `SplitText` reveals, 5-tab "Reasons to Soar" overlapping showcase, 4-stage academic switcher, Floyd School expanding step cards, portrait 9:16 video reel carousels, and a 4-column parallax memory wall.
 4. **Enquiry & Compliance Workflows:**
-   - **Externally Dependent (`mailto:`):** 7-part online admission application (`AdmissionApplicationForm.jsx`), `AdmissionModal`, `VisitModal`, and `ComeAndSeeCta` quick enquiry generate pre-filled `mailto:rkps.gzb@gmail.com` links.
-   - **UI-Only Simulations:** `ContactPage` form displays confetti and success state locally without network submission; `ErpLoginModal` simulates login locally for any credentials.
+   - **Externally Dependent (`mailto:`):** 7-part online admission application (`AdmissionApplicationForm.jsx`), `AdmissionModal`, `VisitModal`, `ComeAndSeeCta` quick enquiry, and the `ContactPage` enquiry form generate pre-filled `mailto:rkps.gzb@gmail.com` links.
+   - **UI-Only Simulations:** `ErpLoginModal` simulates login locally for any credentials.
    - **Static Documents:** Direct preview/download for `/fee-structure.pdf` and 8 official compliance scans under `/imp docs/`.
 
 ---

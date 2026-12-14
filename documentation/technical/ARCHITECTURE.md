@@ -113,7 +113,7 @@ flowchart TD
 flowchart TD
     Data["Static Data (src/data/*.js)"] --> Components["React Pages & Components"]
     Components -->|"AdmissionApplicationForm / AdmissionModal / VisitModal / ComeAndSeeCta"| Mailto["mailto:rkps.gzb@gmail.com"]
-    Components -->|"ContactPage Form"| UIOnly["Local React State + canvas-confetti (No Network Send)"]
+    Components -->|"ContactPage Form"| ContactMail["mailto: SCHOOL_INFO.email (rkps.gzb@gmail.com) + canvas-confetti"]
     Components -->|"ErpLoginModal"| FakeAuth["Local React State (1.5s Simulated Redirect)"]
 ```
 

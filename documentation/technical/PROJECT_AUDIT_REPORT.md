@@ -17,8 +17,7 @@ The RKPS website (`rkps-main`) is a **frontend-only React + Vite Single-Page App
 ### 2.1 Absence of Backend, Database, CMS, & Authentication
 - **No backend or API exists:** All content resides in `main/src/data/*.js` and JSX files.
 - **Simulated ERP Portal (`ErpLoginModal.jsx`):** Accepts any non-empty username and password and displays `"Authentication Successful!"` with a fake `"Redirecting to your secure dashboard..."` message before closing after `1500ms`.
-- **UI-Only Contact Form (`ContactPage.jsx`):** Submitting the form fires `canvas-confetti` and displays `"Enquiry Submitted Successfully!"` locally without sending an email, API request, or `mailto:`.
-- **`mailto:`-Dependent Forms:** `AdmissionApplicationForm.jsx`, `AdmissionModal.jsx`, `VisitModal.jsx`, and `ComeAndSeeCta.jsx` open `mailto:rkps.gzb@gmail.com`. Visitors without a configured local email client cannot submit directly, and `AdmissionApplicationForm` cannot attach selected photo files automatically (only filenames are placed in the email body).
+- **`mailto:`-Dependent Forms:** `AdmissionApplicationForm.jsx`, `AdmissionModal.jsx`, `VisitModal.jsx`, `ComeAndSeeCta.jsx`, and the `ContactPage.jsx` enquiry form open `mailto:rkps.gzb@gmail.com`. Visitors without a configured local email client cannot submit directly, and `AdmissionApplicationForm` cannot attach selected photo files automatically (only filenames are placed in the email body).
 - **Sensitive PII Handling:** `AdmissionApplicationForm.jsx` collects 12-digit Aadhaar numbers into React state and passes them into an unencrypted `mailto:` URI.
 
 ### 2.2 Incomplete & Placeholder Content
@@ -32,7 +31,7 @@ The RKPS website (`rkps-main`) is a **frontend-only React + Vite Single-Page App
 | **404 Page Missing** | `src/App.jsx` | Catch-all route `*` renders `HomePage` instead of a dedicated 404 Not Found page. |
 
 ### 2.3 Data & Copy Contradictions Across Files
-1. **Contact Email:** `rkps.gzb@gmail.com` (`rkpsData.js`, `Footer.jsx`, `disclosureData.js`) vs `rkpshelpdesk@gmail.com` (`ContactPage.jsx`).
+1. **Contact Email:** `rkps.gzb@gmail.com` (`rkpsData.js`, `Footer.jsx`, `disclosureData.js`) vs `rkpshelpdesk@gmail.com` (shown in the `ContactPage.jsx` contact details, although the page's enquiry form sends to `SCHOOL_INFO.email`, `rkps.gzb@gmail.com`).
 2. **Campus Address:** `rkpsData.js`, `Footer.jsx`, and `VisitModal.jsx` list two campuses, Main Campus `"NH-9, Lal Kuan"` and City Wing `"Sector-11, Pratap Vihar"`, whereas `ContactPage.jsx` lists a single address, `"Pratap Vihar, Sector 12"` (Sector 12 instead of Sector-11, and no Main Campus).
 3. **Office Hours:** `8:00 AM – 3:30 PM` (`ContactPage.jsx`) vs `8:00 AM – 3:00 PM` (`DownloadsPage.jsx`).
 4. **Telephone Numbers:** `SCHOOL_INFO.phones` lists 4 numbers; `Footer.jsx` displays 3; `ContactPage.jsx` lists `+91 9310300600`.
@@ -66,7 +65,7 @@ The RKPS website (`rkps-main`) is a **frontend-only React + Vite Single-Page App
 
 | Priority | Recommendation |
 | :--- | :--- |
-| **P0 (Critical)** | Replace simulated `ContactPage` submission and `ErpLoginModal` with real endpoints or remove/link to the school's actual ERP; remove Aadhaar collection from `mailto:` forms until a secure backend exists. |
+| **P0 (Critical)** | Move the `mailto:` forms (including `ContactPage`) to a real form backend, replace `ErpLoginModal` with a real endpoint or remove/link to the school's actual ERP; remove Aadhaar collection from `mailto:` forms until a secure backend exists. |
 | **P1 (High)** | Reconcile all school metadata (`email`, `address`, `hours`, `affiliation`, `alumni`, `labs`) into `SCHOOL_INFO`; verify and update the Google Maps embed place ID; populate or hide empty TC records and missing curriculum/calendar PDFs. |
 | **P2 (Medium)** | Purge ~20+ MB of unreferenced `.png`/`.pdf`/`.xlsx` files; compress/stream the `50.12 MB` and `16.33 MB` MP4s; split GSAP/React vendor chunks in `vite.config.js`; add SEO meta tags, `robots.txt`, `sitemap.xml`, and a `404` page. |
 | **P3 (Low)** | Remove unused `Portrait.jsx`, `SnapSlider.jsx`, `VideoModal.jsx` (or integrate them); add modal focus trapping, ESLint, and Playwright/Vitest smoke tests. |

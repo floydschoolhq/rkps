@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Add once the live domain is known:
+# Sitemap: https://<domain>/sitemap.xml
