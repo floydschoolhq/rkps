@@ -30,7 +30,7 @@ function YoutubeIcon(props) {
 
 export default function Footer({ onNavigateAction }) {
   return (
-    <footer className="bg-white text-[#2b2b2b] border-t border-slate-200 pt-16 pb-12 relative z-10">
+    <footer className="bg-white text-[#2b2b2b] border-t border-slate-200 pt-16 pb-0 relative z-10">
       <span
         aria-hidden="true"
         style={{
@@ -49,7 +49,7 @@ export default function Footer({ onNavigateAction }) {
       >
         made by floyd of technology
       </span>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-10">
         {/* 3-Column Institutional Layout (Exact match of SAS Page 17) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-slate-200">
           {/* Column 1: School Identity & Social Media */}
@@ -177,18 +177,28 @@ export default function Footer({ onNavigateAction }) {
               </Link>
             </div>
             <span>Copyright © 2026 Radha Krishna Public School. All rights reserved.</span>
-            <span>
-              Designed by{' '}
-              <a
-                href="https://floydschool.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-[#0b2a63] hover:text-[#a22634] hover:underline"
-              >
-                the Floyd School of Technology
-              </a>
-            </span>
           </div>
+        </div>
+      </div>
+
+      {/* Compact floydschool.in-inspired attribution band (~1/4 scale) */}
+      <div className="bg-[#050914] text-white border-t border-white/10 px-4 py-4 sm:py-5">
+        <div className="max-w-5xl mx-auto">
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent mb-3" />
+          <a
+            href="https://floydschool.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Designed by Floyd School of Technology"
+            className="group flex flex-col items-center justify-center text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-md py-0.5"
+          >
+            <span className="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.28em] text-slate-400 group-hover:text-slate-300 transition-colors mb-1">
+              Designed by
+            </span>
+            <span className="font-sans font-black uppercase tracking-[0.06em] leading-none text-[17px] sm:text-2xl md:text-[1.75rem] bg-gradient-to-b from-white via-slate-200 to-white/25 bg-clip-text text-transparent group-hover:to-white/45 transition-all duration-300">
+              Floyd School of Technology
+            </span>
+          </a>
         </div>
       </div>
     </footer>
