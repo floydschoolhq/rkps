@@ -20,7 +20,7 @@ import logoImg from '@assets/logo.jpg';
 import {
   MAIN_MENU_CATEGORIES,
   MENU_BOTTOM_TILES,
-  PORTAL_LINKS,
+  ERP_PORTAL_URL,
   SEARCH_TOP_BAR,
   POPULAR_SEARCHES,
   SEARCH_QUICK_LINKS,
@@ -45,11 +45,9 @@ export default function Header({ onNavigateAction }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCategoryId, setActiveCategoryId] = useState('about');
   const [mobileExpandedId, setMobileExpandedId] = useState('about');
-  const [portalsOpen, setPortalsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const portalsRef = useRef(null);
   const searchInputRef = useRef(null);
 
   // SAS-style smart sticky header: the bar turns solid after 40px, hides while
@@ -79,7 +77,6 @@ export default function Header({ onNavigateAction }) {
   useEffect(() => {
     setMenuOpen(false);
     setSearchOpen(false);
-    setPortalsOpen(false);
   }, [location.pathname, location.hash]);
 
   // Body scroll lock when full-screen menu or search overlay is open
@@ -94,25 +91,17 @@ export default function Header({ onNavigateAction }) {
     };
   }, [menuOpen, searchOpen]);
 
-  // Escape key closes overlays + click outside closes portals dropdown
+  // Escape key closes overlays
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setMenuOpen(false);
         setSearchOpen(false);
-        setPortalsOpen(false);
-      }
-    };
-    const handleClickOutside = (e) => {
-      if (portalsRef.current && !portalsRef.current.contains(e.target)) {
-        setPortalsOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('mousedown', handleClickOutside);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
 
@@ -142,7 +131,6 @@ export default function Header({ onNavigateAction }) {
   const triggerItem = (item) => {
     setMenuOpen(false);
     setSearchOpen(false);
-    setPortalsOpen(false);
     setSearchQuery('');
     onNavigateAction(item);
   };
@@ -159,7 +147,7 @@ export default function Header({ onNavigateAction }) {
       {/* 1. Global Header Bar (SAS cubic-bezier(0.34, 0.615, 0.4, 0.985) sticky transition) */}
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ease-sas ${
-          isHidden && !menuOpen && !searchOpen && !portalsOpen ? '-translate-y-full' : 'translate-y-0'
+          isHidden && !menuOpen && !searchOpen ? '-translate-y-full' : 'translate-y-0'
         } ${
           solidHeader
             ? 'bg-white shadow-[0_4px_18px_rgba(0,0,0,0.08)] text-[#2b2b2b] py-2.5'
@@ -201,62 +189,38 @@ export default function Header({ onNavigateAction }) {
                 RADHA KRISHNA PUBLIC SCHOOL
               </span>
               <span
-                className={`text-[10px] sm:text-xs font-bold tracking-wider uppercase transition-colors duration-300 mt-0.5 truncate ${
+                className={`text-[9.5px] sm:text-xs font-bold tracking-wide sm:tracking-wider uppercase transition-colors duration-300 mt-0.5 leading-tight ${
                   solidHeader ? 'text-[#a22634]' : 'text-[#faba28]'
                 }`}
               >
-                Est. 2004 • <span className="lg:hidden">CBSE</span>
+                Est. 2004 • <span className="lg:hidden">CBSE (Vide Code: 2132212)</span>
                 <span className="hidden lg:inline">Affiliated to CBSE, New Delhi (Vide Code: 2132212)</span>
               </span>
             </div>
           </Link>
 
-          {/* Right Action Controls (Matching SAS Header: Portals, Search, Apply, Circular MENU ☰) */}
+          {/* Right Action Controls (Matching SAS Header: ERP Portal, Search, Circular MENU ☰) */}
           <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
-            {/* Portals Dropdown */}
-            <div className="relative hidden md:block" ref={portalsRef}>
-              <button
-                onClick={() => setPortalsOpen((prev) => !prev)}
-                aria-expanded={portalsOpen}
-                className={`flex items-center gap-1.5 text-xs font-extrabold tracking-wider uppercase h-10 px-4 rounded-full transition-all duration-300 border cursor-pointer ${
-                  solidHeader
-                    ? 'border-slate-200 text-[#0b2a63] hover:bg-slate-50 hover:border-[#0b2a63]/40'
-                    : 'border-white/35 text-white hover:bg-white/15'
-                }`}
-              >
-                <User className="w-3.5 h-3.5 text-[#a22634]" />
-                <span>PORTALS</span>
-              </button>
-
-              {/* Smooth Dropdown */}
-              <div
-                className={`absolute right-0 mt-2.5 w-64 bg-white text-[#2b2b2b] rounded-2xl shadow-2xl py-2.5 border border-slate-100 z-50 transition-all duration-300 ease-sas origin-top-right ${
-                  portalsOpen
-                    ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
-                    : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
-                }`}
-              >
-                {PORTAL_LINKS.map((item, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => triggerItem(item)}
-                    className="w-full text-left px-4 py-2.5 hover:bg-slate-50 transition-colors flex flex-col cursor-pointer group"
-                  >
-                    <span className="text-xs font-extrabold text-[#0b2a63] group-hover:text-[#a22634] transition-colors flex items-center justify-between">
-                      <span>{item.label}</span>
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#a22634] group-hover:translate-x-0.5 transition-all" />
-                    </span>
-                    <span className="text-[11px] text-slate-500 mt-0.5">{item.desc}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
+            {/* Direct ERP Portal Redirect */}
+            <a
+              href={ERP_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`hidden md:inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider uppercase h-10 px-4 rounded-full transition-all duration-300 border ${
+                solidHeader
+                  ? 'border-slate-200 text-[#0b2a63] hover:bg-slate-50 hover:border-[#0b2a63]/40'
+                  : 'border-white/35 text-white hover:bg-white/15'
+              }`}
+            >
+              <User className="w-3.5 h-3.5 text-[#a22634]" />
+              <span>ERP PORTAL</span>
+              <ExternalLink className="w-3 h-3 opacity-60" />
+            </a>
 
             {/* Search Trigger */}
             <button
               onClick={() => {
                 setMenuOpen(false);
-                setPortalsOpen(false);
                 setSearchOpen(true);
               }}
               className={`flex items-center justify-center gap-1.5 h-10 w-10 lg:w-auto lg:px-4 rounded-full transition-all duration-300 border cursor-pointer ${
@@ -279,7 +243,6 @@ export default function Header({ onNavigateAction }) {
             <button
               onClick={() => {
                 setSearchOpen(false);
-                setPortalsOpen(false);
                 setMenuOpen(true);
               }}
               className={`flex items-center justify-center gap-3 h-10 w-10 sm:w-auto sm:pl-4 sm:pr-[3px] rounded-full border transition-all duration-300 cursor-pointer group ${

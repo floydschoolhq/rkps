@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import logoImg from '@assets/logo.jpg';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { SCHOOL_INFO } from '../data/rkpsData';
+import { SARAS_DISCLOSURE_FILE } from '../data/disclosureData';
 
 function FacebookIcon(props) {
   return (
@@ -159,9 +160,14 @@ export default function Footer({ onNavigateAction }) {
           <div className="flex flex-col items-center lg:items-end gap-2">
             {/* Gaps instead of "•" separators: when the row wraps, bullets dangle at line ends. */}
             <div className="flex flex-wrap items-center justify-center lg:justify-end gap-x-5 gap-y-2">
-              <Link to="/mandatory-disclosure" className="hover:text-[#0b2a63] hover:underline">
+              <a
+                href={SARAS_DISCLOSURE_FILE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#0b2a63] hover:underline"
+              >
                 Public Disclosure
-              </Link>
+              </a>
               <a
                 href="/fee-structure.pdf"
                 target="_blank"
@@ -179,21 +185,21 @@ export default function Footer({ onNavigateAction }) {
         </div>
       </div>
 
-      {/* Compact floydschool.in-inspired attribution band (~1/4 scale) */}
-      <div className="bg-[#050914] text-white border-t border-white/10 px-4 py-4 sm:py-5">
+      {/* Compact floydschool.in-inspired attribution band (~2/5 scale) */}
+      <div className="bg-[#050914] text-white border-t border-white/10 px-4 py-6 sm:py-8">
         <div className="max-w-5xl mx-auto">
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent mb-3" />
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent mb-5" />
           <a
             href="https://floydschool.in"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Designed by Floyd School of Technology"
-            className="group flex flex-col items-center justify-center text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-md py-0.5"
+            className="group flex flex-col items-center justify-center text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-md py-1"
           >
-            <span className="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.28em] text-slate-400 group-hover:text-slate-300 transition-colors mb-1">
+            <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-slate-400 group-hover:text-slate-300 transition-colors mb-1.5">
               Designed by
             </span>
-            <span className="font-sans font-black uppercase tracking-[0.06em] leading-none text-[17px] sm:text-2xl md:text-[1.75rem] bg-gradient-to-b from-white via-slate-200 to-white/25 bg-clip-text text-transparent group-hover:to-white/45 transition-all duration-300">
+            <span className="font-sans font-black uppercase tracking-[0.06em] leading-none text-[19px] min-[400px]:text-[22px] sm:text-4xl md:text-[2.75rem] bg-gradient-to-b from-white via-slate-200 to-white/25 bg-clip-text text-transparent group-hover:to-white/45 transition-all duration-300">
               Floyd School of Technology
             </span>
           </a>

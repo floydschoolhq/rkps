@@ -3,6 +3,13 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/mandatory-disclosure",
+      "destination": "/imp%20docs/MandatoryDisclosureDetailsSARAS7-081026082802.0session2026-27-081026082802.pdf",
+      "permanent": false
+    }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {

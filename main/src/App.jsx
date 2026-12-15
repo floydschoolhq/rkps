@@ -1,5 +1,6 @@
-import React, { useState, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useCallback, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { SARAS_DISCLOSURE_FILE } from './data/disclosureData';
 
 import ScrollToTop from './components/ScrollToTop';
 import Header from './components/Header';
@@ -16,8 +17,6 @@ const DirectorsDeskPage = lazy(() => import('./pages/DirectorsDeskPage'));
 const FacilitiesPage = lazy(() => import('./pages/FacilitiesPage'));
 const AdmissionsPage = lazy(() => import('./pages/AdmissionsPage'));
 const DownloadsPage = lazy(() => import('./pages/DownloadsPage'));
-const TransferCertificatesPage = lazy(() => import('./pages/TransferCertificatesPage'));
-const MandatoryDisclosurePage = lazy(() => import('./pages/MandatoryDisclosurePage'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -25,7 +24,23 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 // Global Interactive Modals
 import AdmissionModal from './components/modals/AdmissionModal';
 import VisitModal from './components/modals/VisitModal';
-import ErpLoginModal from './components/modals/ErpLoginModal';
+
+function MandatoryDisclosureRedirect() {
+  useEffect(() => {
+    window.location.replace(SARAS_DISCLOSURE_FILE);
+  }, []);
+
+  return (
+    <div className="min-h-[50vh] flex flex-col items-center justify-center px-4 text-center">
+      <p className="text-sm text-slate-600">
+        Opening Mandatory Public Disclosure PDF…{' '}
+        <a href={SARAS_DISCLOSURE_FILE} className="font-bold text-[#0b2a63] underline">
+          Click here if it does not open automatically
+        </a>.
+      </p>
+    </div>
+  );
+}
 
 function SubpageWrapper({ children }) {
   return (
@@ -41,8 +56,6 @@ function AppShell() {
 
   const [admissionOpen, setAdmissionOpen] = useState(false);
   const [visitOpen, setVisitOpen] = useState(false);
-  const [erpOpen, setErpOpen] = useState(false);
-  const [erpRole, setErpRole] = useState('parent');
   const [whatsNewOpen, setWhatsNewOpen] = useState(false);
 
   /**
@@ -60,18 +73,6 @@ function AppShell() {
             return;
           case 'visit':
             setVisitOpen(true);
-            return;
-          case 'erp-parent':
-            setErpRole('parent');
-            setErpOpen(true);
-            return;
-          case 'erp-student':
-            setErpRole('student');
-            setErpOpen(true);
-            return;
-          case 'erp-staff':
-            setErpRole('staff');
-            setErpOpen(true);
             return;
           case 'whats-new':
             setWhatsNewOpen(true);
@@ -215,18 +216,10 @@ function AppShell() {
             }
           />
           <Route
-            path="/transfer-certificates"
-            element={
-              <SubpageWrapper>
-                <TransferCertificatesPage />
-              </SubpageWrapper>
-            }
-          />
-          <Route
             path="/mandatory-disclosure"
             element={
               <SubpageWrapper>
-                <MandatoryDisclosurePage />
+                <MandatoryDisclosureRedirect />
               </SubpageWrapper>
             }
           />
@@ -271,12 +264,6 @@ function AppShell() {
       <VisitModal
         isOpen={visitOpen}
         onClose={() => setVisitOpen(false)}
-      />
-
-      <ErpLoginModal
-        isOpen={erpOpen}
-        onClose={() => setErpOpen(false)}
-        initialRole={erpRole}
       />
 
     </div>

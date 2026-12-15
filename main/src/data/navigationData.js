@@ -3,6 +3,10 @@
  * Connects every page, hash anchor, PDF download, and modal from the complete RKPS site.
  */
 
+import { SARAS_DISCLOSURE_FILE } from './disclosureData';
+
+export const ERP_PORTAL_URL = 'https://ptskpssp.myptspro.in/';
+
 export const MAIN_MENU_CATEGORIES = [
   {
     id: 'about',
@@ -14,7 +18,7 @@ export const MAIN_MENU_CATEGORIES = [
       { label: "Director's Desk", to: '/directors-desk' },
       { label: "Principal's Desk", to: '/principals-desk' },
       { label: 'Why Families Choose RKPS', to: '/#why-choose' },
-      { label: 'School Information & Disclosures', to: '/mandatory-disclosure' }
+      { label: 'School Information & Disclosures (PDF)', href: SARAS_DISCLOSURE_FILE, external: true }
     ]
   },
   {
@@ -49,9 +53,7 @@ export const MAIN_MENU_CATEGORIES = [
     subLinks: [
       { label: 'CBSE Board Results', to: '/#future' },
       { label: 'Parent Voices & Testimonials', to: '/#future' },
-      { label: 'Parent ERP Portal Login', action: 'erp-parent' },
-      { label: 'Student Login Portal', action: 'erp-student' },
-      { label: 'Faculty / Staff Portal', action: 'erp-staff' },
+      { label: 'ERP Portal', href: ERP_PORTAL_URL, external: true },
       { label: 'Contact & Campus Directions', to: '/contact' }
     ]
   },
@@ -70,7 +72,6 @@ export const MAIN_MENU_CATEGORIES = [
     to: '/downloads',
     subLinks: [
       { label: 'All Academic Downloads', to: '/downloads' },
-      { label: 'Transfer Certificates (2017–2025)', to: '/transfer-certificates' },
       { label: 'Fee Structure Document (PDF)', href: '/fee-structure.pdf', external: true }
     ]
   }
@@ -82,12 +83,6 @@ export const MENU_BOTTOM_TILES = [
   { label: 'Contact Us', to: '/contact', icon: 'MapPin' }
 ];
 
-export const PORTAL_LINKS = [
-  { label: 'Parent ERP Login', desc: 'Attendance, fees & report cards', action: 'erp-parent' },
-  { label: 'Student Login Portal', desc: 'Assignments, syllabus & exams', action: 'erp-student' },
-  { label: 'Faculty & Staff Login', desc: 'Academic & SEVA dashboard', action: 'erp-staff' }
-];
-
 export const SEARCH_TOP_BAR = [
   { label: 'Admissions 2027–28', to: '/admissions', icon: 'GraduationCap' },
   { label: 'Schedule a Visit', action: 'visit', icon: 'Calendar' },
@@ -97,7 +92,7 @@ export const SEARCH_TOP_BAR = [
 export const POPULAR_SEARCHES = [
   { label: 'What is the admission process for 2027–28?', to: '/admissions' },
   { label: 'Where can I view or download the Fee Structure?', href: '/fee-structure.pdf', external: true },
-  { label: 'How do I log in to the Parent / Student ERP Portal?', action: 'erp-parent' },
+  { label: 'Open the RKPS ERP Portal', href: ERP_PORTAL_URL, external: true },
   { label: 'Where can I download the CBSE Curriculum?', to: '/downloads#curriculum' },
   { label: "Read the Director's and Principal's Messages", to: '/directors-desk' },
   { label: 'How do I book a campus visit or contact the school?', action: 'visit' }
@@ -132,12 +127,9 @@ export const SEARCH_INDEX = [
   { title: 'Sports Grounds', category: 'Facilities', keywords: 'sports cricket basketball football taekwondo yoga ground athletics', to: '/facilities#ground' },
   { title: 'Academic Downloads & Mandatory Disclosure', category: 'Downloads', keywords: 'downloads pdf syllabus curriculum mandatory disclosure cbse', to: '/downloads' },
   { title: 'CBSE Curriculum & Syllabus', category: 'Downloads', keywords: 'cbse curriculum syllabus class x secondary middle primary', to: '/downloads#curriculum' },
-  { title: 'School Information & Disclosures', category: 'About', keywords: 'school information disclosures mandatory public disclosure cbse affiliation appendix ix documents result staff infrastructure', to: '/mandatory-disclosure' },
-  { title: 'Transfer Certificates 2017–2025', category: 'Downloads', keywords: 'tc transfer certificate leaving school record', to: '/transfer-certificates' },
+  { title: 'School Information & Disclosures (PDF)', category: 'About', keywords: 'school information disclosures mandatory public disclosure cbse affiliation appendix ix documents result staff infrastructure pdf', href: SARAS_DISCLOSURE_FILE, external: true },
   { title: 'Campus Photo & Media Gallery', category: 'Gallery', keywords: 'gallery photos pictures events sports annual day', to: '/gallery' },
-  { title: 'Parent ERP Portal Login', category: 'Portal', keywords: 'erp login parent portal attendance report card fee payment', action: 'erp-parent' },
-  { title: 'Student Login Portal', category: 'Portal', keywords: 'student portal login homework syllabus', action: 'erp-student' },
-  { title: 'Faculty & SEVA Portal Login', category: 'Portal', keywords: 'faculty staff teacher seva portal login', action: 'erp-staff' },
+  { title: 'RKPS ERP Portal', category: 'Portal', keywords: 'erp login parent student faculty staff portal attendance report card fee payment', href: ERP_PORTAL_URL, external: true },
   { title: 'Contact Us & Campus Map', category: 'Contact', keywords: 'contact phone email address lal kuan nh-9 ghaziabad map location', to: '/contact' },
   { title: 'Learning Stages (Pre-Primary to Secondary)', category: 'Academics', keywords: 'pre primary nursery lkg ukg middle secondary stages wings', to: '/#stages' },
   { title: 'Student Life & Co-Curriculars', category: 'Student Life', keywords: 'co-curriculars clubs experiential service learning activities music dance', to: '/#why-choose' },

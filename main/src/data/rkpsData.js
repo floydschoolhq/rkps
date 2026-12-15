@@ -37,7 +37,7 @@ export const SCHOOL_INFO = {
   email: "rkps.gzb@gmail.com",
   socials: {
     facebook: "https://facebook.com/rkpsgzb",
-    instagram: "https://instagram.com/rkpsgzb",
+    instagram: "https://www.instagram.com/radhakrishnapublicschoolrkps/",
     youtube: "https://www.youtube.com/@radhakrishnapublicschool5796"
   }
 };

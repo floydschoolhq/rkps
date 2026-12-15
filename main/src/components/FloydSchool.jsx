@@ -1,7 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { useInView } from '../hooks/useInView';
-import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsap';
-import { ArrowUpRight } from 'lucide-react';
 import { FLOYD_SCHOOL } from '../data/rkpsData';
 
 // Floyd School palette (floydschool.in): indigo -> violet -> magenta.
@@ -32,43 +30,6 @@ export default function FloydSchool() {
   const [sectionRef, inView] = useInView();
   const [active, setActive] = useState(0);
   const steps = FLOYD_SCHOOL.steps;
-  const watermarkRef = useRef(null);
-  const watermarkDriftRef = useRef(null);
-
-  // Background logo watermark, same motion as the RKPS crest in CorePillars: slides in from the left
-  // and eases to a stop, then drifts gently up while the section scrolls past.
-  useEffect(() => {
-    const mark = watermarkRef.current;
-    const drift = watermarkDriftRef.current;
-    if (!mark || !drift || prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ paused: true }).fromTo(
-        mark,
-        { xPercent: -120, autoAlpha: 0 },
-        { xPercent: 0, autoAlpha: 1, duration: 1.6, ease: 'power3.out', immediateRender: true }
-      );
-
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top 75%',
-        onEnter: () => tl.restart(),
-        onLeaveBack: () => tl.reverse()
-      });
-
-      gsap.fromTo(
-        drift,
-        { y: 60 },
-        {
-          y: -60,
-          ease: 'none',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: 1 }
-        }
-      );
-    });
-
-    return () => ctx.revert();
-  }, [sectionRef]);
 
   return (
     <section
@@ -88,75 +49,32 @@ export default function FloydSchool() {
         />
       </div>
 
-      {/* Floyd logo watermark in the left background. The logo file is white, so it is used as a mask
-          and filled with a soft dusty blue that stays visible without drawing the eye. */}
-      {FLOYD_SCHOOL.logo && (
-        <div className="absolute left-4 sm:left-16 top-[22%] -translate-y-1/2 w-[640px] sm:w-[900px] opacity-[0.22] pointer-events-none">
-          <div ref={watermarkDriftRef} className="w-full will-change-transform">
-            <div ref={watermarkRef} aria-hidden="true" className="relative w-full aspect-[12/1] will-change-transform">
-              {/* Whole wordmark in dusty blue, then a black copy clipped to just "FLOYD" (left ~44%) */}
-              {[
-                { color: '#7d93ad', clip: undefined },
-                { color: '#000000', clip: 'inset(0 56% 0 0)' },
-              ].map(({ color, clip }) => (
-                <div
-                  key={color}
-                  className="absolute inset-0"
-                  style={{
-                    backgroundColor: color,
-                    clipPath: clip,
-                    WebkitMaskImage: `url(${FLOYD_SCHOOL.logo})`,
-                    maskImage: `url(${FLOYD_SCHOOL.logo})`,
-                    WebkitMaskSize: 'contain',
-                    maskSize: 'contain',
-                    WebkitMaskRepeat: 'no-repeat',
-                    maskRepeat: 'no-repeat',
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="sas-reveal-up grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+        <h2 className="sr-only">Floyd School of Technology</h2>
+        <div className="sas-reveal-up grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           <div>
             {FLOYD_SCHOOL.logo && (
-              <div className="mb-4 inline-flex items-center rounded-xl bg-[#1e1b4b] px-4 py-2.5 shadow-sm">
+              <a
+                href={FLOYD_SCHOOL.link || 'https://floydschool.in'}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Floyd School of Technology"
+                className="inline-flex items-center rounded-2xl bg-[#111118] px-6 py-4 sm:px-8 sm:py-5 shadow-md hover:shadow-xl hover:scale-[1.03] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] focus-visible:ring-offset-2"
+              >
                 <img
                   src={FLOYD_SCHOOL.logo}
-                  alt="Floyd School"
-                  className="h-3.5 sm:h-4 w-auto object-contain"
+                  alt="Floyd School of Technology"
+                  className="h-6 sm:h-8 w-auto object-contain"
                 />
-              </div>
+              </a>
             )}
-            <h2 className="font-bebas text-5xl sm:text-6xl lg:text-[4.25rem] tracking-[0.02em] uppercase leading-[0.9]">
-              <span className="block text-[#1e1b4b]">Floyd School</span>
-              <span className="block floyd-gradient-text">of Technology</span>
-            </h2>
           </div>
 
           <div>
             <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-md">
               {FLOYD_SCHOOL.intro}
             </p>
-            {FLOYD_SCHOOL.link && (
-              <a
-                href={FLOYD_SCHOOL.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-5 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-[#eef0ff] pl-4 pr-1.5 py-1.5 text-sm font-bold text-[#3f2fbf]
-                  transition-colors duration-300 hover:bg-[#3f2fbf] hover:border-[#3f2fbf] hover:text-white
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] focus-visible:ring-offset-2"
-              >
-                Visit floydschool.in
-                <span className="w-7 h-7 rounded-full flex items-center justify-center bg-[#3f2fbf] text-white transition-colors duration-300 group-hover:bg-white group-hover:text-[#3f2fbf]">
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
-              </a>
-            )}
           </div>
         </div>
 
