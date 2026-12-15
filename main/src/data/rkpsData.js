@@ -395,26 +395,26 @@ export const FLOYD_SCHOOL = {
   // RKPS's own wording, not the partner's marketing copy. No class range or partner-wide numbers:
   // the old "Classes 4 to 12" was wrong for RKPS (Nursery to Class X).
   intro:
-    "Floyd School of Technology runs mentor-led technology classes on the RKPS campus, in our own computer lab. Students learn by planning and building real projects, step by step.",
+    "RKPS has partnered with Floyd School of Technology to bring AI, coding, robotics and STEM education into the school day. Floyd mentors teach on our campus, in our own computer lab, and every student learns by building real projects.",
   link: "https://floydschool.in/school-partnerships",
-  // Expanding step cards: how a Floyd class works, in order. Built only from the facts above.
+  // Expanding step cards: how a Floyd class works, in order.
   steps: [
     {
-      title: "Learn from a mentor",
-      body: "Expert Floyd School mentors teach every class here on the RKPS campus, in our own computer lab.",
+      title: "Learn from a Mentor",
+      body: "Trained Floyd mentors come to RKPS for every session and guide small teams through each new idea, from the very first class onwards.",
       image: floydMentorImg,
       imageKind: "photo",
       imagePosition: "78% 28%",
     },
     {
-      title: "Plan a real project",
-      body: "Lessons are project-based. Students choose something real to make and plan how they will build it.",
+      title: "Solve a Real Problem",
+      body: "Students spot a real problem around them, at school, at home or in the community, and plan a project that solves it using science, technology and engineering.",
       image: floydRoverImg,
       imageKind: "cutout",
     },
     {
-      title: "Build it, step by step",
-      body: "Students build their project one step at a time, in a course aligned with NEP 2020 and CBSE.",
+      title: "Build It, Show It",
+      body: "Teams build step by step, test with real users and present their work at Floyd Pitch Days and exhibitions. The course follows NEP 2020 and CBSE's Computational Thinking and AI curriculum.",
       image: floydBuildImg,
       imageKind: "photo",
       imagePosition: "52% 40%",

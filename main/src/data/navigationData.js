@@ -70,7 +70,6 @@ export const MAIN_MENU_CATEGORIES = [
     to: '/downloads',
     subLinks: [
       { label: 'All Academic Downloads', to: '/downloads' },
-      { label: 'CBSE Curriculum Syllabus', to: '/downloads#curriculum' },
       { label: 'Transfer Certificates (2017–2025)', to: '/transfer-certificates' },
       { label: 'Fee Structure Document (PDF)', href: '/fee-structure.pdf', external: true }
     ]
