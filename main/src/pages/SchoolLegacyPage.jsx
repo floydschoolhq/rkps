@@ -14,7 +14,7 @@ const MILESTONES = [
     title: 'The school opens',
     desc: 'Radha Krishna Public School opened in Ghaziabad with its first batch of students and a clear aim: good education built on good values.',
     img: schoolExteriorImg,
-    alt: 'The Radha Krishna Public School building in Pratap Vihar'
+    alt: 'The Radha Krishna Public School building in Ghaziabad'
   },
   {
     year: '2005',
@@ -61,7 +61,7 @@ export default function SchoolLegacyPage({ onOpenAdmission }) {
       {/* The story in one paragraph: the numbers live in the sentence, not in a stat grid. */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-4">
         <p className="text-xl sm:text-2xl lg:text-[1.75rem] font-semibold text-[#0b2a63] leading-snug tracking-tight">
-          In 2004, Radha Krishna Public School opened in Pratap Vihar with its first batch of students and one
+          In 2004, Radha Krishna Public School opened in Ghaziabad with its first batch of students and one
           aim: good education built on good values. Twenty years on, it has more than{' '}
           <span className="text-[#a22634]">2,500 students</span>, over{' '}
           <span className="text-[#a22634]">100 teachers</span> and more than{' '}

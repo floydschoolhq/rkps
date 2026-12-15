@@ -118,7 +118,6 @@ export default function VisitModal({ isOpen, onClose }) {
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#0b2a63] outline-none bg-white"
               >
                 <option>Main Campus (NH-9, Lal Kuan)</option>
-                <option>City Wing (Sector-11, Pratap Vihar)</option>
               </select>
             </div>
 

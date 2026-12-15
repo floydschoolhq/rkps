@@ -138,7 +138,7 @@ export const SEARCH_INDEX = [
   { title: 'Parent ERP Portal Login', category: 'Portal', keywords: 'erp login parent portal attendance report card fee payment', action: 'erp-parent' },
   { title: 'Student Login Portal', category: 'Portal', keywords: 'student portal login homework syllabus', action: 'erp-student' },
   { title: 'Faculty & SEVA Portal Login', category: 'Portal', keywords: 'faculty staff teacher seva portal login', action: 'erp-staff' },
-  { title: 'Contact Us & Campus Map', category: 'Contact', keywords: 'contact phone email address lal kuan pratap vihar ghaziabad map location', to: '/contact' },
+  { title: 'Contact Us & Campus Map', category: 'Contact', keywords: 'contact phone email address lal kuan nh-9 ghaziabad map location', to: '/contact' },
   { title: 'Learning Stages (Pre-Primary to Secondary)', category: 'Academics', keywords: 'pre primary nursery lkg ukg middle secondary stages wings', to: '/#stages' },
   { title: 'Student Life & Co-Curriculars', category: 'Student Life', keywords: 'co-curriculars clubs experiential service learning activities music dance', to: '/#why-choose' },
   { title: 'CBSE Board Toppers & Alumni Voices', category: 'Results', keywords: 'toppers alumni results board class x parents testimonial', to: '/#future' }

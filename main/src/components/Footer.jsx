@@ -120,8 +120,6 @@ export default function Footer({ onNavigateAction }) {
                 <MapPin className="w-4 h-4 text-[#a22634] shrink-0 mt-0.5" />
                 <span>
                   <strong>Main Campus:</strong> NH-9, Lal Kuan, Ghaziabad, Uttar Pradesh 201001
-                  <br />
-                  <strong>City Wing:</strong> Sector-11, Pratap Vihar, Ghaziabad 201009
                 </span>
               </div>
 

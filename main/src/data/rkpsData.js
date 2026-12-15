@@ -31,10 +31,6 @@ export const SCHOOL_INFO = {
     {
       label: "Main Campus",
       address: "NH-9, Lal Kuan, Ghaziabad, Uttar Pradesh 201001"
-    },
-    {
-      label: "City Wing",
-      address: "Sector-11, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009"
     }
   ],
   phones: ["9810624925", "9315099591", "9310300600", "+91 9718080400"],
@@ -140,7 +136,7 @@ export const WHY_CHOOSE_TABS = [
     tag: "COMMUNITY",
     kicker: "OUR COMMUNITY",
     title: "A SCHOOL FAMILIES TRUST",
-    desc: "Since 2004, RKPS has served families in Lal Kuan, Pratap Vihar, and across Ghaziabad. Parents and teachers stay in close touch through regular meetings and school events.",
+    desc: "Since 2004, RKPS has served families in Lal Kuan and across Ghaziabad. Parents and teachers stay in close touch through regular meetings and school events.",
     image: admissionsStudentsImg,
     // Slide stays 7 s; its photos swap every 3.5 s.
     images: [admissionsStudentsImg, "/photo/story-22.jpeg"],

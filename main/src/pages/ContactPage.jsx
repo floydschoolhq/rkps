@@ -78,7 +78,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-bold text-[#0b2a63]">Campus Address</h3>
                     <p className="text-slate-600 mt-0.5 leading-relaxed">
-                      Radha Krishna Public School, Pratap Vihar, Sector 12, Ghaziabad, Uttar Pradesh — 201009
+                      Radha Krishna Public School, NH-9, Lal Kuan, Ghaziabad, Uttar Pradesh — 201001
                     </p>
                   </div>
                 </div>
@@ -297,14 +297,14 @@ export default function ContactPage() {
                 Campus Location on Google Maps
               </h3>
               <p className="text-xs text-slate-500">
-                Easy approach via Delhi-Meerut Expressway and Pratap Vihar Main Road.
+                Easy approach via NH-9 (Delhi-Meerut Expressway), Lal Kuan.
               </p>
             </div>
           </div>
           <div className="w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-slate-200">
             <iframe
               title="Radha Krishna Public School Ghaziabad Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14002.534293845942!2d77.4243685!3d28.6706782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cf19b99999999%3A0x6a12b6f123456789!2sPratap%20Vihar%2C%20Ghaziabad%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              src="https://maps.google.com/maps?q=Radha+Krishna+Public+School,+NH-9,+Lal+Kuan,+Ghaziabad,+Uttar+Pradesh+201001&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}
