@@ -5,6 +5,7 @@ import ScrollToTop from './components/ScrollToTop';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import WhatsNewDrawer from './components/WhatsNewDrawer';
+import WhatsAppButton from './components/WhatsAppButton';
 
 // Pages (home is eager, the rest are code-split)
 import HomePage from './pages/HomePage';
@@ -132,6 +133,9 @@ function AppShell() {
       >
         <span className="font-bebas text-[10px] sm:text-[15px] tracking-[0.12em] sm:tracking-[0.18em] uppercase leading-none">Apply Now</span>
       </button>
+
+      {/* Right-side floating WhatsApp icon redirecting to +91 9310300600 */}
+      <WhatsAppButton />
 
       {/* 1. Global SAS Header, Slide-Down Search & 2-Column Split Mega-Menu */}
       <Header onNavigateAction={handleNavigateAction} />
