@@ -52,31 +52,23 @@ export default function FloydSchool() {
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <h2 className="sr-only">Floyd School of Technology</h2>
-        <div className="sas-reveal-up grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-          <div>
-            {FLOYD_SCHOOL.logo && (
-              <a
-                href={FLOYD_SCHOOL.link || 'https://floydschool.in'}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Floyd School of Technology"
-                className="inline-flex items-center rounded-xl py-1 hover:scale-[1.03] hover:opacity-85 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] focus-visible:ring-offset-2"
-              >
-                <img
-                  src={FLOYD_SCHOOL.logo}
-                  alt="Floyd School of Technology"
-                  className="h-8 sm:h-10 lg:h-12 max-w-full w-auto object-contain"
-                />
-              </a>
-            )}
+        {FLOYD_SCHOOL.logo && (
+          <div className="sas-reveal-up flex justify-center">
+            <a
+              href={FLOYD_SCHOOL.link || 'https://floydschool.in'}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit Floyd School of Technology"
+              className="inline-flex items-center rounded-xl py-1 hover:scale-[1.03] hover:opacity-85 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] focus-visible:ring-offset-2"
+            >
+              <img
+                src={FLOYD_SCHOOL.logo}
+                alt="Floyd School of Technology"
+                className="h-8 sm:h-10 lg:h-12 max-w-full w-auto object-contain"
+              />
+            </a>
           </div>
-
-          <div>
-            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-md">
-              {FLOYD_SCHOOL.intro}
-            </p>
-          </div>
-        </div>
+        )}
 
         {/* Expanding step cards */}
         <div className="sas-reveal-up mt-10 flex flex-col gap-3 lg:flex-row lg:h-[400px] xl:h-[420px]">

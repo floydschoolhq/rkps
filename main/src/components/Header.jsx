@@ -2,12 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ScrollTrigger } from '../lib/gsap';
 import {
-  User,
   Search,
   Menu,
   X,
   ChevronRight,
-  Sparkles,
   GraduationCap,
   FileText,
   Compass,
@@ -21,14 +19,12 @@ import {
   MAIN_MENU_CATEGORIES,
   MENU_BOTTOM_TILES,
   ERP_PORTAL_URL,
-  SEARCH_TOP_BAR,
   POPULAR_SEARCHES,
   SEARCH_QUICK_LINKS,
   SEARCH_INDEX
 } from '../data/navigationData';
 
 const iconRegistry = {
-  Sparkles,
   GraduationCap,
   FileText,
   Compass,
@@ -206,15 +202,13 @@ export default function Header({ onNavigateAction }) {
               href={ERP_PORTAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`hidden md:inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider uppercase h-10 px-4 rounded-full transition-all duration-300 border ${
+              className={`hidden md:inline-flex items-center justify-center text-xs font-extrabold tracking-wider uppercase h-10 px-4 rounded-full transition-all duration-300 border ${
                 solidHeader
                   ? 'border-slate-200 text-[#0b2a63] hover:bg-slate-50 hover:border-[#0b2a63]/40'
                   : 'border-white/35 text-white hover:bg-white/15'
               }`}
             >
-              <User className="w-3.5 h-3.5 text-[#a22634]" />
               <span>ERP PORTAL</span>
-              <ExternalLink className="w-3 h-3 opacity-60" />
             </a>
 
             {/* Search Trigger */}
@@ -223,7 +217,7 @@ export default function Header({ onNavigateAction }) {
                 setMenuOpen(false);
                 setSearchOpen(true);
               }}
-              className={`flex items-center justify-center gap-1.5 h-10 w-10 lg:w-auto lg:px-4 rounded-full transition-all duration-300 border cursor-pointer ${
+              className={`flex items-center justify-center h-10 w-10 lg:w-auto lg:px-4 rounded-full transition-all duration-300 border cursor-pointer ${
                 solidHeader
                   ? 'border-slate-200 text-[#0b2a63] hover:bg-slate-50 hover:border-[#0b2a63]/40'
                   : 'border-white/35 text-white hover:bg-white/15'
@@ -231,7 +225,7 @@ export default function Header({ onNavigateAction }) {
               title="Search RKPS"
               aria-label="Open Site Search"
             >
-              <Search className="w-4 h-4 text-[#a22634]" />
+              <Search className="w-4 h-4 text-[#a22634] lg:hidden" />
               <span className="hidden lg:inline text-xs font-extrabold tracking-wider uppercase">
                 SEARCH
               </span>
@@ -299,26 +293,9 @@ export default function Header({ onNavigateAction }) {
             <X className="w-5 h-5" />
           </button>
 
-          <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-6 pb-12 overflow-y-auto max-h-[88vh]">
-            {/* Search Top Utility Bar */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-6 pr-14 pb-5 border-b border-slate-200">
-              {SEARCH_TOP_BAR.map((item, idx) => {
-                const IconComp = iconRegistry[item.icon] || Sparkles;
-                return (
-                  <button
-                    key={idx}
-                    onClick={() => triggerItem(item)}
-                    className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#072761] hover:text-[#a22634] transition-colors cursor-pointer"
-                  >
-                    <IconComp className="w-4 h-4 text-[#a22634]" />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
+          <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-7 sm:pt-8 pb-12 overflow-y-auto max-h-[88vh]">
             {/* Live Search Form */}
-            <form onSubmit={handleSearchSubmit} className="mt-7 relative">
+            <form onSubmit={handleSearchSubmit} className="pr-14 sm:pr-16 relative">
               <div className="flex items-center border-b-2 border-[#072761] focus-within:border-[#a22634] transition-colors pb-3 gap-3">
                 <Search className="w-6 h-6 text-[#a22634] shrink-0" />
                 <input

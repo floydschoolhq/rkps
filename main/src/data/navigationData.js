@@ -83,12 +83,6 @@ export const MENU_BOTTOM_TILES = [
   { label: 'Contact Us', to: '/contact', icon: 'MapPin' }
 ];
 
-export const SEARCH_TOP_BAR = [
-  { label: 'Admissions 2027–28', to: '/admissions', icon: 'GraduationCap' },
-  { label: 'Schedule a Visit', action: 'visit', icon: 'Calendar' },
-  { label: 'Apply Now', action: 'admission', icon: 'Sparkles' }
-];
-
 export const POPULAR_SEARCHES = [
   { label: 'What is the admission process for 2027–28?', to: '/admissions' },
   { label: 'Where can I view or download the Fee Structure?', href: '/fee-structure.pdf', external: true },

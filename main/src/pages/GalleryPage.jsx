@@ -275,19 +275,14 @@ export default function GalleryPage({ onOpenAdmission }) {
 
       {/* 3. Photo wall: 3 columns, each photo unveiled on scroll, middle column in parallax */}
       <section id="gallery-grid" className="scroll-mt-28 py-10 sm:py-14 max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10">
-          <div>
-            <p className="flex items-center gap-3 text-[11px] font-bold tracking-[0.28em] uppercase text-[#a22634]">
-              <span className="w-8 h-[2px] bg-[#faba28]" />
-              Life at RKPS
-            </p>
-            <h2 className="mt-3 font-bebas text-4xl sm:text-5xl tracking-wide text-[#0b2a63] leading-none">
-              Every Moment, <span className="text-[#a22634]">Captured</span>
-            </h2>
-          </div>
-          <p className="hidden sm:block font-bebas text-2xl tracking-wider text-slate-400 shrink-0">
-            {total} Photos
+        <div className="mb-8 sm:mb-10">
+          <p className="flex items-center gap-3 text-[11px] font-bold tracking-[0.28em] uppercase text-[#a22634]">
+            <span className="w-8 h-[2px] bg-[#faba28]" />
+            Life at RKPS
           </p>
+          <h2 className="mt-3 font-bebas text-4xl sm:text-5xl tracking-wide text-[#0b2a63] leading-none">
+            Every Moment, <span className="text-[#a22634]">Captured</span>
+          </h2>
         </div>
 
         <PhotoWall photos={galleryPhotos} onOpen={setOpenIdx} />
