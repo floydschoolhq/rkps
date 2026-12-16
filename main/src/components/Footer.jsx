@@ -31,7 +31,7 @@ function YoutubeIcon(props) {
 
 export default function Footer({ onNavigateAction }) {
   return (
-    <footer className="bg-white text-[#2b2b2b] border-t border-slate-200 pt-16 pb-0 relative z-10">
+    <footer className="bg-[#f6f6f6] text-[#2b2b2b] border-t border-slate-200 pt-16 pb-0 relative z-10">
       <span
         aria-hidden="true"
         style={{
@@ -85,7 +85,7 @@ export default function Footer({ onNavigateAction }) {
                 href={SCHOOL_INFO.socials.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#0b2a63] hover:text-white flex items-center justify-center transition-all duration-300"
+                className="w-9 h-9 rounded-full bg-white border border-slate-200/80 shadow-sm hover:bg-[#0b2a63] hover:border-[#0b2a63] hover:text-white flex items-center justify-center transition-all duration-300"
                 aria-label="Facebook"
               >
                 <FacebookIcon />
@@ -94,7 +94,7 @@ export default function Footer({ onNavigateAction }) {
                 href={SCHOOL_INFO.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#a22634] hover:text-white flex items-center justify-center transition-all duration-300"
+                className="w-9 h-9 rounded-full bg-white border border-slate-200/80 shadow-sm hover:bg-[#a22634] hover:border-[#a22634] hover:text-white flex items-center justify-center transition-all duration-300"
                 aria-label="Instagram"
               >
                 <InstagramIcon />
@@ -103,7 +103,7 @@ export default function Footer({ onNavigateAction }) {
                 href={SCHOOL_INFO.socials.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-red-600 hover:text-white flex items-center justify-center transition-all duration-300"
+                className="w-9 h-9 rounded-full bg-white border border-slate-200/80 shadow-sm hover:bg-red-600 hover:border-red-600 hover:text-white flex items-center justify-center transition-all duration-300"
                 aria-label="YouTube"
               >
                 <YoutubeIcon />
@@ -186,9 +186,13 @@ export default function Footer({ onNavigateAction }) {
       </div>
 
       {/* Compact floydschool.in-inspired attribution band (~2/5 scale) */}
-      <div className="bg-[#050914] text-white border-t border-white/10 px-4 py-6 sm:py-8">
-        <div className="max-w-5xl mx-auto">
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent mb-5" />
+      <div className="relative overflow-hidden bg-[#050914] text-white border-t border-white/10 px-4 py-6 sm:py-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] max-w-full h-28 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(129,140,248,0.38)_0%,rgba(255,255,255,0.14)_38%,transparent_72%)] blur-xl"
+        />
+        <div className="relative max-w-5xl mx-auto">
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent mb-5" />
           <a
             href="https://floydschool.in"
             target="_blank"
@@ -196,10 +200,10 @@ export default function Footer({ onNavigateAction }) {
             aria-label="Designed by Floyd School of Technology"
             className="group flex flex-col items-center justify-center text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-md py-1"
           >
-            <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-slate-400 group-hover:text-slate-300 transition-colors mb-1.5">
+            <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-slate-300 group-hover:text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.35)] transition-colors mb-1.5">
               Designed by
             </span>
-            <span className="font-sans font-black uppercase tracking-[0.06em] leading-none text-[19px] min-[400px]:text-[22px] sm:text-4xl md:text-[2.75rem] bg-gradient-to-b from-white via-slate-200 to-white/25 bg-clip-text text-transparent group-hover:to-white/45 transition-all duration-300">
+            <span className="font-sans font-black uppercase tracking-[0.06em] leading-none text-[19px] min-[400px]:text-[22px] sm:text-4xl md:text-[2.75rem] bg-gradient-to-b from-white via-indigo-100 to-white/60 bg-clip-text text-transparent drop-shadow-[0_0_22px_rgba(199,210,254,0.7)] group-hover:drop-shadow-[0_0_30px_rgba(199,210,254,0.95)] group-hover:to-white/80 transition-all duration-300">
               Floyd School of Technology
             </span>
           </a>

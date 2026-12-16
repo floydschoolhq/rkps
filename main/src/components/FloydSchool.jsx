@@ -60,12 +60,12 @@ export default function FloydSchool() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit Floyd School of Technology"
-                className="inline-flex items-center rounded-2xl bg-[#111118] px-6 py-4 sm:px-8 sm:py-5 shadow-md hover:shadow-xl hover:scale-[1.03] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] focus-visible:ring-offset-2"
+                className="inline-flex items-center rounded-xl py-1 hover:scale-[1.03] hover:opacity-85 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] focus-visible:ring-offset-2"
               >
                 <img
                   src={FLOYD_SCHOOL.logo}
                   alt="Floyd School of Technology"
-                  className="h-6 sm:h-8 w-auto object-contain"
+                  className="h-8 sm:h-10 lg:h-12 max-w-full w-auto object-contain"
                 />
               </a>
             )}

@@ -5,7 +5,7 @@ const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 /**
  * Floating side WhatsApp icon button linking directly to the school's WhatsApp desk (+91 9310300600).
- * Positioned above the hero bottom-right controls so it never overlaps slide navigation.
+ * Positioned in the bottom-right corner; Hero controls leave room to its left so they never overlap.
  */
 export default function WhatsAppButton() {
   return (
@@ -15,7 +15,7 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp at +91 9310300600"
       title="Chat on WhatsApp"
-      className="fixed right-3 sm:right-5 bottom-20 sm:bottom-24 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.28)] border-2 border-white/85 transition-all duration-300 ease-sas hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/50"
+      className="fixed right-4 sm:right-6 bottom-5 sm:bottom-6 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.28)] border-2 border-white/85 transition-all duration-300 ease-sas hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/50"
     >
       <svg
         viewBox="0 0 24 24"

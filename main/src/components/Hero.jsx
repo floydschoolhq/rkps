@@ -157,7 +157,7 @@ export default function Hero({ onNavigateAction, onScrollToStages }) {
       </div>
 
       {/* Bottom Right Carousel Controls */}
-      <div className="absolute right-4 sm:right-8 bottom-6 sm:bottom-8 z-20 flex items-center gap-2">
+      <div className="absolute right-20 sm:right-24 bottom-10 sm:bottom-8 z-20 flex items-center gap-2">
         {active.type === 'video' && (
           <button
             onClick={() => setIsMuted(!isMuted)}
